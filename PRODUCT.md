@@ -16,7 +16,7 @@ A personal portfolio site for Abhitay Shinde (Data Scientist). Its job is to con
 
 ## Positioning
 
-"Ships production GenAI, not demos." The differentiated claim is engineering rigor applied to real systems: retrieval/RAG, human-gated agents, evaluation harnesses, semantic caching, and fine-tuned guarded text-to-SQL — each written up with honest tradeoffs and failure modes, not just wins — combined with causal-inference / experimentation depth and peer-reviewed research. The through-line a neighboring candidate could not truthfully copy: every case study shows the tradeoff it navigated, and every credential is independently verifiable.
+"Ships production GenAI, not demos." A data scientist building production LLM agents, RAG systems, and machine learning models across insurance, banking, and wealth management, and measuring whether they work. Projects are targeted POCs (a benefits RAG copilot, a human-gated support agent, an LLM insights engine), each written up with honest tradeoffs and failure modes, not just wins. Causal inference and experimentation are supporting depth, not the headline. Ground truth for experience claims is DS.docx plus the jbot skill.
 
 ## Operating Context
 

@@ -1,90 +1,71 @@
-# Abhitay Shinde — Experience Reference
-Source of truth for resume/application generation. New York, NY.
-abhitayshinde@gmail.com · (646) 225-0802 · linkedin.com/in/abhitay · github.com/Abhitay · scholar.google.com (user f0wnYuYAAAAJ)
+# Abhitay Shinde: Experience Reference
+**Ground truth is `~/Desktop/Professional/CV/Current/DS.docx` plus the jbot skill.** This file mirrors the site's Experience section (`docs/index.html`) and may carry extra verified detail. If anything here conflicts with DS.docx or jbot, they win.
+New York, NY · abhitayshinde@gmail.com · (646) 225-0802 · linkedin.com/in/abhitay · github.com/Abhitay · scholar.google.com (user f0wnYuYAAAAJ)
 
 ## Summary
-Data scientist blending generative AI, machine learning, and experimentation/causal inference to drive product and business decisions. Focus: causal inference, experimentation, GenAI personalization/agents, growth optimization, fintech & product analytics.
+Data Scientist building production LLM agents, RAG systems, and machine learning models across insurance, banking, and wealth management. Causal inference and experimentation are supporting depth.
 
 ## Professional Experience
 
-**Data Scientist — Customer Acquisition**, Ask2AI, New York, NY — Feb 2026–Present
-Stack: Feature Engineering, Causal Inference, Polars
-- Corrected selection bias in the scoring model via a feature engineering + causal inference pipeline (Python, Polars) integrating 11 source systems into a unified 30M-customer dataset.
-- Scored rejected-applicant population at 0.86 held-out AUC using gradient-boosted models within a Double Machine Learning framework to correct selection bias in approved-only training data.
-- Expanded approvable population 15% at flat expected default by handing corrected scores to credit policy.
+**Data Scientist · LLM Agents & Claims Decisioning**, CVS Health, New York, NY · Aug 2026 to Present
+Tags: Claude Agents, RAG, LLM-Generated SQL
+- Drove a projected $5M in annualized savings by owning a decision engine for insurance claims that fail auto-adjudication, from business requirements and rules with subject-matter experts through SQL and sign-off.
+- Halved data discovery time, from two sprints to one, with Claude-based agents that map business requirements to BigQuery columns by profiling column values and pulling real example claims to validate each claims policy scenario.
+- Built a RAG-powered data knowledge base over 216 previously used claim attributes that became the single source of truth for 6 claims workflows.
+- Achieved 90% accuracy on LLM-generated SQL with a validation loop that dry-runs every query against known insurance claims, refining it for up to 5 rounds.
+- Reached 63% adoption among claims processors, with the engine flagging about 790K claims for manual review to date.
 
-**Data Scientist Contract — Generative AI & Personalization**, Julius Baer, New York, NY — Jun 2025–Sep 2025
-Stack: Agentic LangGraph, LLM-as-a-Judge, RAG
-- Replaced analyst-and-copywriter handoff for client-facing investment documents via an agentic LangGraph system retrieving client holdings, stated preferences, and live market news into one generated draft.
-- Automated compliance review at 86% agreement with human reviewers, building an LLM-as-a-judge critic that scored drafts against the firm's rubric and regenerated failures until they passed.
-- Cut content selection time for relationship managers 35% by shipping a chat interface with human-in-the-loop revision.
-- Surfaced a 25% engagement lift via exploratory analysis (Python, SQL) against matched controls.
+**Data Scientist · Customer Acquisition**, Ask2AI, New York, NY · Feb 2026 to Aug 2026 (official title Research Intern)
+Tags: Double ML, Uplift Modeling, Difference-in-Differences
+- Expanded approvals 15% at flat expected default by correcting selection bias in approved-only training data with Double ML, scoring rejected applicants at 0.86 held-out AUC with gradient-boosted models.
+- Freed 22% of acquisition budget with difference-in-differences analysis showing which channels took credit for organic sign-ups.
+- Increased customer LTV 12% over six months by shifting channel budget toward high-retention customers, using uplift modeling and mixed-integer optimization to set the allocation.
 
-**Data Scientist Co-op — Customer Acquisition**, Ask2AI, New York, NY — Jan 2025–May 2025
-Stack: Uplift Modeling, DiD, Mixed-Integer Optimization
-- Improved cross-channel ROI attribution 22% and identified optimal credit limit thresholds via uplift models + difference-in-differences designs isolating incremental campaign impact from last-touch bias.
-- Lifted customer LTV 12% and cut churn 25% by pairing uplift modeling with mixed-integer optimization to reallocate acquisition budget across channels.
+**Data Science Intern · Generative AI & Personalization**, Julius Baer, New York, NY · Jun 2025 to Sep 2025
+Tags: LangGraph Agents, LLM-as-a-Judge, Human-in-the-Loop
+- Cut client document drafting from 4 hours to 30 minutes by developing a LangGraph agent that combines client holdings, preferences, and market news into personalized drafts.
+- Flagged noncompliant drafts at 86% agreement with human reviewers by deploying an LLM-as-a-judge that scores every draft against the firm's compliance rubric and regenerates any draft that fails.
+- Reduced relationship managers' content selection time 35% by shipping the agent as a chat interface where they revise drafts in place.
+- Measured a 25% engagement lift for generated drafts by comparing open and read-through rates against controls in SQL.
 
-**Data Scientist Capstone — Customer Analytics & Segmentation**, TD Bank, New York, NY — Jan 2025–May 2025
-Stack: Customer Analytics, Fraud Detection, XGBoost
-- Raised fraud model precision-recall AUC from 0.20 to 0.67 training XGBoost with SHAP on 100M transactions.
-- Validated fraud-detection strategy for senior leadership by quantifying incremental catch rate against a holdout.
-- Shaped segmentation and AML strategy by clustering customers on transaction behavior; delivered automated risk-tier reporting.
+**Data Science Co-op · Customer Acquisition**, Ask2AI, New York, NY · Jan 2025 to May 2025 (concurrent with TD Bank)
+Tags: Feature Engineering, Polars, Uplift Modeling
+- Unified 11 source systems into a single 30M-customer dataset in Python and Polars.
+- Prototyped the first uplift and difference-in-differences models for channel attribution, which the 2026 role scaled into budget allocation.
 
-**Teaching Assistant — Algorithms to Data Science**, Columbia University, New York, NY — Sep 2024–Jan 2025
-Stack: Student Mentorship, Experiment Design
+**Data Science Capstone · Fraud Detection**, TD Bank, New York, NY · Jan 2025 to May 2025
+Tags: XGBoost, SHAP, PySpark
+- Raised fraud detection precision-recall AUC from 0.20 to 0.87 on a held-out test set with an XGBoost model built on 100M transactions in PySpark.
+- Secured production deployment approval by quantifying a 14% incremental fraud catch rate over the bank's existing rules engine.
+- Advised senior leadership on fraud strategy, using SHAP to explain which signals drove the model's decisions.
+
+**Teaching Assistant · Algorithms to Data Science**, Columbia University, New York, NY · Sep 2024 to Jan 2025
 - Mentored 250+ MS students on ML algorithms, analytical reasoning, experiment design, and inference.
-- Designed case studies/assignments on A/B test design, modeling, and data-driven decision-making.
+- Designed case studies and assignments on A/B test design, modeling, and data-driven decision-making.
 
 ### Earlier Experience & Internships
 
-**Data Science Intern — Operational Analytics**, Navin Fluorine International Limited, Mumbai, IN — May 2023–Nov 2023
-- Reduced equipment downtime 35% and cut ingestion latency 40% via a predictive pipeline (XGBoost, Airflow).
-- Lifted recall 15% and shortened repair cycles deploying anomaly detection (XGBoost, Isolation Forest).
+**Data Science Intern · Operational Analytics**, Navin Fluorine International Limited, Mumbai, IN · May 2023 to Nov 2023
+- Reduced equipment downtime 35% and cut ingestion latency 40% with a predictive pipeline (XGBoost, Airflow).
+- Lifted anomaly-detection recall 15% with XGBoost and Isolation Forest.
 
-**Founding IT Intern — Acquisition & Retention Analytics**, E-Revbay Pvt. Ltd., Mumbai, IN — Dec 2021–May 2022
-- Increased qualified customer leads 50%/quarter leading acquisition analytics pipelines (Equifax data, SQL, Python).
-- Eliminated 25% of manager intervention time via real-time dashboards and root-cause pipelines (Tableau).
+**IT Intern · Acquisition & Retention Analytics**, FinQy, Mumbai, IN · Dec 2021 to May 2022
+- Increased qualified customer leads 50% per quarter with acquisition analytics pipelines on Equifax data (SQL, Python).
+- Cut manager intervention time 25% with Tableau dashboards and root-cause pipelines.
 
-**Artificial Intelligence Intern**, Verzeo, Remote — Jun 2021–Aug 2021
-- Improved model accuracy 17% on tabular diamond classification via data cleaning/feature engineering.
-- Built CNN-based flower image recognition, 85% accuracy, cutting error rates 15%.
+**Artificial Intelligence Intern**, Verzeo, Remote · Jun 2021 to Aug 2021
+- Improved classification accuracy 17% through data cleaning and feature engineering.
+- Built a CNN flower image classifier at 85% accuracy.
 
 ## Education
 
-**M.S. Data Science**, Columbia University, New York, NY — Sep 2024–Dec 2025, GPA 3.7/4.0
-Coursework: Agentic AI, Fintech & Data Economy (PhD elective), Big Data Analytics, Statistics, Applied Machine Learning
+**M.S. Data Science (AI Specialization)**, Columbia University, New York, NY · Sep 2024 to Dec 2025, GPA 3.7/4.0
+Coursework: Agentic AI, Applied Machine Learning, Big Data Analytics, Fintech and Data Economy (PhD elective)
 
-**B.Tech Honors, Computer Engineering (Data Science/Analytics)**, NMIMS University, Mumbai, India — Jun 2020–May 2024, GPA 3.9/4.0
+**B.Tech. (Honors) Computer Engineering**, NMIMS, Mumbai, IN · Jun 2020 to May 2024, GPA 3.9/4.0
 
-## Selected Projects (Portfolio Case Studies)
-
-**Hybrid RAG Retrieval + Automated Evaluation Harness** — RAG, Hybrid Search, Reranking, LLM-as-Judge
-Support bot answering from product manuals (exact error codes + vague queries): dense vectors + BM25 merged via reciprocal rank fusion, cross-encoder reranked, every sentence citation-checked. A companion system mines its own chat logs, judges answers, clusters failure modes, and emits a regression suite.
-Results: reranking lifts recall@10 0.78→0.94, nDCG@10 0.55→0.75 (36 hand-verified questions); 94% of sentences grounded (123/131); eval generator finds 14% failure rate (mostly one mode: assuming an appliance on ambiguous questions); 87% agreement with human judge.
-
-**Human-Gated Agent for Refund Automation** — Agents, Tool Calling, Human-in-the-Loop, Pydantic
-Customer-service agent that looks up orders, reads refund policy, and issues refunds through typed/validated tools; money-moving actions pause for explicit human approval; every step logged with run_id for replay.
-Results: 100% task success, 100% tool-call accuracy, 100% of high-risk actions gated on a 4-task fixture; one policy-ineligible refund stopped at approval boundary; $0.0006/task.
-
-**Semantic Caching for LLM Cost & Latency** — LLMOps, Semantic Cache, Embeddings, FAISS
-Compared exact-match vs. semantic caching against a no-cache baseline for hit rate, latency, and calls avoided; scored false-hit rate against Stack Exchange human-confirmed duplicates; operating point chosen from a swept curve against a stated false-hit budget.
-Results: semantic caching lifts hit rate to 0.724 (vs. 0.691 exact-match), false hits held to 1.35% (2% budget), 3.5× latency improvement, on 3,316 real questions.
-
-**Fine-Tuned, Guarded Text-to-SQL Copilot** — LoRA, Fine-Tuning, Guardrails, Text-to-SQL
-LoRA adapters on 4-bit quantized Qwen2.5-Coder-1.5B, running locally via MLX on Apple silicon (peak memory 1.1GB, 16GB M1 Pro) instead of a rented GPU. Every query parsed to AST, allowed only as single SELECT on approved tables (keyword blocklist tried first, shown to fail). Confidence gate calibrated via measured ECE; low-confidence queries route to a human.
-Results: fine-tuning lifts Spider execution accuracy 42.5%→47.5%, cuts invalid SQL 40%→36%; guarded fine-tuned model reaches 60% execution accuracy / 12% invalid SQL; guard blocks 100% of a 300-query red team vs. keyword blocklist wrong on 4/6 cases.
-
-**IBM Agentic Library: Graph RAG for Document Q&A** — Graph RAG, Neo4j, FAISS, Retrieval
-Hybrid Graph RAG system on a LangGraph-style agentic loop routing queries across vector search, structured financial tables, and graph reasoning over earnings-call documents. LLM-as-a-judge critic scores answers against a grounding rubric, regenerates failures, holds ~88% agreement with human reviewers.
-Results: critic loop lifts grounded-answer rate 62% (first pass) → 91%; numeric reasoning remains hardest failure mode.
-
-**Product Analytics Suite** — Causal Inference, Experimentation, PSM, Uplift Modeling
-Three connected studies for product decisions: whether a feature truly worked, where growth budget pays off, and what caused a metric to drop (PSM/DiD, uplift/media mix modeling, root-cause DiD/cohort analysis).
-
-**M(iche)Langelo: Analysis on AI-Generated Art** — CLIP, BLIP, Vision, AI Detection
-Production-style Reddit pipeline scanning art posts to flag AI-generated images, identify likely source model, and describe style. Combines CLIP (style), BLIP (captions), SuSy (source detection); transfer-learned 3-class SuSy head (authentic, MidJourney, DALL-E 3).
-Results: stronger MidJourney/DALL-E detection under real-world domain shift, with interpretability preserved via multimodal outputs.
+## Selected Projects
+Being replaced by three new POCs (benefits RAG copilot, gated support agent, LLM insights engine). The old case-study write-ups live in git history and in the old `docs/*.html` pages until they are retired.
 
 ## Publications & Media
 
@@ -97,4 +78,4 @@ Results: stronger MidJourney/DALL-E detection under real-world domain shift, wit
 - Semi-supervised disease prediction — semi-supervised methods leveraging unlabeled clinical data for robust prediction.
 
 ## Known-About / Skill Tags (from site metadata)
-Causal Inference, Experimentation, A/B Testing, Machine Learning, Generative AI, Retrieval-Augmented Generation, Product Analytics, Uplift Modeling
+Large Language Models, LLM Agents, Retrieval-Augmented Generation, LLM Evaluation, Machine Learning, Generative AI, Causal Inference, A/B Testing

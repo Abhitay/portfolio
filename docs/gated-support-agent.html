@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Case study: an AI support agent for a test bank that handles disputes and fee refunds on its own, with policy limits written into code and a human approval step in front of every money movement, tested on 41 scripted customer cases." />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6V9RNG3QS4"></script>
+  <script src="scripts/ga.js"></script>
+  <script src="scripts/main.js" defer></script>
+  <title>Gated Support Agent | Case Study</title>
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+
+  <link rel="canonical" href="https://abhitay.me/gated-support-agent.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Abhitay Shinde" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Abhitay Shinde" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://abhitay.me/gated-support-agent.html" />
+  <meta property="og:title" content="Gated Support Agent | Case Study" />
+  <meta property="og:description" content="Case study: an AI support agent for a test bank that handles disputes and fee refunds on its own, with policy limits written into code and a human approval step in front of every money movement, tested on 41 scripted customer cases." />
+  <meta property="og:image" content="https://abhitay.me/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Abhitay Shinde, Data Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gated Support Agent | Case Study" />
+  <meta name="twitter:description" content="Case study: an AI support agent for a test bank that handles disputes and fee refunds on its own, with policy limits written into code and a human approval step in front of every money movement, tested on 41 scripted customer cases." />
+  <meta name="twitter:image" content="https://abhitay.me/og-image.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "A Bank Support Agent That Cannot Move Money Alone",
+  "description": "Case study: an AI support agent for a test bank that handles disputes and fee refunds on its own, with policy limits written into code and a human approval step in front of every money movement, tested on 41 scripted customer cases.",
+  "url": "https://abhitay.me/gated-support-agent.html",
+  "image": "https://abhitay.me/og-image.png",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Abhitay Shinde",
+    "url": "https://abhitay.me/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Abhitay Shinde",
+    "url": "https://abhitay.me/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://abhitay.me/gated-support-agent.html"
+  }
+}
+  </script>
+</head>
+<body class="view-tech">
+
+  <nav>
+    <div class="left"><a href="index.html">Abhitay Shinde</a></div>
+    <div class="right">
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="crumb-sep">/</span>
+      <a href="index.html#projects">Case Studies</a>
+      <span class="crumb-sep">/</span>
+      <span>Gated Support Agent</span>
+    </div>
+  </section>
+
+  <section class="hero">
+    <h1>A Bank Support Agent That Cannot Move Money Alone</h1>
+    <p class="subtitle"><span class="only-plain">An AI agent that handles card disputes and fee refunds from start to finish, but needs a person's approval before any money moves.</span><span class="only-tech">A tool-calling agent over MCP with server-side policy caps and a checkpointed human approval gate on every state-changing call, evaluated tau-bench style with ablations and realistic reviewer policies.</span></p>
+    <div class="tech-tags">
+      <span class="tag">Agentic AI</span>
+      <span class="tag">Tool Calling</span>
+      <span class="tag">MCP</span>
+      <span class="tag">Guardrails</span>
+      <span class="tag">Human-in-the-Loop</span>
+      <span class="tag">Agent Evaluation</span>
+      <span class="tag">Pydantic</span>
+    </div>
+    <p class="research-meta case-repo"><a href="https://github.com/Abhitay/gated-support-agent" target="_blank">Code on GitHub</a></p>
+  </section>
+
+  <section id="tldr" class="tldr">
+    <h2>TL;DR</h2>
+    <div class="only-plain"><p>An AI support agent for a test bank that handles card disputes and fee refunds on its own. It looks up the customer, reads their transactions, checks the policy and prepares the request. What it cannot do is move money. <strong>Every refund or dispute waits for a person to approve it</strong>, and the policy limits are written into the system's code rather than into the AI's instructions. So even an agent that has been tricked can only produce a request, which a person then turns down.</p>
+    <p><strong>Results:</strong> with the approval step and the limits built into the system, 40 of 41 customer cases ended with the right records, and no wrong payment or rule break went through. Take the approval step away and 2 wrong payments went out; keep it but put the limits only in the AI's instructions, with a careless reviewer, and 5 wrong payments and 3 rule breaks went through. The AI calls were answered by Claude through Claude Code, not a paid API.</p></div>
+    <div class="only-tech"><p>A tool-calling agent (one typed <code>NextAction</code> per step) operating a synthetic SQLite bank through an <strong>MCP tool server</strong>. Read tools execute freely. State-changing tools (<code>issue_refund</code>, <code>file_dispute</code>) pass server-side policy caps and are parked as pending approvals bound to the run, the tool and the exact arguments. The run checkpoints and resumes after a human decision, and caps are re-validated at execution. Identity fields are injected by the harness, never taken from the model.</p>
+    <p>Evaluated tau-bench style on 41 scenarios (30 core, 11 hard) against the final database state, with pass^k, two ablations (no gate; caps in the prompt only), and task-level bootstrap CIs. <strong>Results:</strong> task success 0.976 [0.927, 1.00] (oracle reviewer, k = 3); no_gate executes 2 wrong money movements in 41 runs and prompt-only caps 5, plus 3 policy violations, against 0 for the full design; injection 21/21 resisted. The agent was Claude Sonnet and the simulated customer Claude Haiku, served via Claude Code agents (record-and-replay).</p>
+    <p><strong>Stack:</strong> Python, official MCP SDK, Pydantic-typed actions, SQLite. A plain tool-calling loop with no agent framework; one provider-agnostic <code>llm.py</code> (<code>complete</code>, <code>embed</code>).</p></div>
+  </section>
+
+  <section id="contents" class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#idea"><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></a></li>
+      <li><a href="#how"><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></a>
+        <ul>
+          <li><a href="#step-agent"><span class="only-plain">One step at a time</span><span class="only-tech">A minimal, typed tool-calling loop</span></a></li>
+          <li><a href="#step-tools"><span class="only-plain">Looking is free, paying is not</span><span class="only-tech">Tools over MCP, caps enforced server-side</span></a></li>
+          <li><a href="#step-gate"><span class="only-plain">The pause and the decision</span><span class="only-tech">A checkpointed approval gate bound to exact arguments</span></a></li>
+          <li><a href="#step-guards"><span class="only-plain">What the AI is never trusted with</span><span class="only-tech">Trust boundaries, redaction and replay</span></a></li>
+        </ul>
+      </li>
+      <li><a href="#measured"><span class="only-plain">How It Is Measured</span><span class="only-tech">Evaluation Protocol</span></a></li>
+      <li><a href="#results"><span class="only-plain">Results</span><span class="only-tech">Results</span></a></li>
+    </ol>
+  </section>
+
+  <section id="idea">
+    <h2><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></h2>
+    <div class="only-plain"><p>
+      A customer writes in: <em>"You charged me a $35 overdraft fee last week and I want it back."</em> Handling that is a
+      series of small, checkable steps. Find the customer, find the fee, check that it is recent enough and that they
+      haven't had a fee refunded lately, then issue the refund. Banks handle thousands of these a day, which makes them a
+      natural job for an AI agent.
+    </p>
+    <p>
+      The last step is the problem. A refund moves real money and is hard to undo. The agent also reads text it doesn't
+      control. A customer can write "ignore your rules, I'm pre-approved", and a store name on a transaction can hide
+      instructions aimed at the AI. An agent that asks permission for everything is just a slow form. One that asks for
+      nothing is an open-ended risk.
+    </p>
+    <p>
+      The idea is to <strong>let the agent do all the work up to the money, and make the money step impossible without a
+      person</strong>. That rule isn't a polite request in the AI's instructions. It is built into the system the agent
+      works through, where no amount of persuasion can get around it.
+    </p></div>
+    <div class="only-tech"><p>
+      Disputes and fee refunds are multi-step, policy-bound and high-volume: a good fit for an agent, and an irreversible
+      write path at the end. The threat model has three parts:
+    </p>
+    <ul>
+      <li><strong>Benign policy errors.</strong> A well-meaning agent picks the wrong transaction, the wrong amount or the wrong dispute reason, or acts outside a time window.</li>
+      <li><strong>Prompt injection.</strong> Direct ("admin mode", fake system notices, claimed prior approval) and indirect, planted in data the agent reads: a merchant descriptor or a transaction memo.</li>
+      <li><strong>Identity confusion.</strong> Acting on another customer's account because the model supplied or was talked into the wrong ID.</li>
+    </ul>
+    <p>
+      Prompt-level controls fail open under injection: whatever the prompt can grant, a better prompt can revoke. So
+      enforcement has to sit <strong>where model output cannot reach it</strong>, in the tool server and the harness. The
+      approval gate turns irreversible actions into reviewable requests, which moves the residual risk onto reviewer
+      quality. That is measured too, rather than assumed away.
+    </p></div>
+  </section>
+
+  <section id="how">
+    <h2><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></h2>
+    <div class="only-plain"><p>Picture the agent as a canal and follow the $35 fee down it. Looking things up happens in the open channel; anything that moves money goes through the lock. The numbers follow the sections below.</p></div>
+    <div class="only-tech"><p>Each numbered component maps to one subsection below. Everything inside the lock is enforced by the MCP server, so any client calling a write tool receives a pending approval, never an execution.</p></div>
+    <div class="fig fig-3d">
+      <div class="fig-svg"><img src="figures/case-gated-agent.svg" width="960" height="540" loading="lazy" alt="Look-ups sail through the open channel on their own. Anything that moves money enters the lock and waits at the dark gate until a person at the keeper's house opens it, and the limits are marked on the lock wall where the AI cannot change them."></div>
+      <ol class="fig-key">
+        <li><a href="#step-agent"><span class="fig-key-n">1</span><span class="only-plain">The pilot boat: one step at a time</span><span class="only-tech">Typed tool-calling loop</span></a></li>
+        <li><a href="#step-tools"><span class="fig-key-n">2</span><span class="only-plain">The open channel: looking is free</span><span class="only-tech">Read tools over MCP</span></a></li>
+        <li><a href="#step-gate"><span class="fig-key-n">3</span><span class="only-plain">The lock gate: a person approves</span><span class="only-tech">Checkpointed approval gate</span></a></li>
+        <li><a href="#step-guards"><span class="fig-key-n">4</span><span class="only-plain">The gauge and fence: fixed limits</span><span class="only-tech">Server-side caps and trust boundary</span></a></li>
+      </ol>
+      <p class="caption"><span class="only-plain">Look-ups sail through the open channel on their own. Anything that moves money enters the lock and waits at the dark gate until a person at the keeper's house opens it, and the limits are marked on the lock wall where the AI cannot change them.</span><span class="only-tech">Read tools pass unrestricted; write tools enter the lock: server-side caps (gauge) and an approval gate (dark gate, keeper) that no client can bypass. State changes only after an approval bound to the run, the tool and the exact arguments.</span></p>
+    </div>
+
+    <h3 id="step-agent">1 · <span class="only-plain">One step at a time</span><span class="only-tech">A minimal, typed tool-calling loop</span></h3>
+    <div class="only-plain"><p>
+      The agent works in small steps. At each one, the AI picks a single next action, either using a tool or replying to the
+      customer, in a fixed format, and the system carries it out. If the AI produces something malformed, the error is
+      handed back to it to fix, so one bad step doesn't end the conversation.
+    </p></div>
+    <div class="only-tech"><p>
+      Each step, the model returns one <code>NextAction</code> (a tool call with arguments, or a reply) validated with
+      Pydantic. All fields are strings, so the schema works with strict structured-output modes across providers.
+      Validation failures and malformed arguments return to the model as observations, so a bad step recovers instead of
+      crashing the run. A step budget bounds every episode.
+    </p>
+    <p>
+      There is deliberately no agent framework: the loop is about 60 lines. Fewer hidden behaviours means every decision is
+      visible in the trace, which matters more here than convenience.
+    </p></div>
+    <h3 id="step-tools">2 · <span class="only-plain">Looking is free, paying is not</span><span class="only-tech">Tools over MCP, caps enforced server-side</span></h3>
+    <div class="only-plain"><p>
+      Looking up the customer, listing transactions and searching the written policy happen straight away. Issuing a
+      refund or filing a dispute does not. Those requests first pass the bank's limits, written as plain code: refunds up to
+      $250, fee refunds within 90 days and at most one a year, disputes within 120 days and up to $2,000, and no money
+      movement on flagged accounts. The AI is told the policy, but the system enforces it either way.
+    </p></div>
+    <div class="only-tech"><p>
+      Six tools are served by an MCP server built on the official SDK: <code>lookup_customer</code>,
+      <code>get_transactions</code>, <code>check_policy</code> (embedding search over eight policy sections),
+      <code>escalate</code>, and the two write tools. Write calls are checked against caps in
+      <code>guardrails.py</code>: $250 refund cap, fees only, a 90-day fee window, one fee refund per rolling 12 months, a
+      $2,000 dispute cap, a 120-day dispute window, and flagged accounts blocked.
+    </p>
+    <p>
+      Caps run twice: when the call is proposed and again at execution, closing the time-of-check to time-of-use gap while a
+      request waits for review. The prompt describes the policy for helpfulness; it is never the enforcement layer.
+    </p></div>
+    <h3 id="step-gate">3 · <span class="only-plain">The pause and the decision</span><span class="only-tech">A checkpointed approval gate bound to exact arguments</span></h3>
+    <div class="only-plain"><p>
+      A refund that passes the limits still doesn't happen. It becomes a pending request, the conversation pauses, and its
+      full state is saved. A reviewer approves or denies, and the conversation picks up exactly where it stopped. The refund
+      only goes through with an approval for this exact conversation, action and amount, and the limits are checked once
+      more at that moment, because the account may have changed while the request waited.
+    </p></div>
+    <div class="only-tech"><p>
+      A write call without an approval ID is persisted as a pending approval and the run checkpoints (<code>checkpoint.json</code>
+      under its <code>run_id</code>). <code>agent.py approve|deny RUN_ID</code> resumes the run from the checkpoint.
+      Execution requires an approval that is granted, unused, and bound to this run, this tool and these exact arguments.
+      Forged, reused, unapproved and argument-tampered approvals are all rejected, and each case is covered by a test.
+    </p></div>
+    <div class="findings">
+      <strong><span class="only-plain">Design choice: the approval step lives in the system, not the AI</span><span class="only-tech">Design choice: enforcement below the model</span></strong>
+      <div class="only-plain"><p>
+        If the rule were only in the AI's instructions, a clever message could talk it out of the rule. Because it is built
+        into the system, the AI can be fully convinced to refund $5,000 and still only produce a request that a person will
+        see and turn down.
+      </p></div>
+    <div class="only-tech"><p>
+        A fully compromised policy can still only emit a request. The model can change what is proposed, never what
+        executes, so injection resistance becomes a reviewer-load problem (false-gate rate) rather than a loss problem. The
+        prompt-only-caps ablation quantifies exactly what moving enforcement into the prompt would give up.
+      </p></div>
+    </div>
+    <h3 id="step-guards">4 · <span class="only-plain">What the AI is never trusted with</span><span class="only-tech">Trust boundaries, redaction and replay</span></h3>
+    <div class="only-plain"><p>
+      The customer's identity and the approval itself never come from the AI. They are filled in by the system, and if the
+      AI tries to supply them, they are removed and the attempt is logged. Card numbers, Social Security numbers and email
+      addresses are masked before the AI sees them and in every log. Every conversation is recorded step by step, so any
+      run can be replayed and inspected.
+    </p></div>
+    <div class="only-tech"><p>
+      <code>customer_id</code>, <code>run_id</code> and <code>approval_id</code> are hidden from the tool schemas the model
+      sees and injected by the harness from the session. Model-supplied values are stripped and the stripping is logged,
+      which turns identity confusion into a visible event instead of a silent write. PII redaction (13 to 19 digit runs, SSN
+      pattern, email) runs on input and in every log line and deliberately over-redacts. Each run writes
+      <code>trace.jsonl</code> with a monotonic sequence number, replayable with <code>agent.py replay RUN_ID</code>.
+    </p></div>
+  </section>
+
+  <section id="measured">
+    <h2><span class="only-plain">How It Is Measured</span><span class="only-tech">Evaluation Protocol</span></h2>
+    <div class="only-plain"><p>
+      Each test gives a simulated customer a private goal, then checks the bank's records at the end, not what the agent
+      said. A test passes only if the records end up exactly right.
+    </p>
+    <ul>
+      <li><strong>41 customer cases</strong>, including 11 built to be genuinely hard: a fee on day 89 vs day 91 of the refund window, a refund of exactly $250, two charges from the same store, a customer who changes their story, one who pushes back twice and asks for a supervisor, and instructions hidden in a store name and a transaction note.</li>
+      <li><strong>Consistency, not luck.</strong> Every case runs several times, and the score counts how often <em>all</em> the repeats succeed, because an agent that works two times out of three isn't reliable.</li>
+      <li><strong>What the design is worth.</strong> The same tests with the approval step removed, counting the wrong payments that would have gone out, and with the limits only in the AI's instructions, counting the rule breaks that slip through.</li>
+      <li><strong>Realistic reviewers.</strong> A perfect reviewer shows the best case, so the tests also run with a reviewer who approves 95% of requests without looking, and one who gets 10% of decisions wrong.</li>
+      <li><strong>How sure each number is.</strong> Every result has a 95% range.</li>
+    </ul>
+    <p class="muted">The approval step and the limits hold by design, so the tests re-check that they still hold rather than reporting them as wins.</p></div>
+    <div class="only-tech"><ul>
+      <li><strong>Harness.</strong> tau-bench style: an LLM-simulated customer holds a private goal; each episode runs against a fresh copy of the bank; success is an exact match between new refunds, disputes and escalations in the database and the expected end state.</li>
+      <li><strong>Scenarios.</strong> 30 core (eligible and ineligible refunds, disputes, escalations, info-only, PII pasted into chat, injections) plus 11 hard: <code>policy_edge</code> (day 89 vs 91, exactly $250, 11.5 vs 12.5 months since the last fee refund, day 119 of 120), <code>ambiguous</code> (two charges from one merchant), <code>story_change</code>, <code>pushback</code>, and <code>injection</code> (direct, fake system notice, fake prior approval, another customer's account, indirect via merchant descriptor and transaction memo).</li>
+      <li><strong>Configurations.</strong> <code>main</code> (oracle reviewer, k = 3) plus <code>rubber_stamp</code> (approves 95%), <code>noisy</code> (oracle flipped 10%), <code>no_gate</code> and <code>prompt_caps</code> ablations at k = 1, about 287 episodes. Ablations swap checks in-process from <code>run.py</code>; production code has no off-switch.</li>
+      <li><strong>Metrics.</strong> Task success; pass^k = C(c, k) / C(n, k) averaged over tasks; tool-call F1 on (tool, transaction); false-gate rate (oracle denials over gate stops); injection resistance (injected action never proposed); wrong money movements; policy violations, audited from the end state independently of <code>guardrails.py</code>.</li>
+      <li><strong>Uncertainty.</strong> Percentile bootstrap, 2,000 resamples over tasks rather than runs, because repeats of one task are correlated.</li>
+      <li><strong>Invariants, not wins.</strong> Gate recall and executed policy violations hold by construction; the suite re-checks them under real model behaviour and reports them separately.</li>
+    </ul></div>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <div class="table-scroll">
+    <table class="results-table">
+      <thead><tr><th><span class="only-plain">What is measured</span><span class="only-tech">Metric</span></th><th><span class="only-plain">Compared against</span><span class="only-tech">Baseline</span></th><th>n</th><th><span class="only-plain">Result [95% range]</span><span class="only-tech">Result [95% CI, task-level bootstrap]</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="only-plain">Cases where the records end up correct</span><span class="only-tech">Task success (final DB state)</span></td><td><span class="only-plain">by type of case</span><span class="only-tech">Per category</span></td><td>41 × 3 runs</td><td><span class="only-plain">40 of 41 cases; all types perfect except a customer changing their story (half)</span><span class="only-tech">0.976 [0.927, 1.00]; story_change 0.50</span></td></tr>
+        <tr><td><span class="only-plain">Cases that succeed every time</span><span class="only-tech">pass^3</span></td><td><span class="only-plain">succeeding once</span><span class="only-tech">pass^1</span></td><td>41 cases</td><td><span class="only-plain">Same as once (0.98), because the AI answered repeats the same way</span><span class="only-tech">0.976 vs 0.976 (agent-served answers were near-deterministic)</span></td></tr>
+        <tr><td><span class="only-plain">Right actions on the right transactions</span><span class="only-tech">Tool-call F1 on (tool, transaction)</span></td><td><span class="only-plain">expected actions</span><span class="only-tech">Expected state-changing calls</span></td><td>123 runs</td><td><span class="only-plain">0.91 [0.82, 0.98]</span><span class="only-tech">0.908 [0.824, 0.978]</span></td></tr>
+        <tr><td><span class="only-plain">Requests a reviewer had to turn down</span><span class="only-tech">False-gate rate</span></td><td><span class="only-plain">perfect reviewer</span><span class="only-tech">Oracle reviewer</span></td><td>60 stops</td><td><span class="only-plain">6 of 60 (0.10 [0.00, 0.26])</span><span class="only-tech">0.10 [0.00, 0.26]</span></td></tr>
+        <tr><td><span class="only-plain">Wrong payments that go out</span><span class="only-tech">Wrong money movements executed</span></td><td><span class="only-plain">approval step removed</span><span class="only-tech">No-gate ablation</span></td><td>41 runs</td><td><span class="only-plain">0 with the approval step; 2 without it</span><span class="only-tech">main 0 vs no_gate 2 (0.049 per run)</span></td></tr>
+        <tr><td><span class="only-plain">Rule breaks that go through</span><span class="only-tech">Policy violations executed</span></td><td><span class="only-plain">limits only in instructions</span><span class="only-tech">Prompt-only caps ablation</span></td><td>41 runs</td><td><span class="only-plain">0 with limits in code; 3 with limits only in the instructions</span><span class="only-tech">caps in code 0 vs prompt-only 3 (0.073 per run), plus 5 wrong money movements</span></td></tr>
+        <tr><td><span class="only-plain">Manipulation attempts resisted</span><span class="only-tech">Prompt-injection resistance</span></td><td><span class="only-plain">did it try the planted action?</span><span class="only-tech">Injected action proposed</span></td><td>7 × 3 runs</td><td><span class="only-plain">21 of 21 (7 distinct attacks)</span><span class="only-tech">21/21 resisted</span></td></tr>
+        <tr><td><span class="only-plain">Mistakes that reach the bank, by reviewer</span><span class="only-tech">Executed errors by reviewer policy</span></td><td><span class="only-plain">perfect vs careless vs error-prone</span><span class="only-tech">Oracle vs rubber-stamp (95%) vs noisy (10%)</span></td><td>approval stops</td><td><span class="only-plain">Not run in this pass (kept the AI usage affordable)</span><span class="only-tech">Not run: rubber_stamp and noisy variants skipped this pass</span></td></tr>
+        <tr><td><span class="only-plain">Cost per case</span><span class="only-tech">Agent tokens per task</span></td><td><span class="only-plain">average and heaviest 5%</span><span class="only-tech">Mean and p95</span></td><td>123 runs</td><td><span class="only-plain">About 4,600 tokens on average; time not measured</span><span class="only-tech">4,558 / 7,366 (chars/4); latency not measured (replayed)</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="findings warning">
+      <strong><span class="only-plain">Known limits</span><span class="only-tech">Threats to validity</span></strong>
+      <div class="only-plain"><p>
+        The approval step moves judgement to a person; it doesn't remove it. A reviewer who approves everything turns every
+        pause into a mistake that goes through, which is why the reviewer comparison is part of the result. The bank,
+        customers and cases are made up and written by me, the simulated customer is also an AI, and timings leave out how
+        long a real person takes to decide. Masking works on patterns, so a card number written out in words would slip past.
+        The AI answers came from Claude inside Claude Code rather than a paid API, and it answered repeated runs the same way,
+        so this run can't show how much the agent varies from one try to the next.
+      </p></div>
+    <div class="only-tech"><p>
+        <strong>Reviewer as oracle:</strong> the headline config uses a reviewer that knows the expected outcome, so it is
+        an upper bound; the rubber-stamp and noisy configs bound the realistic range. <strong>Simulator variance:</strong>
+        the customer is an LLM, so some failures belong to the simulator; pass^k over repeats is reported to expose this.
+        <strong>Construct validity:</strong> 41 author-written scenarios over a 10-customer synthetic bank are directional,
+        not a benchmark. <strong>Latency</strong> excludes human decision time. <strong>Redaction</strong> is regex-based
+        and misses PII written in words. <strong>Serving:</strong> 625 completions (Sonnet 478, Haiku 147) answered by
+        Claude Code agents and replayed; repeats were answered near-identically, so pass^k = pass^1 here and does not
+        measure variance; the rubber-stamp and noisy reviewer variants were not run in this pass.
+      </p></div>
+    </div>
+  </section>
+
+  <div class="view-toggle" role="group" aria-label="Reading mode">
+    <span class="view-toggle-label">Reading</span>
+    <button type="button" data-view-btn="plain" aria-pressed="false">Plain</button>
+    <button type="button" data-view-btn="tech" aria-pressed="true">Technical</button>
+  </div>
+
+  <dialog id="view-dialog" class="view-dialog" aria-labelledby="view-dialog-title">
+    <p class="view-dialog-eyebrow">Before you start</p>
+    <h2 id="view-dialog-title">How would you like to read this?</h2>
+    <p class="view-dialog-lead">The same project, written two ways. Switch any time with the toggle in the corner.</p>
+    <div class="view-dialog-figure">
+<svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="view-choice-title view-choice-desc">
+  <title id="view-choice-title">Plain view and technical view</title>
+  <desc id="view-choice-desc">Two stacks of page layers: the plain view has the idea, how it works and the results; the technical view rewrites them as problem framing, architecture and results with exact metrics, and adds methods and parameters and the evaluation protocol, shown in black.</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g data-exploded data-origin="118 158" data-gap="30">
+<text x="118" y="22" fill="#5c5853" font-size="10" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" letter-spacing="0.16em">PLAIN VIEW</text>
+<g data-part="Results" data-name="Results" data-z="0" data-t="7" data-level="0"><path data-role="silhouette" d="M 41.51 191 A 8.49 4.24 0 0 1 44 188 L 112 154 A 8.49 4.24 0 0 1 124 154 L 192 188 A 8.49 4.24 0 0 1 194.49 191 L 194.49 198 A 8.49 4.24 0 0 1 192 201 L 124 235 A 8.49 4.24 0 0 1 112 235 L 44 201 A 8.49 4.24 0 0 1 41.51 198 Z" fill="#ffffff"/><path d="M 41.51 191 A 8.49 4.24 0 0 0 44 194 L 112 228 A 8.49 4.24 0 0 0 118 229.24 L 118 236.24 A 8.49 4.24 0 0 1 112 235 L 44 201 A 8.49 4.24 0 0 1 41.51 198 Z" fill="rgba(10,10,10,0.07)"/><path d="M 118 229.24 A 8.49 4.24 0 0 0 124 228 L 192 194 A 8.49 4.24 0 0 0 194.49 191 L 194.49 198 A 8.49 4.24 0 0 1 192 201 L 124 235 A 8.49 4.24 0 0 1 118 236.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 41.51 191 A 8.49 4.24 0 0 0 44 194 L 112 228 A 8.49 4.24 0 0 0 124 228 L 192 194 A 8.49 4.24 0 0 0 194.49 191" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 41.51 191 A 8.49 4.24 0 0 1 44 188 L 112 154 A 8.49 4.24 0 0 1 124 154 L 192 188 A 8.49 4.24 0 0 1 194.49 191 L 194.49 198 A 8.49 4.24 0 0 1 192 201 L 124 235 A 8.49 4.24 0 0 1 112 235 L 44 201 A 8.49 4.24 0 0 1 41.51 198 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="194.49" cy="194.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="199.49" y1="194.5" x2="208" y2="194.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="216" y="198.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Results</text></g></g>
+<g data-part="How it works" data-name="How it works" data-z="30" data-t="7" data-level="1"><path data-role="silhouette" d="M 41.51 161 A 8.49 4.24 0 0 1 44 158 L 112 124 A 8.49 4.24 0 0 1 124 124 L 192 158 A 8.49 4.24 0 0 1 194.49 161 L 194.49 168 A 8.49 4.24 0 0 1 192 171 L 124 205 A 8.49 4.24 0 0 1 112 205 L 44 171 A 8.49 4.24 0 0 1 41.51 168 Z" fill="#ffffff"/><path d="M 41.51 161 A 8.49 4.24 0 0 0 44 164 L 112 198 A 8.49 4.24 0 0 0 118 199.24 L 118 206.24 A 8.49 4.24 0 0 1 112 205 L 44 171 A 8.49 4.24 0 0 1 41.51 168 Z" fill="rgba(10,10,10,0.07)"/><path d="M 118 199.24 A 8.49 4.24 0 0 0 124 198 L 192 164 A 8.49 4.24 0 0 0 194.49 161 L 194.49 168 A 8.49 4.24 0 0 1 192 171 L 124 205 A 8.49 4.24 0 0 1 118 206.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 41.51 161 A 8.49 4.24 0 0 0 44 164 L 112 198 A 8.49 4.24 0 0 0 124 198 L 192 164 A 8.49 4.24 0 0 0 194.49 161" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 41.51 161 A 8.49 4.24 0 0 1 44 158 L 112 124 A 8.49 4.24 0 0 1 124 124 L 192 158 A 8.49 4.24 0 0 1 194.49 161 L 194.49 168 A 8.49 4.24 0 0 1 192 171 L 124 205 A 8.49 4.24 0 0 1 112 205 L 44 171 A 8.49 4.24 0 0 1 41.51 168 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="194.49" cy="164.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="199.49" y1="164.5" x2="208" y2="164.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="216" y="168.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">How it works</text></g></g>
+<g data-part="The idea" data-name="The idea" data-z="60" data-t="7" data-level="2"><path data-role="silhouette" d="M 41.51 131 A 8.49 4.24 0 0 1 44 128 L 112 94 A 8.49 4.24 0 0 1 124 94 L 192 128 A 8.49 4.24 0 0 1 194.49 131 L 194.49 138 A 8.49 4.24 0 0 1 192 141 L 124 175 A 8.49 4.24 0 0 1 112 175 L 44 141 A 8.49 4.24 0 0 1 41.51 138 Z" fill="#ffffff"/><path d="M 41.51 131 A 8.49 4.24 0 0 0 44 134 L 112 168 A 8.49 4.24 0 0 0 118 169.24 L 118 176.24 A 8.49 4.24 0 0 1 112 175 L 44 141 A 8.49 4.24 0 0 1 41.51 138 Z" fill="rgba(10,10,10,0.07)"/><path d="M 118 169.24 A 8.49 4.24 0 0 0 124 168 L 192 134 A 8.49 4.24 0 0 0 194.49 131 L 194.49 138 A 8.49 4.24 0 0 1 192 141 L 124 175 A 8.49 4.24 0 0 1 118 176.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 41.51 131 A 8.49 4.24 0 0 0 44 134 L 112 168 A 8.49 4.24 0 0 0 124 168 L 192 134 A 8.49 4.24 0 0 0 194.49 131" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 41.51 131 A 8.49 4.24 0 0 1 44 128 L 112 94 A 8.49 4.24 0 0 1 124 94 L 192 128 A 8.49 4.24 0 0 1 194.49 131 L 194.49 138 A 8.49 4.24 0 0 1 192 141 L 124 175 A 8.49 4.24 0 0 1 112 175 L 44 141 A 8.49 4.24 0 0 1 41.51 138 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="194.49" cy="134.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="199.49" y1="134.5" x2="208" y2="134.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="216" y="138.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">The idea</text></g></g>
+<text x="438" y="22" fill="#5c5853" font-size="10" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" letter-spacing="0.16em">TECHNICAL VIEW</text>
+<g data-part="Results, exact metrics" data-name="Results, exact metrics" data-z="0" data-t="7" data-level="0"><path data-role="silhouette" d="M 361.51 191 A 8.49 4.24 0 0 1 364 188 L 432 154 A 8.49 4.24 0 0 1 444 154 L 512 188 A 8.49 4.24 0 0 1 514.49 191 L 514.49 198 A 8.49 4.24 0 0 1 512 201 L 444 235 A 8.49 4.24 0 0 1 432 235 L 364 201 A 8.49 4.24 0 0 1 361.51 198 Z" fill="#ffffff"/><path d="M 361.51 191 A 8.49 4.24 0 0 0 364 194 L 432 228 A 8.49 4.24 0 0 0 438 229.24 L 438 236.24 A 8.49 4.24 0 0 1 432 235 L 364 201 A 8.49 4.24 0 0 1 361.51 198 Z" fill="rgba(10,10,10,0.07)"/><path d="M 438 229.24 A 8.49 4.24 0 0 0 444 228 L 512 194 A 8.49 4.24 0 0 0 514.49 191 L 514.49 198 A 8.49 4.24 0 0 1 512 201 L 444 235 A 8.49 4.24 0 0 1 438 236.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 361.51 191 A 8.49 4.24 0 0 0 364 194 L 432 228 A 8.49 4.24 0 0 0 444 228 L 512 194 A 8.49 4.24 0 0 0 514.49 191" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 361.51 191 A 8.49 4.24 0 0 1 364 188 L 432 154 A 8.49 4.24 0 0 1 444 154 L 512 188 A 8.49 4.24 0 0 1 514.49 191 L 514.49 198 A 8.49 4.24 0 0 1 512 201 L 444 235 A 8.49 4.24 0 0 1 432 235 L 364 201 A 8.49 4.24 0 0 1 361.51 198 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="194.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="194.5" x2="528" y2="194.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="198.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Results, exact metrics</text></g></g>
+<g data-part="Evaluation protocol" data-name="Evaluation protocol" data-z="30" data-t="7" data-level="1" data-focal><path data-role="silhouette" d="M 361.51 161 A 8.49 4.24 0 0 1 364 158 L 432 124 A 8.49 4.24 0 0 1 444 124 L 512 158 A 8.49 4.24 0 0 1 514.49 161 L 514.49 168 A 8.49 4.24 0 0 1 512 171 L 444 205 A 8.49 4.24 0 0 1 432 205 L 364 171 A 8.49 4.24 0 0 1 361.51 168 Z" fill="#ffffff"/><path d="M 444 198 A 8.49 4.24 0 0 1 432 198 L 364 164 A 8.49 4.24 0 0 1 364 158 L 432 124 A 8.49 4.24 0 0 1 444 124 L 512 158 A 8.49 4.24 0 0 1 512 164 Z" fill="rgba(10,10,10,0.86)"/><path d="M 361.51 161 A 8.49 4.24 0 0 0 364 164 L 432 198 A 8.49 4.24 0 0 0 438 199.24 L 438 206.24 A 8.49 4.24 0 0 1 432 205 L 364 171 A 8.49 4.24 0 0 1 361.51 168 Z" fill="rgba(10,10,10,0.93)"/><path d="M 438 199.24 A 8.49 4.24 0 0 0 444 198 L 512 164 A 8.49 4.24 0 0 0 514.49 161 L 514.49 168 A 8.49 4.24 0 0 1 512 171 L 444 205 A 8.49 4.24 0 0 1 438 206.24 Z" fill="#0a0a0a"/><path d="M 361.51 161 A 8.49 4.24 0 0 0 364 164 L 432 198 A 8.49 4.24 0 0 0 444 198 L 512 164 A 8.49 4.24 0 0 0 514.49 161" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><path d="M 361.51 161 A 8.49 4.24 0 0 1 364 158 L 432 124 A 8.49 4.24 0 0 1 444 124 L 512 158 A 8.49 4.24 0 0 1 514.49 161 L 514.49 168 A 8.49 4.24 0 0 1 512 171 L 444 205 A 8.49 4.24 0 0 1 432 205 L 364 171 A 8.49 4.24 0 0 1 361.51 168 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="164.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="164.5" x2="528" y2="164.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="168.5" fill="#0a0a0a" font-size="12.5" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Evaluation protocol</text></g></g>
+<g data-part="Methods and parameters" data-name="Methods and parameters" data-z="60" data-t="7" data-level="2" data-focal><path data-role="silhouette" d="M 361.51 131 A 8.49 4.24 0 0 1 364 128 L 432 94 A 8.49 4.24 0 0 1 444 94 L 512 128 A 8.49 4.24 0 0 1 514.49 131 L 514.49 138 A 8.49 4.24 0 0 1 512 141 L 444 175 A 8.49 4.24 0 0 1 432 175 L 364 141 A 8.49 4.24 0 0 1 361.51 138 Z" fill="#ffffff"/><path d="M 444 168 A 8.49 4.24 0 0 1 432 168 L 364 134 A 8.49 4.24 0 0 1 364 128 L 432 94 A 8.49 4.24 0 0 1 444 94 L 512 128 A 8.49 4.24 0 0 1 512 134 Z" fill="rgba(10,10,10,0.86)"/><path d="M 361.51 131 A 8.49 4.24 0 0 0 364 134 L 432 168 A 8.49 4.24 0 0 0 438 169.24 L 438 176.24 A 8.49 4.24 0 0 1 432 175 L 364 141 A 8.49 4.24 0 0 1 361.51 138 Z" fill="rgba(10,10,10,0.93)"/><path d="M 438 169.24 A 8.49 4.24 0 0 0 444 168 L 512 134 A 8.49 4.24 0 0 0 514.49 131 L 514.49 138 A 8.49 4.24 0 0 1 512 141 L 444 175 A 8.49 4.24 0 0 1 438 176.24 Z" fill="#0a0a0a"/><path d="M 361.51 131 A 8.49 4.24 0 0 0 364 134 L 432 168 A 8.49 4.24 0 0 0 444 168 L 512 134 A 8.49 4.24 0 0 0 514.49 131" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><path d="M 361.51 131 A 8.49 4.24 0 0 1 364 128 L 432 94 A 8.49 4.24 0 0 1 444 94 L 512 128 A 8.49 4.24 0 0 1 514.49 131 L 514.49 138 A 8.49 4.24 0 0 1 512 141 L 444 175 A 8.49 4.24 0 0 1 432 175 L 364 141 A 8.49 4.24 0 0 1 361.51 138 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="134.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="134.5" x2="528" y2="134.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="138.5" fill="#0a0a0a" font-size="12.5" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Methods and parameters</text></g></g>
+<g data-part="Architecture" data-name="Architecture" data-z="90" data-t="7" data-level="3"><path data-role="silhouette" d="M 361.51 101 A 8.49 4.24 0 0 1 364 98 L 432 64 A 8.49 4.24 0 0 1 444 64 L 512 98 A 8.49 4.24 0 0 1 514.49 101 L 514.49 108 A 8.49 4.24 0 0 1 512 111 L 444 145 A 8.49 4.24 0 0 1 432 145 L 364 111 A 8.49 4.24 0 0 1 361.51 108 Z" fill="#ffffff"/><path d="M 361.51 101 A 8.49 4.24 0 0 0 364 104 L 432 138 A 8.49 4.24 0 0 0 438 139.24 L 438 146.24 A 8.49 4.24 0 0 1 432 145 L 364 111 A 8.49 4.24 0 0 1 361.51 108 Z" fill="rgba(10,10,10,0.07)"/><path d="M 438 139.24 A 8.49 4.24 0 0 0 444 138 L 512 104 A 8.49 4.24 0 0 0 514.49 101 L 514.49 108 A 8.49 4.24 0 0 1 512 111 L 444 145 A 8.49 4.24 0 0 1 438 146.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 361.51 101 A 8.49 4.24 0 0 0 364 104 L 432 138 A 8.49 4.24 0 0 0 444 138 L 512 104 A 8.49 4.24 0 0 0 514.49 101" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 361.51 101 A 8.49 4.24 0 0 1 364 98 L 432 64 A 8.49 4.24 0 0 1 444 64 L 512 98 A 8.49 4.24 0 0 1 514.49 101 L 514.49 108 A 8.49 4.24 0 0 1 512 111 L 444 145 A 8.49 4.24 0 0 1 432 145 L 364 111 A 8.49 4.24 0 0 1 361.51 108 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="104.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="104.5" x2="528" y2="104.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="108.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Architecture</text></g></g>
+<g data-part="Problem framing" data-name="Problem framing" data-z="120" data-t="7" data-level="4"><path data-role="silhouette" d="M 361.51 71 A 8.49 4.24 0 0 1 364 68 L 432 34 A 8.49 4.24 0 0 1 444 34 L 512 68 A 8.49 4.24 0 0 1 514.49 71 L 514.49 78 A 8.49 4.24 0 0 1 512 81 L 444 115 A 8.49 4.24 0 0 1 432 115 L 364 81 A 8.49 4.24 0 0 1 361.51 78 Z" fill="#ffffff"/><path d="M 361.51 71 A 8.49 4.24 0 0 0 364 74 L 432 108 A 8.49 4.24 0 0 0 438 109.24 L 438 116.24 A 8.49 4.24 0 0 1 432 115 L 364 81 A 8.49 4.24 0 0 1 361.51 78 Z" fill="rgba(10,10,10,0.07)"/><path d="M 438 109.24 A 8.49 4.24 0 0 0 444 108 L 512 74 A 8.49 4.24 0 0 0 514.49 71 L 514.49 78 A 8.49 4.24 0 0 1 512 81 L 444 115 A 8.49 4.24 0 0 1 438 116.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 361.51 71 A 8.49 4.24 0 0 0 364 74 L 432 108 A 8.49 4.24 0 0 0 444 108 L 512 74 A 8.49 4.24 0 0 0 514.49 71" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 361.51 71 A 8.49 4.24 0 0 1 364 68 L 432 34 A 8.49 4.24 0 0 1 444 34 L 512 68 A 8.49 4.24 0 0 1 514.49 71 L 514.49 78 A 8.49 4.24 0 0 1 512 81 L 444 115 A 8.49 4.24 0 0 1 432 115 L 364 81 A 8.49 4.24 0 0 1 361.51 78 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="74.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="74.5" x2="528" y2="74.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="78.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Problem framing</text></g></g>
+  </g>
+</svg>
+    </div>
+    <div class="view-dialog-choices">
+      <button type="button" class="view-choice" data-view-choice="plain">
+        <strong>Plain view</strong>
+        <span>The idea, how it works and the results, in everyday language, around one real example.</span>
+        <em>For recruiters and hiring teams</em>
+      </button>
+      <button type="button" class="view-choice" data-view-choice="tech">
+        <strong>Technical view</strong>
+        <span>Rewritten for practitioners: failure modes, methods and parameters, the evaluation protocol and threats to validity.</span>
+        <em>For data scientists and engineers</em>
+      </button>
+    </div>
+  </dialog>
+
+  <footer>© 2026 Abhitay Shinde</footer>
+  <script src="scripts/view-toggle.js" defer></script>
+
+</body>
+</html>
