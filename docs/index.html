@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Abhitay Shinde is a Data Scientist focused on causal inference, experimentation, GenAI personalization, and growth optimization across fintech and product analytics." />
+  <meta name="description" content="Abhitay Shinde is a Data Scientist building production LLM agents, RAG systems, and machine learning models across insurance, banking, and wealth management." />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6V9RNG3QS4"></script>
+  <script src="scripts/ga.js"></script>
   <script src="scripts/main.js" defer></script>
   <title>Abhitay Shinde | Data Scientist</title>
   <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
@@ -24,14 +25,14 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://abhitay.me/" />
   <meta property="og:title" content="Abhitay Shinde | Data Scientist" />
-  <meta property="og:description" content="Abhitay Shinde is a Data Scientist focused on causal inference, experimentation, GenAI personalization, and growth optimization across fintech and product analytics." />
+  <meta property="og:description" content="Abhitay Shinde is a Data Scientist building production LLM agents, RAG systems, and machine learning models across insurance, banking, and wealth management." />
   <meta property="og:image" content="https://abhitay.me/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Abhitay Shinde, Data Scientist" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Abhitay Shinde | Data Scientist" />
-  <meta name="twitter:description" content="Abhitay Shinde is a Data Scientist focused on causal inference, experimentation, GenAI personalization, and growth optimization across fintech and product analytics." />
+  <meta name="twitter:description" content="Abhitay Shinde is a Data Scientist building production LLM agents, RAG systems, and machine learning models across insurance, banking, and wealth management." />
   <meta name="twitter:image" content="https://abhitay.me/og-image.png" />
   <script type="application/ld+json">
 [
@@ -61,14 +62,14 @@
       }
     ],
     "knowsAbout": [
-      "Causal Inference",
-      "Experimentation",
-      "A/B Testing",
+      "Large Language Models",
+      "LLM Agents",
+      "Retrieval-Augmented Generation",
+      "LLM Evaluation",
       "Machine Learning",
       "Generative AI",
-      "Retrieval-Augmented Generation",
-      "Product Analytics",
-      "Uplift Modeling"
+      "Causal Inference",
+      "A/B Testing"
     ],
     "sameAs": [
       "https://www.linkedin.com/in/abhitay",
@@ -103,33 +104,20 @@
         <a href="#publications">Publications</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
-        <a class="btn" href="Shinde-Resume.pdf" target="_blank">Resume</a>
       </div>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section id="about" class="hero hero-home">
-    <div class="hero-masthead">
-      <span>Data Scientist</span>
-      <span class="masthead-sep" aria-hidden="true">·</span>
-      <span>New York, NY</span>
-    </div>
-
-    <h1>I build models that turn messy data<br>into <span class="hl">decisions people act on</span></h1>
-
-    <p class="lead">
-      A data scientist blending generative AI, machine learning, and experimentation
-      to help teams make confident, evidence-based decisions.
+  <section id="about" class="hero hero-home hero-nyc">
+    <h1 class="sr-only">Abhitay Shinde, Data Scientist</h1>
+    <p class="nyc-lead">
+      A data scientist building production LLM agents, retrieval systems, and machine
+      learning models, and measuring whether they <span class="cap-em">actually work</span>
     </p>
-
-    <div class="hero-contact">
-      <a href="mailto:abhitayshinde@gmail.com">abhitayshinde@gmail.com</a>
-      <a href="tel:+16462250802">(646) 225-0802</a>
-      <a href="https://www.linkedin.com/in/abhitay" target="_blank">LinkedIn</a>
-      <a href="https://github.com/Abhitay" target="_blank">GitHub</a>
-      <a href="https://scholar.google.com/citations?user=f0wnYuYAAAAJ&hl=en" target="_blank">Google Scholar</a>
-    </div>
+    <figure class="nyc-figure">
+      <img src="figures/nyc-hero.svg" width="1600" height="700" alt="An illustrated block of Manhattan: brownstones, setback towers with water tanks, Hudson piers stacked with containers, and an elevated rail carrying cubes into a dark Art Deco tower whose windows light up floor by floor.">
+    </figure>
 
     <a class="rail" href="#experience" data-rail="Scroll" aria-label="Scroll to experience"></a>
   </section>
@@ -140,187 +128,187 @@
     <h2 class="section-eyebrow"><span class="sec-index" aria-hidden="true">01</span><span class="sec-kicker">Experience</span><span class="sec-caption">an idea of what my<br><span class="cap-em">day-to-day</span> looks like<span class="type-caret" aria-hidden="true"></span></span></h2>
 
     <div id="professional-experience">
-      <div class="experience-card">
-        <span class="dates">Feb 2026 – Aug 2026</span>
-        <div class="experience-header">
-          <div class="exp-id">
-            <span class="company-logo"><img src="logos/ask2ai.jpeg" alt="Ask2AI logo"></span>
+      <article class="role-row">
+        <div class="role-text">
+          <div class="role-id">
+            <span class="company-logo"><img src="logos/cvs.svg" alt="CVS Health logo"></span>
             <div>
-              <h4 class="role">Data Scientist <span class="role-focus">Customer Acquisition</span></h4>
-              <p class="company">Ask2AI · New York, NY</p>
+              <h4 class="role">Data Scientist</h4>
+              <p class="company">CVS Health · New York, NY</p>
+              <p class="role-dates">Aug 2026 – Present</p>
             </div>
           </div>
+          <p class="exp-summary">Built and own the decision engine for insurance claims that fail automatic processing, with LLM agentic workflows and a RAG-enhanced shared knowledge base.</p>
+          <div class="impact-strip">
+            <span class="impact-item">Claude Agents</span>
+            <span class="impact-item">RAG</span>
+            <span class="impact-item">LLM-Generated SQL</span>
+          </div>
         </div>
-        <div class="impact-strip">
-          <span class="impact-item">Feature Engineering</span>
-          <span class="impact-item">Causal Inference</span>
-          <span class="impact-item">Polars</span>
-        </div>
-        <ul>
-          <li>Corrected selection bias in the scoring model, by building a feature engineering and causal inference pipeline in Python and Polars that integrated 11 source systems into a unified 30 million customer dataset.</li>
-          <li>Scored the rejected-applicant population at 0.86 held-out AUC, by training gradient-boosted models within a Double Machine Learning framework to correct the selection bias in approved-only training data.</li>
-          <li>Expanded the approvable population by 15% at flat expected default, by handing corrected scores to credit policy.</li>
-        </ul>
-      </div>
+        <p class="role-stat"><strong>$5M</strong><span>projected yearly savings</span></p>
+      </article>
 
-      <div class="experience-card">
-        <span class="dates">Jul 2025 – Aug 2025</span>
-        <div class="experience-header">
-          <div class="exp-id">
+      <article class="role-row">
+        <div class="role-text">
+          <div class="role-id">
+            <span class="company-logo"><img src="logos/ask2ai.jpeg" alt="Ask2AI logo"></span>
+            <div>
+              <h4 class="role">Data Scientist</h4>
+              <p class="company">Ask2AI · New York, NY</p>
+              <p class="role-dates">Feb 2026 – Aug 2026</p>
+            </div>
+          </div>
+          <p class="exp-summary">Used causal models to show which credit card approvals and which marketing channels actually pay off.</p>
+          <div class="impact-strip">
+            <span class="impact-item">Double ML</span>
+            <span class="impact-item">Uplift Modeling</span>
+            <span class="impact-item">Difference-in-Differences</span>
+          </div>
+        </div>
+        <p class="role-stat"><strong>+15%</strong><span>credit card approvals across 700K applications, at the same default risk</span></p>
+      </article>
+
+      <article class="role-row">
+        <div class="role-text">
+          <div class="role-id">
             <span class="company-logo"><img src="logos/julius_baer.jpeg" alt="Julius Baer logo"></span>
             <div>
-              <h4 class="role">Data Science Intern <span class="role-focus">Generative AI &amp; Personalization</span></h4>
+              <h4 class="role">Data Science Intern</h4>
               <p class="company">Julius Baer · New York, NY</p>
+              <p class="role-dates">Jun 2025 – Sep 2025</p>
             </div>
           </div>
+          <p class="exp-summary">Built a LangGraph agent that drafts wealth management documents for clients and checks its own work against the firm's compliance rubric.</p>
+          <div class="impact-strip">
+            <span class="impact-item">LangGraph Agents</span>
+            <span class="impact-item">LLM-as-a-Judge</span>
+            <span class="impact-item">Human-in-the-Loop</span>
+          </div>
         </div>
-        <div class="impact-strip">
-          <span class="impact-item">Agentic LangGraph</span>
-          <span class="impact-item">LLM-as-a-Judge</span>
-          <span class="impact-item">RAG</span>
-        </div>
-        <ul>
-          <li>Replaced the analyst-and-copywriter handoff for client-facing investment documents, by engineering an agentic LangGraph system retrieving client holdings, stated preferences, and live market news into a single generated draft.</li>
-          <li>Automated compliance review at 86% agreement with human reviewers, by building an LLM-as-a-judge critic that scored each draft against the firm's rubric and regenerated failures until they passed.</li>
-          <li>Cut content selection time for relationship managers by 35%, by shipping the pipeline as a chat interface with human-in-the-loop revision, letting RMs iterate on a living client document.</li>
-          <li>Surfaced a 25% engagement lift, using exploratory analysis on customer data in Python and SQL against matched controls.</li>
-        </ul>
-      </div>
+        <p class="role-stat"><strong>4h <span class="m-arrow">→</span> 30m</strong><span>to draft a client document</span></p>
+      </article>
 
-      <div class="experience-card concurrent-first">
-        <span class="dates">Jan 2025 – May 2025</span>
-        <div class="experience-header">
-          <div class="exp-id">
+      <article class="role-row">
+        <div class="role-text">
+          <div class="role-id">
             <span class="company-logo"><img src="logos/ask2ai.jpeg" alt="Ask2AI logo"></span>
             <div>
-              <h4 class="role">Data Scientist Co-op <span class="role-focus">Customer Acquisition</span></h4>
+              <h4 class="role">Data Science Co-op</h4>
               <p class="company">Ask2AI · New York, NY</p>
+              <p class="role-dates">Jan 2025 – May 2025</p>
             </div>
           </div>
+          <p class="exp-summary">Unified the company's customer data and prototyped the first causal models the team later scaled.</p>
+          <div class="impact-strip">
+            <span class="impact-item">Feature Engineering</span>
+            <span class="impact-item">Polars</span>
+            <span class="impact-item">Uplift Modeling</span>
+          </div>
         </div>
-        <div class="impact-strip">
-          <span class="impact-item">Uplift Modeling</span>
-          <span class="impact-item">DiD</span>
-          <span class="impact-item">Mixed-Integer Optimization</span>
-        </div>
-        <ul>
-          <li>Improved cross-channel ROI attribution by 22% and identified optimal credit limit thresholds, by building uplift models and difference-in-differences designs that isolated incremental campaign impact from last-touch bias.</li>
-          <li>Lifted customer LTV 12% and cut churn 25%, by pairing uplift modeling with mixed-integer optimization to reallocate acquisition budget across channels.</li>
-        </ul>
-      </div>
+        <p class="role-stat"><strong>30M</strong><span>customers in one dataset, the base for the 2026 causal models</span></p>
+      </article>
 
-      <div class="experience-card concurrent-last">
-        <span class="dates">Jan 2025 – May 2025</span>
-        <div class="experience-header">
-          <div class="exp-id">
+      <article class="role-row">
+        <div class="role-text">
+          <div class="role-id">
             <span class="company-logo"><img src="logos/td_bank.jpeg" alt="TD Bank logo"></span>
             <div>
-              <h4 class="role">Data Scientist Capstone <span class="role-focus">Customer Analytics &amp; Segmentation</span></h4>
+              <h4 class="role">Data Science Capstone</h4>
               <p class="company">TD Bank · New York, NY</p>
+              <p class="role-dates">Jan 2025 – May 2025</p>
             </div>
           </div>
+          <p class="exp-summary">Built a fraud model on bank transaction data and proved its lift over the existing rules engine.</p>
+          <div class="impact-strip">
+            <span class="impact-item">XGBoost</span>
+            <span class="impact-item">SHAP</span>
+            <span class="impact-item">PySpark</span>
+          </div>
         </div>
-        <div class="impact-strip">
-          <span class="impact-item">Customer Analytics</span>
-          <span class="impact-item">Fraud Detection</span>
-          <span class="impact-item">XGBoost</span>
-        </div>
-        <ul>
-          <li>Raised fraud model precision-recall AUC from 0.20 to 0.67, by training XGBoost with SHAP on 100 million transactions.</li>
-          <li>Validated fraud-detection strategy for senior leadership, by quantifying incremental catch rate against a holdout.</li>
-          <li>Shaped segmentation and anti-money-laundering strategy, by clustering customers on transaction behavior and delivering automated reporting on the resulting risk tiers.</li>
-        </ul>
-      </div>
+        <p class="role-stat"><strong>+14%</strong><span>more fraud caught than the rules engine, across 100M transactions</span></p>
+      </article>
 
-      <div class="experience-card">
-        <span class="dates">Sep 2024 – Jan 2025</span>
-        <div class="experience-header">
-          <div class="exp-id">
+      <article class="role-row">
+        <div class="role-text">
+          <div class="role-id">
             <span class="company-logo"><img src="logos/columbia.jpeg" alt="Columbia University logo"></span>
             <div>
-              <h4 class="role">Teaching Assistant <span class="role-focus">Algorithms to Data Science</span></h4>
+              <h4 class="role">Teaching Assistant</h4>
               <p class="company">Columbia University · New York, NY</p>
+              <p class="role-dates">Sep 2024 – Jan 2025</p>
             </div>
           </div>
+          <p class="exp-summary">Ran weekly sessions and wrote A/B testing and modeling case studies for an applied data science course.</p>
+          <div class="impact-strip">
+            <span class="impact-item">Student Mentorship</span>
+            <span class="impact-item">Experiment Design</span>
+          </div>
         </div>
-        <div class="impact-strip">
-          <span class="impact-item">Student Mentorship</span>
-          <span class="impact-item">Experiment Design</span>
-        </div>
-        <ul>
-          <li>Mentored 250+ MS students on ML algorithms, analytical reasoning, experiment design, and inference through structured weekly sessions.</li>
-          <li>Designed case studies and assignments on A/B test design, modeling, and data-driven decision-making for applied data science coursework.</li>
-        </ul>
-      </div>
+        <p class="role-stat"><strong>250+</strong><span>MS students mentored</span></p>
+      </article>
     </div>
 
     <div id="early-experience">
       <p class="sub-eyebrow">Earlier Experience &amp; Internships</p>
 
       <div class="early-list" id="early-list">
-        <div class="experience-card">
-          <span class="dates">May 2023 – Nov 2023</span>
-          <div class="experience-header">
-            <div class="exp-id">
+        <article class="role-row">
+          <div class="role-text">
+            <div class="role-id">
               <span class="company-logo"><img src="logos/nfil.jpeg" alt="Navin Fluorine logo"></span>
               <div>
-                <h4 class="role">Data Science Intern <span class="role-focus">Operational Analytics</span></h4>
+                <h4 class="role">Data Science Intern</h4>
                 <p class="company">Navin Fluorine International Limited · Mumbai, IN</p>
+                <p class="role-dates">May 2023 – Nov 2023</p>
               </div>
             </div>
-          </div>
-          <div class="impact-strip">
+            <p class="exp-summary">Built a predictive maintenance pipeline with XGBoost and Airflow, plus anomaly detection that flagged high-risk equipment events before they failed.</p>
+            <div class="impact-strip">
             <span class="impact-item">Predictive Maintenance</span>
             <span class="impact-item">Operational Analytics</span>
-          </div>
-          <ul>
-            <li>Reduced equipment downtime by 35% and cut ingestion latency by 40% by architecting a predictive pipeline with XGBoost and Airflow.</li>
-            <li>Lifted recall 15% and shortened repair cycles by deploying anomaly detection using XGBoost and Isolation Forest to surface high-risk events.</li>
-          </ul>
-        </div>
-
-        <div class="experience-card">
-          <span class="dates">Dec 2021 – May 2022</span>
-          <div class="experience-header">
-            <div class="exp-id">
-              <span class="company-logo"><img src="logos/e_revbay.jpeg" alt="E-Revbay logo"></span>
-              <div>
-                <h4 class="role">Founding IT Intern <span class="role-focus">Acquisition &amp; Retention Analytics</span></h4>
-                <p class="company">E-Revbay Pvt. Ltd. · Mumbai, IN</p>
-              </div>
             </div>
           </div>
-          <div class="impact-strip">
+          <p class="role-stat"><strong>35%</strong><span>less equipment downtime</span></p>
+        </article>
+
+        <article class="role-row">
+          <div class="role-text">
+            <div class="role-id">
+              <span class="company-logo"><img src="logos/finqy-mark.png" alt="FinQy logo"></span>
+              <div>
+                <h4 class="role">IT Intern</h4>
+                <p class="company">FinQy · Mumbai, IN</p>
+                <p class="role-dates">Dec 2021 – May 2022</p>
+              </div>
+            </div>
+            <p class="exp-summary">Led acquisition analytics pipelines on Equifax data with SQL and Python, and built real-time Tableau dashboards for root-cause analysis.</p>
+            <div class="impact-strip">
             <span class="impact-item">Acquisition Analytics</span>
             <span class="impact-item">Retention Analytics</span>
+            </div>
           </div>
-          <ul>
-            <li>Increased qualified customer leads by 50% per quarter by leading acquisition analytics pipelines using Equifax data, SQL, and Python.</li>
-            <li>Eliminated 25% of manager intervention time and accelerated response by building real-time dashboards and root-cause pipelines in Tableau.</li>
-          </ul>
-        </div>
+          <p class="role-stat"><strong>+50%</strong><span>qualified leads per quarter</span></p>
+        </article>
 
-        <div class="experience-card">
-          <span class="dates">Jun 2021 – Aug 2021</span>
-          <div class="experience-header">
-            <div class="exp-id">
+        <article class="role-row">
+          <div class="role-text">
+            <div class="role-id">
               <span class="company-logo"><img src="logos/verzeo.jpeg" alt="Verzeo logo"></span>
               <div>
                 <h4 class="role">Artificial Intelligence Intern</h4>
                 <p class="company">Verzeo · Remote</p>
+                <p class="role-dates">Jun 2021 – Aug 2021</p>
               </div>
             </div>
-          </div>
-          <div class="impact-strip">
+            <p class="exp-summary">Cleaned and engineered features for a diamond classification model, and built a CNN that recognizes flower species from images.</p>
+            <div class="impact-strip">
             <span class="impact-item">Data Preprocessing</span>
             <span class="impact-item">Computer Vision</span>
             <span class="impact-item">CNN</span>
+            </div>
           </div>
-          <ul>
-            <li>Processed tabular diamond datasets for classification, improving model accuracy by 17% through data cleaning and feature engineering.</li>
-            <li>Built flower image recognition with CNN techniques, achieving 85% accuracy while reducing error rates by 15%.</li>
-          </ul>
-        </div>
+          <p class="role-stat"><strong>85%</strong><span>image recognition accuracy</span></p>
+        </article>
       </div>
     </div>
 
@@ -334,77 +322,73 @@
     <h2 class="section-eyebrow"><span class="sec-index" aria-hidden="true">02</span><span class="sec-kicker">Selected Projects</span><span class="sec-caption">built after hours, on curiosity and <span class="cap-em">too much coffee</span><span class="type-caret" aria-hidden="true"></span></span></h2>
 
     <div id="case-studies" class="work-list">
-      <a class="work-item" href="hybrid-retrieval-eval-harness.html">
+      <a class="work-item" href="benefits-rag-copilot.html">
+        <div class="work-thumb" aria-hidden="true">
+<!-- THUMB-benefits-copilot:START -->
+<img src="figures/proj-benefits-copilot.svg" width="480" height="300" loading="lazy" alt="">
+<!-- THUMB-benefits-copilot:END -->
+        </div>
         <div class="work-aside">
           <div class="card-tags">
             <span class="tag">RAG</span>
             <span class="tag">Hybrid Search</span>
-            <span class="tag">Reranking</span>
-            <span class="tag">LLM-as-Judge</span>
+            <span class="tag">Query Routing</span>
+            <span class="tag">Semantic Cache</span>
           </div>
-          <span class="read-time">12 min read</span>
+          <span class="read-time">5 min read</span>
         </div>
         <div class="work-main">
-          <h3>Hybrid RAG Retrieval + Automated Evaluation Harness</h3>
+          <h3>Benefits RAG Copilot over Health-Plan Documents</h3>
           <p>
-            A support bot that answers from product manuals, built to handle both exact error codes and vaguely-worded problems. A companion system turns its own chat logs into test cases that catch where its answers go wrong.
+            An AI assistant that answers health-plan questions from the official documents, backs every sentence with its source, looks up billing codes exactly, and asks which plan you mean instead of guessing.
           </p>
           <span class="arrow-link">Explore the analysis →</span>
         </div>
       </a>
 
-      <a class="work-item" href="human-gated-agent-orchestration.html">
+      <a class="work-item" href="llm-insights-engine.html">
+        <div class="work-thumb" aria-hidden="true">
+<!-- THUMB-insights-engine:START -->
+<img src="figures/proj-insights-engine.svg" width="480" height="300" loading="lazy" alt="">
+<!-- THUMB-insights-engine:END -->
+        </div>
+        <div class="work-aside">
+          <div class="card-tags">
+            <span class="tag">LLM Features</span>
+            <span class="tag">Topic Modeling</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">SHAP</span>
+          </div>
+          <span class="read-time">5 min read</span>
+        </div>
+        <div class="work-main">
+          <h3>LLM Insights Engine: Does the LLM Make the Model Better?</h3>
+          <p>
+            An AI reads thousands of patient reviews and turns them into data and trends, then a step-by-step test shows which of that work actually improves a prediction model, and what each improvement costs.
+          </p>
+          <span class="arrow-link">Explore the analysis →</span>
+        </div>
+      </a>
+
+      <a class="work-item" href="gated-support-agent.html">
+        <div class="work-thumb" aria-hidden="true">
+<!-- THUMB-gated-agent:START -->
+<img src="figures/proj-gated-agent.svg" width="480" height="300" loading="lazy" alt="">
+<!-- THUMB-gated-agent:END -->
+        </div>
         <div class="work-aside">
           <div class="card-tags">
             <span class="tag">Agents</span>
-            <span class="tag">Tool Calling</span>
-            <span class="tag">Human-in-the-Loop</span>
-            <span class="tag">Pydantic</span>
-          </div>
-          <span class="read-time">9 min read</span>
-        </div>
-        <div class="work-main">
-          <h3>Human-Gated Agent for Refund Automation</h3>
-          <p>
-            A customer-service AI agent that looks up orders and issues refunds on its own, but has to pause for human approval before it can actually move any money.
-          </p>
-          <span class="arrow-link">Explore the analysis →</span>
-        </div>
-      </a>
-
-      <a class="work-item" href="semantic-caching-tradeoff.html">
-        <div class="work-aside">
-          <div class="card-tags">
-            <span class="tag">LLMOps</span>
-            <span class="tag">Semantic Cache</span>
-            <span class="tag">Embeddings</span>
-            <span class="tag">FAISS</span>
-          </div>
-          <span class="read-time">9 min read</span>
-        </div>
-        <div class="work-main">
-          <h3>Semantic Caching for LLM Cost & Latency</h3>
-          <p>
-            A cache that recognizes when two questions mean the same thing and reuses the earlier answer, cutting cost and wait time, with a safeguard against serving an answer to the wrong question.
-          </p>
-          <span class="arrow-link">Explore the analysis →</span>
-        </div>
-      </a>
-
-      <a class="work-item" href="finetuned-guarded-text-to-sql.html">
-        <div class="work-aside">
-          <div class="card-tags">
-            <span class="tag">LoRA</span>
-            <span class="tag">Fine-Tuning</span>
+            <span class="tag">MCP</span>
             <span class="tag">Guardrails</span>
-            <span class="tag">Text-to-SQL</span>
+            <span class="tag">Human-in-the-Loop</span>
           </div>
-          <span class="read-time">13 min read</span>
+          <span class="read-time">5 min read</span>
         </div>
         <div class="work-main">
-          <h3>Fine-Tuned, Guarded Text-to-SQL Copilot</h3>
+          <h3>Gated Support Agent for Bank Disputes</h3>
           <p>
-            A tool that turns plain-English questions into database queries. It is small enough to run on a laptop, and a guard checks every query and blocks anything that could touch data it should not.
+            An AI agent that handles card disputes and fee refunds on its own, but needs a person's approval before any money moves, with the bank's limits built into the system rather than left to the AI.
           </p>
           <span class="arrow-link">Explore the analysis →</span>
         </div>
@@ -492,10 +476,10 @@
           <span class="company-logo"><img src="logos/columbia.jpeg" alt="Columbia University logo"></span>
           <div>
             <h4 class="role">Columbia University</h4>
-            <p class="company">M.S. Data Science · New York, NY <span class="gpa">· GPA 3.7 / 4.0</span></p>
+            <p class="company">M.S. Data Science (AI Specialization) · New York, NY <span class="gpa">· GPA 3.7 / 4.0</span></p>
           </div>
         </div>
-        <span class="dates">Aug 2024 – Dec 2025</span>
+        <span class="dates">Sep 2024 – Dec 2025</span>
       </div>
     </div>
 
@@ -505,7 +489,7 @@
           <span class="company-logo"><img src="logos/nmims.jpeg" alt="NMIMS University logo"></span>
           <div>
             <h4 class="role">NMIMS University</h4>
-            <p class="company">B.Tech (Hons.) Data Science / Analytics · Mumbai, India <span class="gpa">· GPA 3.9 / 4.0</span></p>
+            <p class="company">B.Tech. (Honors) Computer Engineering · Mumbai, India <span class="gpa">· GPA 3.9 / 4.0</span></p>
           </div>
         </div>
         <span class="dates">Jun 2020 – May 2024</span>
@@ -569,7 +553,7 @@
   <section id="contact" class="contact">
     <span class="rail" data-rail="05 · Contact" aria-hidden="true"></span>
     <h2 class="section-eyebrow"><span class="sec-index" aria-hidden="true">05</span><span class="sec-kicker">Contact</span><span class="sec-caption">always up for a hard problem, or a good <span class="cap-em">conversation</span><span class="type-caret" aria-hidden="true"></span></span></h2>
-    <p>Always happy to discuss data science, experimentation, causal inference, and GenAI applications.</p>
+    <p>Always happy to discuss data science, LLM agents, RAG, evaluation, and machine learning.</p>
 
     <div class="contact-links">
       <a class="pill-link primary" href="mailto:abhitayshinde@gmail.com">abhitayshinde@gmail.com</a>

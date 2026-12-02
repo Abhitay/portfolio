@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Case study: an AI-assisted analysis of 5,000 patient drug reviews, where an LLM extracts structured details, proposes new features and names emerging topics, and a step-by-step model comparison measures what each AI contribution adds and costs." />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6V9RNG3QS4"></script>
+  <script src="scripts/ga.js"></script>
+  <script src="scripts/main.js" defer></script>
+  <title>LLM Insights Engine | Case Study</title>
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+
+  <link rel="canonical" href="https://abhitay.me/llm-insights-engine.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Abhitay Shinde" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Abhitay Shinde" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://abhitay.me/llm-insights-engine.html" />
+  <meta property="og:title" content="LLM Insights Engine | Case Study" />
+  <meta property="og:description" content="Case study: an AI-assisted analysis of 5,000 patient drug reviews, where an LLM extracts structured details, proposes new features and names emerging topics, and a step-by-step model comparison measures what each AI contribution adds and costs." />
+  <meta property="og:image" content="https://abhitay.me/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Abhitay Shinde, Data Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LLM Insights Engine | Case Study" />
+  <meta name="twitter:description" content="Case study: an AI-assisted analysis of 5,000 patient drug reviews, where an LLM extracts structured details, proposes new features and names emerging topics, and a step-by-step model comparison measures what each AI contribution adds and costs." />
+  <meta name="twitter:image" content="https://abhitay.me/og-image.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Does the LLM Actually Make the Model Better?",
+  "description": "Case study: an AI-assisted analysis of 5,000 patient drug reviews, where an LLM extracts structured details, proposes new features and names emerging topics, and a step-by-step model comparison measures what each AI contribution adds and costs.",
+  "url": "https://abhitay.me/llm-insights-engine.html",
+  "image": "https://abhitay.me/og-image.png",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Abhitay Shinde",
+    "url": "https://abhitay.me/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Abhitay Shinde",
+    "url": "https://abhitay.me/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://abhitay.me/llm-insights-engine.html"
+  }
+}
+  </script>
+</head>
+<body class="view-tech">
+
+  <nav>
+    <div class="left"><a href="index.html">Abhitay Shinde</a></div>
+    <div class="right">
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="crumb-sep">/</span>
+      <a href="index.html#projects">Case Studies</a>
+      <span class="crumb-sep">/</span>
+      <span>LLM Insights Engine</span>
+    </div>
+  </section>
+
+  <section class="hero">
+    <h1>Does the LLM Actually Make the Model Better?</h1>
+    <p class="subtitle"><span class="only-plain">An AI reads thousands of patient reviews and turns them into data and trends, and a step-by-step test shows which of that work is worth paying for.</span><span class="only-tech">LLM-assisted feature engineering on 5,000 drug reviews, judged by marginal holdout lift: schema-validated extraction, sandboxed LLM-proposed features and topic trends, scored on an XGBoost feature ladder with paired bootstrap deltas and cost per point.</span></p>
+    <div class="tech-tags">
+      <span class="tag">LLM Feature Engineering</span>
+      <span class="tag">Structured Outputs</span>
+      <span class="tag">Embeddings</span>
+      <span class="tag">Topic Modeling</span>
+      <span class="tag">XGBoost</span>
+      <span class="tag">SHAP</span>
+      <span class="tag">Calibration</span>
+    </div>
+    <p class="research-meta case-repo"><a href="https://github.com/Abhitay/llm-insights-engine" target="_blank">Code on GitHub</a></p>
+  </section>
+
+  <section id="tldr" class="tldr">
+    <h2>TL;DR</h2>
+    <div class="only-plain"><p>An AI acts as an analyst's assistant on 5,000 patient drug reviews. It pulls details like side effects and severity out of each review, suggests new things to measure, and names the topics people are talking about more. Then a standard prediction model adds that AI work <strong>one piece at a time</strong> and measures whether each piece helps it spot negative reviews, and what each improvement costs. The final report is written by the AI, but every number in it is calculated, never made up.</p>
+    <p><strong>Results</strong> (2,000 reviews, 400 held back): the details the AI pulled out of each review raised the score from 0.90 to 0.96, a gain of +0.06 (range +0.04 to +0.09), and still helped when the model saw only the first 25 words. The features the AI suggested added nothing measurable and were the first thing to cut. The AI calls were answered by Claude through Claude Code, not a paid API.</p></div>
+    <div class="only-tech"><p>An evaluation of the LLM as a feature engineer, judged by <strong>marginal holdout lift per unit cost</strong>. Data: a fixed 5,000-row sample of the UCI Drug Review dataset; target <code>rating ≤ 4</code> (25.1% positive). LLM stages: profiling (hypotheses and up to 8 pandas feature functions), batch extraction (20 reviews per call, Pydantic-validated, Cohen's κ against hand labels), and topic naming over k-means clusters with an emerging-topic test.</p>
+    <p>An XGBoost ladder adds feature blocks in a fixed order on fixed folds and a fixed holdout, reporting paired bootstrap ΔAUC, tokens per +0.01 AUC, SHAP and calibration, plus a first-25-words framing as a robustness check. <strong>Results</strong> (n = 2,000; 400 holdout): LLM-extracted fields Δ AUC +0.060 [0.037, 0.087] over TF-IDF + embeddings on full text and +0.046 [0.016, 0.073] on the first 25 words; LLM-proposed features Δ +0.001 [−0.003, 0.005]. Extraction κ vs a Claude Sonnet reference annotator: 0.81 to 0.95.</p>
+    <p><strong>Stack:</strong> Python, pandas, scikit-learn, XGBoost, SHAP, Pydantic. One provider-agnostic <code>llm.py</code> (<code>complete</code>, <code>embed</code>) with a response cache, so reruns cost nothing.</p></div>
+  </section>
+
+  <section id="contents" class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#idea"><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></a></li>
+      <li><a href="#how"><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></a>
+        <ul>
+          <li><a href="#step-data"><span class="only-plain">The data and the question</span><span class="only-tech">Data, target and leakage control</span></a></li>
+          <li><a href="#step-classic"><span class="only-plain">The cheap baseline</span><span class="only-tech">Baseline rungs</span></a></li>
+          <li><a href="#step-llm"><span class="only-plain">What the AI adds</span><span class="only-tech">LLM stages: extraction, proposed features, topics</span></a></li>
+          <li><a href="#step-ladder"><span class="only-plain">The step-by-step test</span><span class="only-tech">The XGBoost feature ladder</span></a></li>
+          <li><a href="#step-report"><span class="only-plain">A report that cannot invent numbers</span><span class="only-tech">Templated report generation</span></a></li>
+        </ul>
+      </li>
+      <li><a href="#measured"><span class="only-plain">How It Is Measured</span><span class="only-tech">Evaluation Protocol</span></a></li>
+      <li><a href="#results"><span class="only-plain">Results</span><span class="only-tech">Results</span></a></li>
+    </ol>
+  </section>
+
+  <section id="idea">
+    <h2><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></h2>
+    <div class="only-plain"><p>
+      A drug-safety analyst gets thousands of patient reviews. One reads: <em>"Worked for my migraines but the dizziness
+      was so bad I stopped after two weeks. 3/10."</em> That one sentence holds a side effect, how bad it was, whether the
+      drug worked, and why the patient stopped. Pulling that out by hand doesn't scale. An AI can do it in seconds.
+    </p>
+    <p>
+      But "the AI can pull it out" is not the same as "it's worth paying for". Cheap, standard ways of turning text into
+      numbers may already capture most of the same signal, and an idea the AI suggests can sound clever and still add
+      nothing.
+    </p>
+    <p>
+      So the idea is to <strong>let the AI do the analyst's grunt work, then let a plain model decide whether it was worth
+      it</strong>. Each piece of AI work has to earn its place by improving the same model, measured the same way, against
+      the cheap version.
+    </p></div>
+    <div class="only-tech"><p>
+      The practical question for a team is not whether an LLM <em>can</em> extract structure from text, but what it adds
+      <strong>on the margin</strong> over cheap text representations, per dollar. Answering that honestly means
+      controlling four failure modes:
+    </p>
+    <ul>
+      <li><strong>Target leakage.</strong> A low rating is mostly stated in the review, so an extracted sentiment field sits close to the label by construction. <code>usefulCount</code> accrues after posting and tracks the rating, so it is excluded under a predict-at-posting framing.</li>
+      <li><strong>Selection bias.</strong> LLM-proposed features chosen on cross-validation inflate the CV score of that rung; only the untouched holdout is unbiased.</li>
+      <li><strong>Unreliable extraction.</strong> Fields the LLM fills inconsistently add noise that looks like signal on small samples.</li>
+      <li><strong>Hallucinated statistics.</strong> A narrative report written by an LLM will happily invent numbers unless it is mechanically prevented.</li>
+    </ul>
+    <p>The pipeline is built so that "no detectable lift" is a valid, reportable outcome.</p></div>
+  </section>
+
+  <section id="how">
+    <h2><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></h2>
+    <div class="only-plain"><p>Picture the pipeline as a container yard. The numbers follow the sections below.</p></div>
+    <div class="only-tech"><p>Each numbered component maps to one subsection below. Three feature sources converge on the ladder, which adds them as nested blocks under identical training conditions; topic trends bypass the model and feed the report directly.</p></div>
+    <div class="fig fig-3d">
+      <div class="fig-svg"><img src="figures/case-insights-engine.svg" width="960" height="540" loading="lazy" alt="Raw reviews arrive as an unsorted pile and get a plain, cheap measurement first. The crane is the AI: it reads, labels and sorts them into topic rows whose heights trace each topic over time, and the dark row is the one growing fastest. The staircase tests one more block of features per step, and the office board reports only numbers the yard measured."></div>
+      <ol class="fig-key">
+        <li><a href="#step-data"><span class="fig-key-n">1</span><span class="only-plain">The pile: the raw reviews</span><span class="only-tech">Raw data and target</span></a></li>
+        <li><a href="#step-classic"><span class="fig-key-n">2</span><span class="only-plain">The weighbridge: the cheap baseline</span><span class="only-tech">Baseline rungs</span></a></li>
+        <li><a href="#step-llm"><span class="fig-key-n">3</span><span class="only-plain">The crane: what the AI adds</span><span class="only-tech">LLM extraction, features, topics</span></a></li>
+        <li><a href="#step-ladder"><span class="fig-key-n">4</span><span class="only-plain">The staircase: one block per step</span><span class="only-tech">Nested XGBoost feature ladder</span></a></li>
+        <li><a href="#step-report"><span class="fig-key-n">5</span><span class="only-plain">The office board: measured numbers only</span><span class="only-tech">Templated report</span></a></li>
+      </ol>
+      <p class="caption"><span class="only-plain">Raw reviews arrive as an unsorted pile and get a plain, cheap measurement first. The crane is the AI: it reads, labels and sorts them into topic rows whose heights trace each topic over time, and the dark row is the one growing fastest. The staircase tests one more block of features per step, and the office board reports only numbers the yard measured.</span><span class="only-tech">Raw data, then baseline rungs (weighbridge), then LLM extraction, proposed features and topic clustering (crane); topic share over time is drawn as the sorted rows, the dark row being the emerging topic. The nested feature ladder (staircase) feeds a templated report whose numbers all come from metrics.json.</span></p>
+    </div>
+
+    <h3 id="step-data">1 · <span class="only-plain">The data and the question</span><span class="only-tech">Data, target and leakage control</span></h3>
+    <div class="only-plain"><p>
+      5,000 reviews from a public dataset of Drugs.com reviews: the text, the drug, the condition, the date and a 1 to 10
+      rating. The model's job is to predict a negative review (4 or below), which is about a quarter of them. "Helpful"
+      vote counts are left out on purpose: votes pile up after a review is posted and follow the rating, so using them would
+      leak the answer.
+    </p></div>
+    <div class="only-tech"><p>
+      A fixed, checksummed 5,000-row sample of the UCI Drug Review dataset (review text, drug, condition, date, rating).
+      Binary target <code>low_rating = rating ≤ 4</code>, 25.1% positive. <code>usefulCount</code> is excluded as
+      post-hoc. The split is random, not temporal, which is stated as a limitation; the same drug and year can appear on
+      both sides.
+    </p></div>
+    <h3 id="step-classic">2 · <span class="only-plain">The cheap baseline</span><span class="only-tech">Baseline rungs</span></h3>
+    <div class="only-plain"><p>
+      Before any AI work, the model is given the basic columns, then counts of words and short phrases, then numeric
+      summaries of each review's meaning. These cost almost nothing and set the bar every piece of AI work has to beat.
+    </p></div>
+    <div class="only-tech"><p>
+      Rung 1: tabular features (condition, drug, year, month). Rung 2: adds TF-IDF over 1 to 2 grams, 3,000 terms. Rung 3:
+      adds sentence embeddings reduced to 64 dimensions with PCA. These are near-zero marginal cost and define the bar every
+      LLM rung must clear.
+    </p></div>
+    <h3 id="step-llm">3 · <span class="only-plain">What the AI adds</span><span class="only-tech">LLM stages: extraction, proposed features, topics</span></h3>
+    <div class="only-plain"><p>
+      <strong>Pulling out details:</strong> the AI reads reviews 20 at a time (250 calls in all) and fills in a fixed form
+      for each: side effects mentioned, whether it worked, how severe things were, whether the patient stopped, and the
+      overall tone. Every answer is checked against the form, and its agreement with 60 reviews I labeled by hand is
+      measured for each detail.
+    </p>
+    <p>
+      <strong>Suggesting new measures:</strong> the AI looks at the columns and a sample of rows and suggests up to 8 new
+      features as short pieces of code. They run in a locked-down environment and are kept only if they improve the score.
+    </p>
+    <p>
+      <strong>Spotting trends:</strong> reviews are grouped by what they're about, the AI names each group from its most
+      typical reviews, and a simple statistical test flags groups that grew over the last year.
+    </p></div>
+    <div class="only-tech"><p>
+      <strong>Extraction.</strong> 250 calls at 20 reviews per call return <code>sentiment</code>,
+      <code>effectiveness</code>, <code>side_effects[]</code>, <code>severity</code> and <code>discontinued</code>,
+      validated with Pydantic, retried once, and cached. Reliability is Cohen's κ per field against 60 hand-labelled
+      reviews with bootstrap CIs; fields below 0.6 are flagged and removed in a sensitivity run.
+    </p>
+    <p>
+      <strong>Proposed features.</strong> One profiling call reads the schema and 15 rows and returns hypotheses plus up to
+      8 pandas feature functions. Code is AST-filtered (no imports, dunders or file I/O), runs with stripped builtins and a
+      10-second timeout, and is rejected if constant. A feature is kept only on positive mean CV AUC, which makes that
+      rung's CV score optimistic by construction; the holdout is never used for selection.
+    </p>
+    <p>
+      <strong>Topics.</strong> k-means (k = 12) on review embeddings; the LLM names each cluster from its centroid-nearest
+      reviews and distinctive terms; quarterly topic share; a two-proportion z-test compares the last 12 months with the
+      earlier period and flags z ≥ 2. With 12 tests at that cut-off, roughly one false flag per four runs is expected.
+    </p></div>
+    <h3 id="step-ladder">4 · <span class="only-plain">The step-by-step test</span><span class="only-tech">The XGBoost feature ladder</span></h3>
+    <div class="only-plain"><p>
+      The same prediction model is trained five times, each time with one more set of inputs: basic columns, then word
+      counts, then meaning summaries, then the AI's extracted details, then the AI's suggested features. Every version is
+      trained and tested on exactly the same splits, and a fifth of the reviews is kept aside and never used to make any
+      choice. Each step answers one question: did that addition help, and by how much?
+    </p></div>
+    <div class="only-tech"><p>
+      Identical XGBoost settings, the same five stratified folds and the same 20% holdout for every rung. Each rung reports
+      CV AUC ± sd, holdout ROC AUC and PR AUC with bootstrap CIs, and a paired bootstrap of the holdout ΔAUC against the
+      previous rung with P(Δ &gt; 0) and a plain verdict. The final model gets SHAP attributions and a calibration curve. The
+      whole ladder is repeated on a <strong>first-25-words framing</strong>, where the text gives less away, so lifts are
+      not all measured at ceiling.
+    </p></div>
+    <div class="findings">
+      <strong><span class="only-plain">Design choice: "no improvement" is a valid answer</span><span class="only-tech">Design choice: a null result is a result</span></strong>
+      <div class="only-plain"><p>
+        A negative review mostly <em>says</em> it is negative, so the cheap word features already catch a lot, and the tone
+        the AI extracts sits close to the answer by design. If the AI steps add nothing over the cheap ones, that is the
+        finding, and it's worth knowing before paying to run an AI over millions of reviews.
+      </p></div>
+    <div class="only-tech"><p>
+        Each LLM rung gets a verdict from its paired delta, including "no detectable lift". Paired with tokens per +0.01 AUC,
+        that turns the ladder into a cost decision: whether LLM extraction is worth running at scale for this task, not just
+        whether it can be done.
+      </p></div>
+    </div>
+    <h3 id="step-report">5 · <span class="only-plain">A report that cannot invent numbers</span><span class="only-tech">Templated report generation</span></h3>
+    <div class="only-plain"><p>
+      The AI writes the summary report using blanks where numbers go. The pipeline fills every blank from its calculated
+      results, and any number the AI types itself is removed, so the report can't contain a statistic the analysis didn't
+      produce.
+    </p></div>
+    <div class="only-tech"><p>
+      The LLM writes prose against <code>{{placeholder}}</code> keys only. Values are injected from
+      <code>metrics.json</code>, and any digit the model emits itself is replaced with <code>[?]</code>. This makes numeric
+      hallucination in the report impossible rather than unlikely, and the smoke test asserts it.
+    </p></div>
+  </section>
+
+  <section id="measured">
+    <h2><span class="only-plain">How It Is Measured</span><span class="only-tech">Evaluation Protocol</span></h2>
+    <div class="only-plain"><ul>
+      <li><strong>Is each gain real?</strong> Each step's gain is re-calculated across many random resamples of the test reviews, and the page reports how often it stays above zero. A small gain that flips sign half the time is treated as noise.</li>
+      <li><strong>A harder version.</strong> A full review gives its rating away, so the same test also runs on just the first 25 words of each review, where the cheap features have less to work with.</li>
+      <li><strong>Cost per improvement.</strong> How much AI usage each step needs for each 0.01 of improvement in the score.</li>
+      <li><strong>Can the AI's details be trusted?</strong> Agreement with my hand labels, per detail, with a range. Details below a "substantial agreement" bar are flagged, and the test is re-run without them.</li>
+      <li><strong>Where it fails.</strong> The reviews the model got most confidently wrong, and the ones where the AI and I disagreed, picked by code rather than by hand.</li>
+    </ul></div>
+    <div class="only-tech"><ul>
+      <li><strong>Fixed design.</strong> 5,000-row checksummed sample; one set of 5 stratified folds and one 20% holdout (1,000 reviews, about 250 positives) shared by every rung and both framings.</li>
+      <li><strong>Inference.</strong> Percentile bootstrap CIs on holdout ROC AUC and PR AUC; paired bootstrap of ΔAUC between adjacent rungs with P(Δ &gt; 0). Sampling noise alone moves holdout AUC by about ±0.015, so lifts under 0.01 are read as noise unless the paired test agrees.</li>
+      <li><strong>Robustness.</strong> The full ladder on a first-25-words framing; a sensitivity run without extraction fields whose κ is below 0.6.</li>
+      <li><strong>Cost.</strong> Tokens per +0.01 holdout AUC for each LLM rung (dollars when <code>PRICE_*</code> is set). Default run: 264 <code>complete</code> calls and 50 <code>embed</code> calls, about 0.67M input tokens.</li>
+      <li><strong>Failure gallery.</strong> Generated by code: the three most confident false positives and false negatives of the final full-text model, plus extraction disagreements.</li>
+    </ul></div>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <div class="table-scroll">
+    <table class="results-table">
+      <thead><tr><th><span class="only-plain">Step or check</span><span class="only-tech">Rung or check</span></th><th><span class="only-plain">Compared against</span><span class="only-tech">Baseline</span></th><th>n</th><th><span class="only-plain">Score [95% range]</span><span class="only-tech">Holdout ROC AUC [95% CI] and paired Δ</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="only-plain">Basic columns only</span><span class="only-tech">Rung 1: tabular</span></td><td><span class="only-plain">starting point</span><span class="only-tech">n/a</span></td><td>400 reviews</td><td><span class="only-plain">0.68 [0.62, 0.73]</span><span class="only-tech">0.679 [0.615, 0.734]</span></td></tr>
+        <tr><td><span class="only-plain">+ word and phrase counts</span><span class="only-tech">Rung 2: + TF-IDF (1 to 2 grams)</span></td><td><span class="only-plain">basic columns</span><span class="only-tech">Rung 1</span></td><td>400 reviews</td><td><span class="only-plain">0.80, +0.12 [+0.06, +0.19]</span><span class="only-tech">0.802 [0.747, 0.853]; Δ +0.123 [0.065, 0.187]</span></td></tr>
+        <tr><td><span class="only-plain">+ meaning summaries</span><span class="only-tech">Rung 3: + embeddings (PCA 64)</span></td><td><span class="only-plain">+ word counts</span><span class="only-tech">Rung 2</span></td><td>400 reviews</td><td><span class="only-plain">0.90, +0.10 [+0.06, +0.14]</span><span class="only-tech">0.902 [0.869, 0.932]; Δ +0.099 [0.058, 0.143]</span></td></tr>
+        <tr><td><span class="only-plain">+ details the AI pulled out</span><span class="only-tech">Rung 4: + LLM-extracted fields</span></td><td><span class="only-plain">+ meaning summaries</span><span class="only-tech">Rung 3</span></td><td>400 reviews</td><td><span class="only-plain">0.96, +0.06 [+0.04, +0.09]</span><span class="only-tech">0.961 [0.944, 0.976]; Δ +0.060 [0.037, 0.087]</span></td></tr>
+        <tr><td><span class="only-plain">+ features the AI suggested</span><span class="only-tech">Rung 5: + LLM-proposed features</span></td><td><span class="only-plain">+ AI details</span><span class="only-tech">Rung 4</span></td><td>400 reviews</td><td><span class="only-plain">0.96, +0.00: no detectable gain</span><span class="only-tech">0.962 [0.947, 0.977]; Δ +0.001 [−0.003, 0.005], P>0 = 0.71</span></td></tr>
+        <tr><td><span class="only-plain">Same test, first 25 words only: what the AI details add</span><span class="only-tech">First-25-words framing, rung 4 Δ</span></td><td><span class="only-plain">first 25 words without AI details</span><span class="only-tech">Rung 3, same framing</span></td><td>400 reviews</td><td><span class="only-plain">0.85 → 0.89, +0.05 [+0.02, +0.07]</span><span class="only-tech">0.846 → 0.892; Δ +0.046 [0.016, 0.073]</span></td></tr>
+        <tr><td><span class="only-plain">AI details agree with a reference annotator</span><span class="only-tech">Extraction Cohen's κ per field</span></td><td><span class="only-plain">a second AI model's labels</span><span class="only-tech">Reference labels (Claude Sonnet)</span></td><td>60 reviews</td><td><span class="only-plain">Strong on all four fields (0.81 to 0.95)</span><span class="only-tech">κ: sentiment 0.89, effectiveness 0.83, severity 0.81, discontinued 0.95</span></td></tr>
+        <tr><td><span class="only-plain">AI usage per 0.01 of improvement</span><span class="only-tech">Est. tokens per +0.01 AUC</span></td><td><span class="only-plain">each AI step</span><span class="only-tech">Per LLM rung</span></td><td>2,000 reviews</td><td><span class="only-plain">AI details: about 56,000 tokens per 0.01</span><span class="only-tech">LLM fields 56K; embeddings 22K; proposed 23K for no gain</span></td></tr>
+        <tr><td><span class="only-plain">Topics flagged as growing</span><span class="only-tech">Emerging topics, z ≥ 2</span></td><td><span class="only-plain">before vs last 12 months</span><span class="only-tech">Two-proportion z-test</span></td><td>12 topics</td><td><span class="only-plain">2 of 12: yeast-infection treatment, stomach side effects</span><span class="only-tech">2/12: Monistat burning (z 2.87), GI side effects (z 2.70)</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="findings warning">
+      <strong><span class="only-plain">Known limits</span><span class="only-tech">Threats to validity</span></strong>
+      <div class="only-plain"><p>
+        With 400 test reviews, the score can move by a couple of hundredths by chance alone, so gains are judged by how often
+        they hold up across resamples, not by the single number. Reviews are split at random rather than by date, so the same
+        drug can appear in both training and testing. Testing twelve topics at once will occasionally flag one by chance. The
+        locked-down environment prevents accidents, not deliberate attacks. The 60 reference labels were written by a second
+        AI model (Claude Sonnet), not a person, so the agreement score compares two models. The AI answers came from Claude
+        inside Claude Code rather than a paid API, and the run used 2,000 of the 5,000 sampled reviews to keep that affordable.
+      </p></div>
+    <div class="only-tech"><p>
+        <strong>Leakage:</strong> sentiment is near the label by construction; the ladder answers the marginal question, and
+        the first-25-words framing reduces the ceiling. <strong>Split:</strong> random rather than temporal, so drug and
+        period effects can leak across the split. <strong>Selection:</strong> the proposed-feature rung's CV score is
+        optimistic; trust the holdout column. <strong>Multiplicity:</strong> 12 topic tests at z ≥ 2 produce false flags at
+        a known rate, and topic share is sensitive to k and to the post-2015 volume jump. <strong>Reliability:</strong>
+        κ rests on 60 labels from a Claude Sonnet reference annotator, so it is model-vs-model agreement, not accuracy
+        against people. <strong>Sandbox:</strong> AST filtering stops accidents, not an adversary. <strong>Serving:</strong>
+        completions were answered by Claude Haiku (140, extraction) and Sonnet (14) via Claude Code agents and replayed;
+        n = 2,000 of the 5,000-review sample; token costs are chars/4 estimates.
+      </p></div>
+    </div>
+  </section>
+
+  <div class="view-toggle" role="group" aria-label="Reading mode">
+    <span class="view-toggle-label">Reading</span>
+    <button type="button" data-view-btn="plain" aria-pressed="false">Plain</button>
+    <button type="button" data-view-btn="tech" aria-pressed="true">Technical</button>
+  </div>
+
+  <dialog id="view-dialog" class="view-dialog" aria-labelledby="view-dialog-title">
+    <p class="view-dialog-eyebrow">Before you start</p>
+    <h2 id="view-dialog-title">How would you like to read this?</h2>
+    <p class="view-dialog-lead">The same project, written two ways. Switch any time with the toggle in the corner.</p>
+    <div class="view-dialog-figure">
+<svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="view-choice-title view-choice-desc">
+  <title id="view-choice-title">Plain view and technical view</title>
+  <desc id="view-choice-desc">Two stacks of page layers: the plain view has the idea, how it works and the results; the technical view rewrites them as problem framing, architecture and results with exact metrics, and adds methods and parameters and the evaluation protocol, shown in black.</desc>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g data-exploded data-origin="118 158" data-gap="30">
+<text x="118" y="22" fill="#5c5853" font-size="10" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" letter-spacing="0.16em">PLAIN VIEW</text>
+<g data-part="Results" data-name="Results" data-z="0" data-t="7" data-level="0"><path data-role="silhouette" d="M 41.51 191 A 8.49 4.24 0 0 1 44 188 L 112 154 A 8.49 4.24 0 0 1 124 154 L 192 188 A 8.49 4.24 0 0 1 194.49 191 L 194.49 198 A 8.49 4.24 0 0 1 192 201 L 124 235 A 8.49 4.24 0 0 1 112 235 L 44 201 A 8.49 4.24 0 0 1 41.51 198 Z" fill="#ffffff"/><path d="M 41.51 191 A 8.49 4.24 0 0 0 44 194 L 112 228 A 8.49 4.24 0 0 0 118 229.24 L 118 236.24 A 8.49 4.24 0 0 1 112 235 L 44 201 A 8.49 4.24 0 0 1 41.51 198 Z" fill="rgba(10,10,10,0.07)"/><path d="M 118 229.24 A 8.49 4.24 0 0 0 124 228 L 192 194 A 8.49 4.24 0 0 0 194.49 191 L 194.49 198 A 8.49 4.24 0 0 1 192 201 L 124 235 A 8.49 4.24 0 0 1 118 236.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 41.51 191 A 8.49 4.24 0 0 0 44 194 L 112 228 A 8.49 4.24 0 0 0 124 228 L 192 194 A 8.49 4.24 0 0 0 194.49 191" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 41.51 191 A 8.49 4.24 0 0 1 44 188 L 112 154 A 8.49 4.24 0 0 1 124 154 L 192 188 A 8.49 4.24 0 0 1 194.49 191 L 194.49 198 A 8.49 4.24 0 0 1 192 201 L 124 235 A 8.49 4.24 0 0 1 112 235 L 44 201 A 8.49 4.24 0 0 1 41.51 198 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="194.49" cy="194.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="199.49" y1="194.5" x2="208" y2="194.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="216" y="198.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Results</text></g></g>
+<g data-part="How it works" data-name="How it works" data-z="30" data-t="7" data-level="1"><path data-role="silhouette" d="M 41.51 161 A 8.49 4.24 0 0 1 44 158 L 112 124 A 8.49 4.24 0 0 1 124 124 L 192 158 A 8.49 4.24 0 0 1 194.49 161 L 194.49 168 A 8.49 4.24 0 0 1 192 171 L 124 205 A 8.49 4.24 0 0 1 112 205 L 44 171 A 8.49 4.24 0 0 1 41.51 168 Z" fill="#ffffff"/><path d="M 41.51 161 A 8.49 4.24 0 0 0 44 164 L 112 198 A 8.49 4.24 0 0 0 118 199.24 L 118 206.24 A 8.49 4.24 0 0 1 112 205 L 44 171 A 8.49 4.24 0 0 1 41.51 168 Z" fill="rgba(10,10,10,0.07)"/><path d="M 118 199.24 A 8.49 4.24 0 0 0 124 198 L 192 164 A 8.49 4.24 0 0 0 194.49 161 L 194.49 168 A 8.49 4.24 0 0 1 192 171 L 124 205 A 8.49 4.24 0 0 1 118 206.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 41.51 161 A 8.49 4.24 0 0 0 44 164 L 112 198 A 8.49 4.24 0 0 0 124 198 L 192 164 A 8.49 4.24 0 0 0 194.49 161" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 41.51 161 A 8.49 4.24 0 0 1 44 158 L 112 124 A 8.49 4.24 0 0 1 124 124 L 192 158 A 8.49 4.24 0 0 1 194.49 161 L 194.49 168 A 8.49 4.24 0 0 1 192 171 L 124 205 A 8.49 4.24 0 0 1 112 205 L 44 171 A 8.49 4.24 0 0 1 41.51 168 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="194.49" cy="164.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="199.49" y1="164.5" x2="208" y2="164.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="216" y="168.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">How it works</text></g></g>
+<g data-part="The idea" data-name="The idea" data-z="60" data-t="7" data-level="2"><path data-role="silhouette" d="M 41.51 131 A 8.49 4.24 0 0 1 44 128 L 112 94 A 8.49 4.24 0 0 1 124 94 L 192 128 A 8.49 4.24 0 0 1 194.49 131 L 194.49 138 A 8.49 4.24 0 0 1 192 141 L 124 175 A 8.49 4.24 0 0 1 112 175 L 44 141 A 8.49 4.24 0 0 1 41.51 138 Z" fill="#ffffff"/><path d="M 41.51 131 A 8.49 4.24 0 0 0 44 134 L 112 168 A 8.49 4.24 0 0 0 118 169.24 L 118 176.24 A 8.49 4.24 0 0 1 112 175 L 44 141 A 8.49 4.24 0 0 1 41.51 138 Z" fill="rgba(10,10,10,0.07)"/><path d="M 118 169.24 A 8.49 4.24 0 0 0 124 168 L 192 134 A 8.49 4.24 0 0 0 194.49 131 L 194.49 138 A 8.49 4.24 0 0 1 192 141 L 124 175 A 8.49 4.24 0 0 1 118 176.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 41.51 131 A 8.49 4.24 0 0 0 44 134 L 112 168 A 8.49 4.24 0 0 0 124 168 L 192 134 A 8.49 4.24 0 0 0 194.49 131" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 41.51 131 A 8.49 4.24 0 0 1 44 128 L 112 94 A 8.49 4.24 0 0 1 124 94 L 192 128 A 8.49 4.24 0 0 1 194.49 131 L 194.49 138 A 8.49 4.24 0 0 1 192 141 L 124 175 A 8.49 4.24 0 0 1 112 175 L 44 141 A 8.49 4.24 0 0 1 41.51 138 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="194.49" cy="134.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="199.49" y1="134.5" x2="208" y2="134.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="216" y="138.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">The idea</text></g></g>
+<text x="438" y="22" fill="#5c5853" font-size="10" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" letter-spacing="0.16em">TECHNICAL VIEW</text>
+<g data-part="Results, exact metrics" data-name="Results, exact metrics" data-z="0" data-t="7" data-level="0"><path data-role="silhouette" d="M 361.51 191 A 8.49 4.24 0 0 1 364 188 L 432 154 A 8.49 4.24 0 0 1 444 154 L 512 188 A 8.49 4.24 0 0 1 514.49 191 L 514.49 198 A 8.49 4.24 0 0 1 512 201 L 444 235 A 8.49 4.24 0 0 1 432 235 L 364 201 A 8.49 4.24 0 0 1 361.51 198 Z" fill="#ffffff"/><path d="M 361.51 191 A 8.49 4.24 0 0 0 364 194 L 432 228 A 8.49 4.24 0 0 0 438 229.24 L 438 236.24 A 8.49 4.24 0 0 1 432 235 L 364 201 A 8.49 4.24 0 0 1 361.51 198 Z" fill="rgba(10,10,10,0.07)"/><path d="M 438 229.24 A 8.49 4.24 0 0 0 444 228 L 512 194 A 8.49 4.24 0 0 0 514.49 191 L 514.49 198 A 8.49 4.24 0 0 1 512 201 L 444 235 A 8.49 4.24 0 0 1 438 236.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 361.51 191 A 8.49 4.24 0 0 0 364 194 L 432 228 A 8.49 4.24 0 0 0 444 228 L 512 194 A 8.49 4.24 0 0 0 514.49 191" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 361.51 191 A 8.49 4.24 0 0 1 364 188 L 432 154 A 8.49 4.24 0 0 1 444 154 L 512 188 A 8.49 4.24 0 0 1 514.49 191 L 514.49 198 A 8.49 4.24 0 0 1 512 201 L 444 235 A 8.49 4.24 0 0 1 432 235 L 364 201 A 8.49 4.24 0 0 1 361.51 198 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="194.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="194.5" x2="528" y2="194.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="198.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Results, exact metrics</text></g></g>
+<g data-part="Evaluation protocol" data-name="Evaluation protocol" data-z="30" data-t="7" data-level="1" data-focal><path data-role="silhouette" d="M 361.51 161 A 8.49 4.24 0 0 1 364 158 L 432 124 A 8.49 4.24 0 0 1 444 124 L 512 158 A 8.49 4.24 0 0 1 514.49 161 L 514.49 168 A 8.49 4.24 0 0 1 512 171 L 444 205 A 8.49 4.24 0 0 1 432 205 L 364 171 A 8.49 4.24 0 0 1 361.51 168 Z" fill="#ffffff"/><path d="M 444 198 A 8.49 4.24 0 0 1 432 198 L 364 164 A 8.49 4.24 0 0 1 364 158 L 432 124 A 8.49 4.24 0 0 1 444 124 L 512 158 A 8.49 4.24 0 0 1 512 164 Z" fill="rgba(10,10,10,0.86)"/><path d="M 361.51 161 A 8.49 4.24 0 0 0 364 164 L 432 198 A 8.49 4.24 0 0 0 438 199.24 L 438 206.24 A 8.49 4.24 0 0 1 432 205 L 364 171 A 8.49 4.24 0 0 1 361.51 168 Z" fill="rgba(10,10,10,0.93)"/><path d="M 438 199.24 A 8.49 4.24 0 0 0 444 198 L 512 164 A 8.49 4.24 0 0 0 514.49 161 L 514.49 168 A 8.49 4.24 0 0 1 512 171 L 444 205 A 8.49 4.24 0 0 1 438 206.24 Z" fill="#0a0a0a"/><path d="M 361.51 161 A 8.49 4.24 0 0 0 364 164 L 432 198 A 8.49 4.24 0 0 0 444 198 L 512 164 A 8.49 4.24 0 0 0 514.49 161" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><path d="M 361.51 161 A 8.49 4.24 0 0 1 364 158 L 432 124 A 8.49 4.24 0 0 1 444 124 L 512 158 A 8.49 4.24 0 0 1 514.49 161 L 514.49 168 A 8.49 4.24 0 0 1 512 171 L 444 205 A 8.49 4.24 0 0 1 432 205 L 364 171 A 8.49 4.24 0 0 1 361.51 168 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="164.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="164.5" x2="528" y2="164.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="168.5" fill="#0a0a0a" font-size="12.5" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Evaluation protocol</text></g></g>
+<g data-part="Methods and parameters" data-name="Methods and parameters" data-z="60" data-t="7" data-level="2" data-focal><path data-role="silhouette" d="M 361.51 131 A 8.49 4.24 0 0 1 364 128 L 432 94 A 8.49 4.24 0 0 1 444 94 L 512 128 A 8.49 4.24 0 0 1 514.49 131 L 514.49 138 A 8.49 4.24 0 0 1 512 141 L 444 175 A 8.49 4.24 0 0 1 432 175 L 364 141 A 8.49 4.24 0 0 1 361.51 138 Z" fill="#ffffff"/><path d="M 444 168 A 8.49 4.24 0 0 1 432 168 L 364 134 A 8.49 4.24 0 0 1 364 128 L 432 94 A 8.49 4.24 0 0 1 444 94 L 512 128 A 8.49 4.24 0 0 1 512 134 Z" fill="rgba(10,10,10,0.86)"/><path d="M 361.51 131 A 8.49 4.24 0 0 0 364 134 L 432 168 A 8.49 4.24 0 0 0 438 169.24 L 438 176.24 A 8.49 4.24 0 0 1 432 175 L 364 141 A 8.49 4.24 0 0 1 361.51 138 Z" fill="rgba(10,10,10,0.93)"/><path d="M 438 169.24 A 8.49 4.24 0 0 0 444 168 L 512 134 A 8.49 4.24 0 0 0 514.49 131 L 514.49 138 A 8.49 4.24 0 0 1 512 141 L 444 175 A 8.49 4.24 0 0 1 438 176.24 Z" fill="#0a0a0a"/><path d="M 361.51 131 A 8.49 4.24 0 0 0 364 134 L 432 168 A 8.49 4.24 0 0 0 444 168 L 512 134 A 8.49 4.24 0 0 0 514.49 131" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/><path d="M 361.51 131 A 8.49 4.24 0 0 1 364 128 L 432 94 A 8.49 4.24 0 0 1 444 94 L 512 128 A 8.49 4.24 0 0 1 514.49 131 L 514.49 138 A 8.49 4.24 0 0 1 512 141 L 444 175 A 8.49 4.24 0 0 1 432 175 L 364 141 A 8.49 4.24 0 0 1 361.51 138 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="134.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="134.5" x2="528" y2="134.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="138.5" fill="#0a0a0a" font-size="12.5" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Methods and parameters</text></g></g>
+<g data-part="Architecture" data-name="Architecture" data-z="90" data-t="7" data-level="3"><path data-role="silhouette" d="M 361.51 101 A 8.49 4.24 0 0 1 364 98 L 432 64 A 8.49 4.24 0 0 1 444 64 L 512 98 A 8.49 4.24 0 0 1 514.49 101 L 514.49 108 A 8.49 4.24 0 0 1 512 111 L 444 145 A 8.49 4.24 0 0 1 432 145 L 364 111 A 8.49 4.24 0 0 1 361.51 108 Z" fill="#ffffff"/><path d="M 361.51 101 A 8.49 4.24 0 0 0 364 104 L 432 138 A 8.49 4.24 0 0 0 438 139.24 L 438 146.24 A 8.49 4.24 0 0 1 432 145 L 364 111 A 8.49 4.24 0 0 1 361.51 108 Z" fill="rgba(10,10,10,0.07)"/><path d="M 438 139.24 A 8.49 4.24 0 0 0 444 138 L 512 104 A 8.49 4.24 0 0 0 514.49 101 L 514.49 108 A 8.49 4.24 0 0 1 512 111 L 444 145 A 8.49 4.24 0 0 1 438 146.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 361.51 101 A 8.49 4.24 0 0 0 364 104 L 432 138 A 8.49 4.24 0 0 0 444 138 L 512 104 A 8.49 4.24 0 0 0 514.49 101" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 361.51 101 A 8.49 4.24 0 0 1 364 98 L 432 64 A 8.49 4.24 0 0 1 444 64 L 512 98 A 8.49 4.24 0 0 1 514.49 101 L 514.49 108 A 8.49 4.24 0 0 1 512 111 L 444 145 A 8.49 4.24 0 0 1 432 145 L 364 111 A 8.49 4.24 0 0 1 361.51 108 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="104.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="104.5" x2="528" y2="104.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="108.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Architecture</text></g></g>
+<g data-part="Problem framing" data-name="Problem framing" data-z="120" data-t="7" data-level="4"><path data-role="silhouette" d="M 361.51 71 A 8.49 4.24 0 0 1 364 68 L 432 34 A 8.49 4.24 0 0 1 444 34 L 512 68 A 8.49 4.24 0 0 1 514.49 71 L 514.49 78 A 8.49 4.24 0 0 1 512 81 L 444 115 A 8.49 4.24 0 0 1 432 115 L 364 81 A 8.49 4.24 0 0 1 361.51 78 Z" fill="#ffffff"/><path d="M 361.51 71 A 8.49 4.24 0 0 0 364 74 L 432 108 A 8.49 4.24 0 0 0 438 109.24 L 438 116.24 A 8.49 4.24 0 0 1 432 115 L 364 81 A 8.49 4.24 0 0 1 361.51 78 Z" fill="rgba(10,10,10,0.07)"/><path d="M 438 109.24 A 8.49 4.24 0 0 0 444 108 L 512 74 A 8.49 4.24 0 0 0 514.49 71 L 514.49 78 A 8.49 4.24 0 0 1 512 81 L 444 115 A 8.49 4.24 0 0 1 438 116.24 Z" fill="rgba(10,10,10,0.15)"/><path d="M 361.51 71 A 8.49 4.24 0 0 0 364 74 L 432 108 A 8.49 4.24 0 0 0 444 108 L 512 74 A 8.49 4.24 0 0 0 514.49 71" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="0.8"/><path d="M 361.51 71 A 8.49 4.24 0 0 1 364 68 L 432 34 A 8.49 4.24 0 0 1 444 34 L 512 68 A 8.49 4.24 0 0 1 514.49 71 L 514.49 78 A 8.49 4.24 0 0 1 512 81 L 444 115 A 8.49 4.24 0 0 1 432 115 L 364 81 A 8.49 4.24 0 0 1 361.51 78 Z" fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linejoin="round"/><g data-role="label"><circle cx="514.49" cy="74.5" r="1.8" fill="#0a0a0a"/><line data-role="leader" x1="519.49" y1="74.5" x2="528" y2="74.5" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/><text data-role="name" x="536" y="78.5" fill="#0a0a0a" font-size="12.5" font-weight="500" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">Problem framing</text></g></g>
+  </g>
+</svg>
+    </div>
+    <div class="view-dialog-choices">
+      <button type="button" class="view-choice" data-view-choice="plain">
+        <strong>Plain view</strong>
+        <span>The idea, how it works and the results, in everyday language, around one real example.</span>
+        <em>For recruiters and hiring teams</em>
+      </button>
+      <button type="button" class="view-choice" data-view-choice="tech">
+        <strong>Technical view</strong>
+        <span>Rewritten for practitioners: failure modes, methods and parameters, the evaluation protocol and threats to validity.</span>
+        <em>For data scientists and engineers</em>
+      </button>
+    </div>
+  </dialog>
+
+  <footer>© 2026 Abhitay Shinde</footer>
+  <script src="scripts/view-toggle.js" defer></script>
+
+</body>
+</html>
