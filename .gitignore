@@ -1,9 +1,12 @@
 .env
 .DS_Store
 .vscode
+
+# Working notes: kept on this Mac only, never in the public repo
 DESIGN.md
 EXPERIENCE.md
 PRODUCT.md
-.impeccable
-.claude
-archive
+JBOT-UPDATE-PROMPT.md
+archive/
+.impeccable/
+.claude/

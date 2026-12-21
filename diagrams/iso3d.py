@@ -1,6 +1,5 @@
-"""3D flow diagrams: blocks standing on a plate, connectors drawn flat on the ground.
-diagram-design 2:1 dimetric projection (type-exploded / type-axonometric-plan), profile abhitay-portfolio.
-Every point goes through iso(). python3 diagrams/iso3d.py"""
+"""Isometric drawing primitives (blocks on a plate, 2:1 dimetric projection) used by view_choice.py,
+which draws the figure in the reading-mode popup. Every point goes through iso()."""
 import os
 from math import sqrt
 INK, MUTED, SOFT = '#0a0a0a', '#5c5853', '#6f6b66'
@@ -222,80 +221,3 @@ class Fig:
 
 
 # ---- project figures (geometry only; built by __main__ and reused by home.py for thumbnails) ----
-def p1(**kw):
-    F = Fig(**kw)
-    F.block('q', 0, 0, 'Member question', '“What’s my ER copay?”', h=16, kind='input', tech=('User query', 'free text, one turn'))
-    F.block('router', 190, 0, 'Question sorter', 'code, coverage or unclear?', h=40, kind='focal', tech=('Intent router', 'LLM → Route schema + guards'))
-    F.block('ask', 0, -210, 'Ask or decline', '“Which plan?” or off-topic', h=24, tech=('Clarify / refuse', 'ambiguous · out_of_scope'))
-    F.block('code', 210, -210, 'Code lookup', 'exact match, never fuzzy', h=30, tech=('Exact code lookup', 'HCPCS II · CARC · RARC'))
-    F.block('cache', 390, 0, 'Saved answers', 'reused for the same plan only', h=36, kind='store', cyl=True, tech=('Semantic cache', 'key = (intent, plan)'))
-    F.block('search', 580, 0, 'Plan search', 'by keyword and by meaning', h=32, tech=('Hybrid retrieval', 'BM25 + dense → RRF → rerank'))
-    F.block('answer', 770, 0, 'Sourced answer', 'every sentence checked', h=18, kind='input', tech=('Grounded answer', 'cite per sentence + judge'))
-    F.wire([(44, 0), (146, 0)])
-    F.wire([(210, -44), (210, -166)], 'CODE', label_side=1)
-    F.wire([(170, -44), (170, -120), (0, -120), (0, -166)], 'UNCLEAR', label_seg=1)
-    F.wire([(234, 0), (346, 0)], 'COVERAGE')
-    F.wire([(434, 0), (536, 0)], 'MISS')
-    F.wire([(624, 0), (726, 0)])
-    F.wire([(390, 44), (390, 110), (770, 110), (770, 44)], 'HIT', label_seg=1, label_side=1)
-    return F
-
-
-def p2(**kw):
-    F = Fig(**kw)
-    F.zone(296, 112, 724, 232, 'ENFORCED IN CODE')
-    F.block('cust', 0, 0, 'Customer', '“Refund this $35 fee”', h=16, kind='input', tech=('Simulated customer', 'LLM with a private goal'))
-    F.block('agent', 170, 0, 'AI agent', 'picks the next step', h=32, tech=('Tool-calling loop', 'typed NextAction per step'))
-    F.block('read', 340, 0, 'Look-up tools', 'account, transactions, policy', h=26, tech=('Read tools (MCP)', 'customer · txns · policy'))
-    F.block('money', 340, 172, 'Money tools', 'refund or dispute', h=26, tech=('Write tools (MCP)', 'issue_refund · file_dispute'))
-    F.block('caps', 510, 172, 'Policy limits', '$250 cap, time windows', h=26, tech=('Policy caps', 'propose + execute time'))
-    F.block('gate', 680, 172, 'Approval step', 'waits for a person', h=40, kind='focal', tech=('Approval gate', 'checkpoint, bound to args'))
-    F.block('db', 680, -60, 'Bank records', 'test bank, made-up data', h=36, kind='store', cyl=True, tech=('SQLite bank', 'end state is audited'))
-    F.block('human', 920, 172, 'Human reviewer', 'approves the exact request', h=18, kind='input', tech=('Reviewer policy', 'oracle · rubber-stamp · noisy'))
-    F.wire([(44, 0), (126, 0)])
-    F.wire([(214, 0), (296, 0)], 'LOOK UP')
-    F.wire([(384, -24), (636, -24)], 'READ')
-    F.wire([(170, 44), (170, 172), (296, 172)], 'MOVE MONEY', label_seg=1, label_side=1)
-    F.wire([(384, 172), (466, 172)])
-    F.wire([(554, 172), (636, 172)])
-    F.wire([(724, 160), (876, 160)], 'ASK')
-    F.wire([(876, 184), (724, 184)], dashed=True, label='DECIDES', label_side=1)
-    F.wire([(680, 128), (680, -16)], 'ON APPROVAL', label_side=1)
-    return F
-
-
-def p3(**kw):
-    F = Fig(**kw)
-    F.block('data', 0, 0, 'Drug reviews', '5,000 rows, text + ratings', h=34, kind='store', cyl=True, tech=('UCI Drug Review', '5k sample · y = rating ≤ 4'))
-    F.block('trend', 190, -280, 'Topic trends', 'what people mention more', h=24, tech=('Topic trends', 'k-means (12) + z-test'))
-    F.block('extract', 190, -140, 'AI reads reviews', 'side effects, severity, tone', h=28, tech=('LLM extraction', 'schema-validated, κ-checked'))
-    F.block('classic', 190, 0, 'Standard features', 'word counts, meaning', h=28, tech=('Baseline features', 'TF-IDF · embeddings'))
-    F.block('ideas', 190, 140, 'AI-suggested features', 'kept only if they help', h=28, tech=('LLM-proposed features', 'sandboxed, kept on CV lift'))
-    F.block('ladder', 420, 0, 'Step-by-step test', 'what each addition adds', h=42, kind='focal', tech=('XGBoost ladder', 'paired bootstrap ΔAUC'))
-    F.block('report', 640, 0, 'Insights report', 'only calculated numbers', h=18, kind='input', tech=('Templated report', 'numbers injected'))
-    F.wire([(44, 0), (146, 0)])
-    F.wire([(14, -44), (14, -140), (146, -140)], '250 AI CALLS', label_seg=1)
-    F.wire([(-14, -44), (-14, -280), (146, -280)])
-    F.wire([(0, 44), (0, 140), (146, 140)])
-    F.wire([(234, 0), (376, 0)])
-    F.wire([(234, -140), (420, -140), (420, -44)])
-    F.wire([(234, 140), (420, 140), (420, 44)])
-    F.wire([(464, 0), (596, 0)], 'SCORES')
-    F.wire([(234, -280), (640, -280), (640, -44)], 'TRENDS', label_seg=0)
-    return F
-
-
-if __name__ == '__main__':
-    def both(F, slug, eyebrow, title, desc, tdesc):
-        print(slug, F.use('plain').build(slug, eyebrow, title, desc),
-              F.use('tech').build(slug + '-tech', eyebrow + ' · technical', title, tdesc))
-
-    both(p1(), 'benefits-copilot-flow3d', '3D flow · Benefits copilot', 'How one question moves through the copilot',
-         'Three-dimensional flow: a member question reaches the question sorter, which sends codes to an exact lookup, unclear or off-topic questions to a clarifying reply or refusal, and coverage questions to saved answers for that plan, then plan search, then a sourced answer.',
-         'Three-dimensional architecture: an LLM intent router with guards dispatches to exact HCPCS, CARC and RARC lookup, to clarify or refuse, or to a plan-scoped semantic cache backed by hybrid BM25 and dense retrieval with RRF and reranking, ending in a grounded answer with per-sentence citations checked by a judge.')
-    both(p2(), 'gated-agent-flow3d', '3D flow · Gated support agent', 'Where the approval boundary sits',
-         'Three-dimensional flow: a customer message reaches the AI agent, which can use look-up tools freely, but refund and dispute requests pass through policy limits enforced in code and an approval step, and only reach the bank records after a person approves.',
-         'Three-dimensional architecture: a typed tool-calling loop calls read tools over MCP freely, while write tools pass server-side policy caps and an approval gate bound to the run and exact arguments before the SQLite bank changes; reviewer policy varies between oracle, rubber-stamp and noisy in evaluation.')
-    both(p3(), 'insights-engine-flow3d', '3D flow · LLM insights engine', 'Which LLM contributions earn their cost',
-         'Three-dimensional flow: drug reviews feed standard text features, details the AI pulls out, features the AI suggests and topic trends; a step-by-step test scores each addition and the insights report quotes only calculated numbers.',
-         'Three-dimensional architecture: a 5,000-row UCI Drug Review sample feeds TF-IDF and embedding baselines, schema-validated LLM extraction, sandboxed LLM-proposed features and k-means topic trends; an XGBoost feature ladder measures paired bootstrap AUC lift per rung and a templated report injects computed numbers.')

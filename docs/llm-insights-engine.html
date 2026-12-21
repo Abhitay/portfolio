@@ -8,31 +8,32 @@
   <script src="scripts/ga.js"></script>
   <script src="scripts/main.js" defer></script>
   <title>LLM Insights Engine | Case Study</title>
-  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
   <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
   <link rel="shortcut icon" href="favicon/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
 
   <link rel="canonical" href="https://abhitay.me/llm-insights-engine.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Abhitay Shinde" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Abhitay Shinde" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://abhitay.me/llm-insights-engine.html" />
   <meta property="og:title" content="LLM Insights Engine | Case Study" />
   <meta property="og:description" content="Case study: an AI-assisted analysis of 5,000 patient drug reviews, where an LLM extracts structured details, proposes new features and names emerging topics, and a step-by-step model comparison measures what each AI contribution adds and costs." />
-  <meta property="og:image" content="https://abhitay.me/og-image.png" />
+  <meta property="og:image" content="https://abhitay.me/og/llm-insights-engine.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Abhitay Shinde, Data Scientist" />
+  <meta property="og:image:alt" content="LLM Insights Engine, a case study by Abhitay Shinde" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LLM Insights Engine | Case Study" />
   <meta name="twitter:description" content="Case study: an AI-assisted analysis of 5,000 patient drug reviews, where an LLM extracts structured details, proposes new features and names emerging topics, and a step-by-step model comparison measures what each AI contribution adds and costs." />
-  <meta name="twitter:image" content="https://abhitay.me/og-image.png" />
+  <meta name="twitter:image" content="https://abhitay.me/og/llm-insights-engine.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,7 +41,7 @@
   "headline": "Does the LLM Actually Make the Model Better?",
   "description": "Case study: an AI-assisted analysis of 5,000 patient drug reviews, where an LLM extracts structured details, proposes new features and names emerging topics, and a step-by-step model comparison measures what each AI contribution adds and costs.",
   "url": "https://abhitay.me/llm-insights-engine.html",
-  "image": "https://abhitay.me/og-image.png",
+  "image": "https://abhitay.me/og/llm-insights-engine.png",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -66,8 +67,8 @@
     <div class="right">
       <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
       <div class="nav-links">
-        <a href="index.html#projects">Projects</a>
         <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
         <a href="index.html#publications">Publications</a>
         <a href="index.html#education">Education</a>
         <a href="index.html#contact">Contact</a>
@@ -75,7 +76,8 @@
     </div>
   </nav>
 
-  <section>
+  <main class="case">
+  <header class="case-head">
     <div class="breadcrumb">
       <a href="index.html">Home</a>
       <span class="crumb-sep">/</span>
@@ -83,12 +85,9 @@
       <span class="crumb-sep">/</span>
       <span>LLM Insights Engine</span>
     </div>
-  </section>
-
-  <section class="hero">
     <h1>Does the LLM Actually Make the Model Better?</h1>
     <p class="subtitle"><span class="only-plain">An AI reads thousands of patient reviews and turns them into data and trends, and a step-by-step test shows which of that work is worth paying for.</span><span class="only-tech">LLM-assisted feature engineering on 5,000 drug reviews, judged by marginal holdout lift: schema-validated extraction, sandboxed LLM-proposed features and topic trends, scored on an XGBoost feature ladder with paired bootstrap deltas and cost per point.</span></p>
-    <div class="tech-tags">
+    <div class="card-tags">
       <span class="tag">LLM Feature Engineering</span>
       <span class="tag">Structured Outputs</span>
       <span class="tag">Embeddings</span>
@@ -97,8 +96,8 @@
       <span class="tag">SHAP</span>
       <span class="tag">Calibration</span>
     </div>
-    <p class="research-meta case-repo"><a href="https://github.com/Abhitay/llm-insights-engine" target="_blank">Code on GitHub</a></p>
-  </section>
+    <p class="case-repo"><a class="arrow-link" href="https://github.com/Abhitay/llm-insights-engine" target="_blank" rel="noopener">Code on GitHub →</a></p>
+  </header>
 
   <section id="tldr" class="tldr">
     <h2>TL;DR</h2>
@@ -109,24 +108,18 @@
     <p><strong>Stack:</strong> Python, pandas, scikit-learn, XGBoost, SHAP, Pydantic. One provider-agnostic <code>llm.py</code> (<code>complete</code>, <code>embed</code>) with a response cache, so reruns cost nothing.</p></div>
   </section>
 
-  <section id="contents" class="toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ol>
-      <li><a href="#idea"><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></a></li>
-      <li><a href="#how"><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></a>
-        <ul>
-          <li><a href="#step-data"><span class="only-plain">The data and the question</span><span class="only-tech">Data, target and leakage control</span></a></li>
-          <li><a href="#step-classic"><span class="only-plain">The cheap baseline</span><span class="only-tech">Baseline rungs</span></a></li>
-          <li><a href="#step-llm"><span class="only-plain">What the AI adds</span><span class="only-tech">LLM stages: extraction, proposed features, topics</span></a></li>
-          <li><a href="#step-ladder"><span class="only-plain">The step-by-step test</span><span class="only-tech">The XGBoost feature ladder</span></a></li>
-          <li><a href="#step-report"><span class="only-plain">A report that cannot invent numbers</span><span class="only-tech">Templated report generation</span></a></li>
-        </ul>
-      </li>
-      <li><a href="#measured"><span class="only-plain">How It Is Measured</span><span class="only-tech">Evaluation Protocol</span></a></li>
-      <li><a href="#results"><span class="only-plain">Results</span><span class="only-tech">Results</span></a></li>
-    </ol>
-  </section>
+  <div class="case-cols">
+    <aside class="case-index" aria-label="Contents">
+      <p class="sub-eyebrow">Contents</p>
+      <ol>
+        <li><a href="#idea"><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></a></li>
+        <li><a href="#how"><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></a></li>
+        <li><a href="#measured"><span class="only-plain">How It Is Measured</span><span class="only-tech">Evaluation Protocol</span></a></li>
+        <li><a href="#results"><span class="only-plain">Results</span><span class="only-tech">Results</span></a></li>
+      </ol>
+    </aside>
 
+    <article class="case-body">
   <section id="idea">
     <h2><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></h2>
     <div class="only-plain"><p>
@@ -162,8 +155,8 @@
     <h2><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></h2>
     <div class="only-plain"><p>Picture the pipeline as a container yard. The numbers follow the sections below.</p></div>
     <div class="only-tech"><p>Each numbered component maps to one subsection below. Three feature sources converge on the ladder, which adds them as nested blocks under identical training conditions; topic trends bypass the model and feed the report directly.</p></div>
-    <div class="fig fig-3d">
-      <div class="fig-svg"><img src="figures/case-insights-engine.svg" width="960" height="540" loading="lazy" alt="Raw reviews arrive as an unsorted pile and get a plain, cheap measurement first. The crane is the AI: it reads, labels and sorts them into topic rows whose heights trace each topic over time, and the dark row is the one growing fastest. The staircase tests one more block of features per step, and the office board reports only numbers the yard measured."></div>
+    <div class="fig">
+      <img src="figures/case-insights-engine.svg" width="960" height="540" loading="lazy" alt="Raw reviews arrive as an unsorted pile and get a plain, cheap measurement first. The crane is the AI: it reads, labels and sorts them into topic rows whose heights trace each topic over time, and the dark row is the one growing fastest. The staircase tests one more block of features per step, and the office board reports only numbers the yard measured.">
       <ol class="fig-key">
         <li><a href="#step-data"><span class="fig-key-n">1</span><span class="only-plain">The pile: the raw reviews</span><span class="only-tech">Raw data and target</span></a></li>
         <li><a href="#step-classic"><span class="fig-key-n">2</span><span class="only-plain">The weighbridge: the cheap baseline</span><span class="only-tech">Baseline rungs</span></a></li>
@@ -305,29 +298,23 @@
       </tbody>
     </table>
     </div>
-    <div class="findings warning">
-      <strong><span class="only-plain">Known limits</span><span class="only-tech">Threats to validity</span></strong>
-      <div class="only-plain"><p>
-        With 400 test reviews, the score can move by a couple of hundredths by chance alone, so gains are judged by how often
-        they hold up across resamples, not by the single number. Reviews are split at random rather than by date, so the same
-        drug can appear in both training and testing. Testing twelve topics at once will occasionally flag one by chance. The
-        locked-down environment prevents accidents, not deliberate attacks. The 60 reference labels were written by a second
-        AI model (Claude Sonnet), not a person, so the agreement score compares two models. The AI answers came from Claude
-        inside Claude Code rather than a paid API, and the run used 2,000 of the 5,000 sampled reviews to keep that affordable.
-      </p></div>
-    <div class="only-tech"><p>
-        <strong>Leakage:</strong> sentiment is near the label by construction; the ladder answers the marginal question, and
-        the first-25-words framing reduces the ceiling. <strong>Split:</strong> random rather than temporal, so drug and
-        period effects can leak across the split. <strong>Selection:</strong> the proposed-feature rung's CV score is
-        optimistic; trust the holdout column. <strong>Multiplicity:</strong> 12 topic tests at z ≥ 2 produce false flags at
-        a known rate, and topic share is sensitive to k and to the post-2015 volume jump. <strong>Reliability:</strong>
-        κ rests on 60 labels from a Claude Sonnet reference annotator, so it is model-vs-model agreement, not accuracy
-        against people. <strong>Sandbox:</strong> AST filtering stops accidents, not an adversary. <strong>Serving:</strong>
-        completions were answered by Claude Haiku (140, extraction) and Sonnet (14) via Claude Code agents and replayed;
-        n = 2,000 of the 5,000-review sample; token costs are chars/4 estimates.
-      </p></div>
-    </div>
   </section>
+
+    <aside class="case-end" aria-label="More projects and contact">
+      <p class="sub-eyebrow">More projects</p>
+      <a class="end-link" href="benefits-rag-copilot.html"><strong>Benefits RAG Copilot</strong><span>An AI assistant that answers health-plan questions from the official documents, and asks instead of guessing.</span></a>
+      <a class="end-link" href="gated-support-agent.html"><strong>Gated Support Agent</strong><span>An AI agent for bank disputes that needs a person's approval before any money moves.</span></a>
+      <p class="sub-eyebrow">Get in touch</p>
+      <p class="contact-links">
+        <a href="mailto:abhitayshinde@gmail.com">abhitayshinde@gmail.com</a>
+        <a href="https://www.linkedin.com/in/abhitay" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Abhitay/llm-insights-engine" target="_blank" rel="noopener">Code for this project</a>
+        <a href="index.html#projects">All projects</a>
+      </p>
+    </aside>
+    </article>
+  </div>
+  </main>
 
   <div class="view-toggle" role="group" aria-label="Reading mode">
     <span class="view-toggle-label">Reading</span>
@@ -366,7 +353,7 @@
       </button>
       <button type="button" class="view-choice" data-view-choice="tech">
         <strong>Technical view</strong>
-        <span>Rewritten for practitioners: failure modes, methods and parameters, the evaluation protocol and threats to validity.</span>
+        <span>Rewritten for practitioners: failure modes, methods and parameters, and the evaluation protocol.</span>
         <em>For data scientists and engineers</em>
       </button>
     </div>

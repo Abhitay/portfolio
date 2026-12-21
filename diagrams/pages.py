@@ -1,6 +1,7 @@
-"""Builds the three case-study pages. The How-it-works figure is docs/figures/case-<slug>.svg (node diagrams/blocks/build.mjs);
-the view popup infographic is still inlined from diagrams/view-choice.html.
-Edit the copy here and run: python3 diagrams/pages.py"""
+"""Builds the three case-study pages into docs/. Edit the copy here, then run: python3 diagrams/pages.py
+Each page has a plain and a technical version of every block; scripts/view-toggle.js shows one.
+The How-it-works figure is docs/figures/case-<slug>.svg (node diagrams/blocks/build.mjs).
+The reading-mode popup figure is inlined from diagrams/view-choice.html (python3 diagrams/view_choice.py)."""
 import os, re, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
@@ -19,44 +20,45 @@ HEAD = '''<!DOCTYPE html>
   <script src="scripts/ga.js"></script>
   <script src="scripts/main.js" defer></script>
   <title>{title} | Case Study</title>
-  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
   <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
   <link rel="shortcut icon" href="favicon/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
 
   <link rel="canonical" href="https://abhitay.me/{slug}.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Abhitay Shinde" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Abhitay Shinde" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://abhitay.me/{slug}.html" />
   <meta property="og:title" content="{title} | Case Study" />
   <meta property="og:description" content="{desc}" />
-  <meta property="og:image" content="https://abhitay.me/og-image.png" />
+  <meta property="og:image" content="https://abhitay.me/og/{slug}.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Abhitay Shinde, Data Scientist" />
+  <meta property="og:image:alt" content="{title}, a case study by Abhitay Shinde" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{title} | Case Study" />
   <meta name="twitter:description" content="{desc}" />
-  <meta name="twitter:image" content="https://abhitay.me/og-image.png" />
+  <meta name="twitter:image" content="https://abhitay.me/og/{slug}.png" />
   <script type="application/ld+json">
 {ld}
   </script>
 </head>
-<body>
+<body class="view-tech">
 
   <nav>
     <div class="left"><a href="index.html">Abhitay Shinde</a></div>
     <div class="right">
       <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
       <div class="nav-links">
-        <a href="index.html#projects">Projects</a>
         <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
         <a href="index.html#publications">Publications</a>
         <a href="index.html#education">Education</a>
         <a href="index.html#contact">Contact</a>
@@ -64,7 +66,8 @@ HEAD = '''<!DOCTYPE html>
     </div>
   </nav>
 
-  <section>
+  <main class="case">
+  <header class="case-head">
     <div class="breadcrumb">
       <a href="index.html">Home</a>
       <span class="crumb-sep">/</span>
@@ -72,16 +75,13 @@ HEAD = '''<!DOCTYPE html>
       <span class="crumb-sep">/</span>
       <span>{crumb}</span>
     </div>
-  </section>
-
-  <section class="hero">
     <h1>{h1}</h1>
     <p class="subtitle">{subtitle}</p>
-    <div class="tech-tags">
+    <div class="card-tags">
 {tags}
     </div>
-    <p class="research-meta case-repo"><a href="https://github.com/Abhitay/{repo}" target="_blank">Code on GitHub</a></p>
-  </section>
+    <p class="case-repo"><a class="arrow-link" href="https://github.com/Abhitay/{repo}" target="_blank" rel="noopener">Code on GitHub →</a></p>
+  </header>
 '''
 
 VIEW_UI = '''
@@ -96,7 +96,7 @@ VIEW_UI = '''
     <h2 id="view-dialog-title">How would you like to read this?</h2>
     <p class="view-dialog-lead">The same project, written two ways. Switch any time with the toggle in the corner.</p>
     <div class="view-dialog-figure">
-''' + '{{VIEW_FIG}}' + '''
+{{VIEW_FIG}}
     </div>
     <div class="view-dialog-choices">
       <button type="button" class="view-choice" data-view-choice="plain">
@@ -106,17 +106,12 @@ VIEW_UI = '''
       </button>
       <button type="button" class="view-choice" data-view-choice="tech">
         <strong>Technical view</strong>
-        <span>Rewritten for practitioners: failure modes, methods and parameters, the evaluation protocol and threats to validity.</span>
+        <span>Rewritten for practitioners: failure modes, methods and parameters, and the evaluation protocol.</span>
         <em>For data scientists and engineers</em>
       </button>
     </div>
   </dialog>
 '''
-
-
-def figure(slug, caption):
-    return (f'<div class="fig fig-3d">\n      <div class="fig-svg">\n{svg_of(slug)}\n      </div>\n'
-            f'      <p class="caption">{caption}</p>\n    </div>')
 
 
 def dual(text):
@@ -129,9 +124,7 @@ def dual(text):
 
 def results_table(rows, head=('What is measured||Metric', 'Compared against||Baseline', 'n', 'Result [95% range]||Result [95% CI]')):
     th = ''.join(f'<th>{dual(h)}</th>' for h in head)
-    def cell(r):  # a 4th element is the measured result; rows without one are still pending
-        return f'<td>{dual(r[3])}</td>' if len(r) > 3 else '<td class="pending">Pending run</td>'
-    tr = '\n'.join(f'        <tr><td>{dual(r[0])}</td><td>{dual(r[1])}</td><td>{r[2]}</td>{cell(r)}</tr>' for r in rows)
+    tr = '\n'.join(f'        <tr><td>{dual(r[0])}</td><td>{dual(r[1])}</td><td>{r[2]}</td><td>{dual(r[3])}</td></tr>' for r in rows)
     return f'''    <div class="table-scroll">
     <table class="results-table">
       <thead><tr>{th}</tr></thead>
@@ -141,47 +134,6 @@ def results_table(rows, head=('What is measured||Metric', 'Compared against||Bas
     </table>
     </div>'''
 
-
-def toc(items):
-    lis = []
-    for anchor, text, subs in items:
-        sub = ''
-        if subs:
-            sub = '\n        <ul>\n' + '\n'.join(f'          <li><a href="#{a}">{t}</a></li>' for a, t in subs) + '\n        </ul>\n      '
-        lis.append(f'      <li><a href="#{anchor}">{text}</a>{sub}</li>')
-    return '''  <section id="contents" class="toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ol>
-''' + '\n'.join(lis) + '''
-    </ol>
-  </section>
-'''
-
-
-def build(p):
-    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": p['h1'], "description": p['desc'],
-                     "url": f"https://abhitay.me/{p['slug']}.html", "image": "https://abhitay.me/og-image.png", "inLanguage": "en",
-                     "author": {"@type": "Person", "name": "Abhitay Shinde", "url": "https://abhitay.me/"},
-                     "publisher": {"@type": "Person", "name": "Abhitay Shinde", "url": "https://abhitay.me/"},
-                     "mainEntityOfPage": {"@type": "WebPage", "@id": f"https://abhitay.me/{p['slug']}.html"}}, indent=2)
-    tags = '\n'.join(f'      <span class="tag">{t}</span>' for t in p['tags'])
-    html = HEAD.format(desc=p['desc'], title=p['title'], slug=p['slug'], ld=ld, crumb=p['crumb'], h1=p['h1'],
-                       subtitle=p['subtitle'], tags=tags, repo=p['repo'])
-    body = re.sub(r'\[\[(.+?)\]\]', r'<span class="only-tech">\1</span>', page_body(p), flags=re.S)
-    html += body + VIEW_UI.replace('{{VIEW_FIG}}', svg_of('view-choice')) + '\n  <footer>© 2026 Abhitay Shinde</footer>\n  <script src="scripts/view-toggle.js" defer></script>\n\n</body>\n</html>\n'
-    html = html.replace('<body>', '<body class="view-tech">', 1)
-    assert '—' not in html, p['slug']
-    open(os.path.join(DOCS, p['slug'] + '.html'), 'w').write(html)
-
-
-STD_TOC = lambda how: toc([('idea', 'The Idea', []), ('how', 'How It Works', how),
-                          ('measured', 'How It Is Measured', []), ('results', 'Results', [])])
-
-# =====================================================================
-# Two versions of every page. Plain: a recruiter can follow it. Technical: written for a data
-# science manager (methods, parameters, trade-offs, protocol). Both are in the markup; the
-# reading-mode toggle (scripts/view-toggle.js) shows one. Markup defaults to technical for crawlers.
-# =====================================================================
 
 def B(plain, tech):
     """A block with a plain and a technical version."""
@@ -197,42 +149,55 @@ def fig3d(slug, cap_plain, cap_tech, key):
     """A 3D scene from diagrams/blocks/build.mjs with numbered markers, and a key that links each number to its step."""
     items = '\n'.join(f'        <li><a href="#{sid}"><span class="fig-key-n">{i}</span>{H(a, b)}</a></li>' for i, (sid, a, b) in enumerate(key, 1))
     alt = re.sub(r'<[^>]+>', '', cap_plain).replace('"', '&quot;')
-    return (f'<div class="fig fig-3d">\n      <div class="fig-svg"><img src="figures/{slug}.svg" width="960" height="540" loading="lazy" alt="{alt}"></div>\n'
+    return (f'<div class="fig">\n      <img src="figures/{slug}.svg" width="960" height="540" loading="lazy" alt="{alt}">\n'
             f'      <ol class="fig-key">\n{items}\n      </ol>\n      <p class="caption">{H(cap_plain, cap_tech)}</p>\n    </div>')
-
-
-def fig2(slug, cap_plain, cap_tech):
-    return (f'<div class="fig fig-3d">\n      <div class="fig-svg">\n'
-            f'<div class="only-plain">{svg_of(slug)}</div>\n<div class="only-tech">{svg_of(slug + "-tech")}</div>\n'
-            f'      </div>\n      <p class="caption">{H(cap_plain, cap_tech)}</p>\n    </div>')
 
 
 SECTIONS = {'idea': ('The Idea', 'Problem Framing'), 'how': ('How It Works', 'Architecture and Methods'),
             'measured': ('How It Is Measured', 'Evaluation Protocol'), 'results': ('Results', 'Results')}
 
+# One line per project, for the "More projects" block that closes each page.
+BLURBS = {
+    'benefits-rag-copilot': ('Benefits RAG Copilot', 'An AI assistant that answers health-plan questions from the official documents, and asks instead of guessing.'),
+    'llm-insights-engine': ('LLM Insights Engine', 'Does an LLM reading patient reviews make a prediction model better, and what does each gain cost?'),
+    'gated-support-agent': ('Gated Support Agent', 'An AI agent for bank disputes that needs a person\'s approval before any money moves.'),
+}
+
+
+def closing(p):
+    more = '\n'.join(f'      <a class="end-link" href="{slug}.html"><strong>{t}</strong><span>{d}</span></a>'
+                     for slug, (t, d) in BLURBS.items() if slug != p['slug'])
+    return f'''
+    <aside class="case-end" aria-label="More projects and contact">
+      <p class="sub-eyebrow">More projects</p>
+{more}
+      <p class="sub-eyebrow">Get in touch</p>
+      <p class="contact-links">
+        <a href="mailto:abhitayshinde@gmail.com">abhitayshinde@gmail.com</a>
+        <a href="https://www.linkedin.com/in/abhitay" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Abhitay/{p['repo']}" target="_blank" rel="noopener">Code for this project</a>
+        <a href="index.html#projects">All projects</a>
+      </p>
+    </aside>'''
+
 
 def page_body(p):
-    steps = p['steps']
-    toc_items = []
-    for key in ('idea', 'how', 'measured', 'results'):
-        a, b = SECTIONS[key]
-        sub = ''
-        if key == 'how':
-            sub = '\n        <ul>\n' + '\n'.join(f'          <li><a href="#{s[0]}">{H(s[1], s[2])}</a></li>' for s in steps) + '\n        </ul>\n      '
-        toc_items.append(f'      <li><a href="#{key}">{H(a, b)}</a>{sub}</li>')
+    index = '\n'.join(f'        <li><a href="#{k}">{H(*SECTIONS[k])}</a></li>' for k in SECTIONS)
     out = [f'''
   <section id="tldr" class="tldr">
     <h2>TL;DR</h2>
     {B(p['tldr'][0], p['tldr'][1])}
   </section>
 
-  <section id="contents" class="toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ol>
-''' + '\n'.join(toc_items) + f'''
-    </ol>
-  </section>
+  <div class="case-cols">
+    <aside class="case-index" aria-label="Contents">
+      <p class="sub-eyebrow">Contents</p>
+      <ol>
+{index}
+      </ol>
+    </aside>
 
+    <article class="case-body">
   <section id="idea">
     <h2>{H(*SECTIONS['idea'])}</h2>
     {B(p['idea'][0], p['idea'][1])}
@@ -243,7 +208,7 @@ def page_body(p):
     {B(p['how_intro'][0], p['how_intro'][1])}
     {fig3d(p['fig'], p['cap'][0], p['cap'][1], p['key'])}
 ''']
-    for i, (sid, hp, ht, bp, bt) in enumerate(steps, 1):
+    for i, (sid, hp, ht, bp, bt) in enumerate(p['steps'], 1):
         out.append(f'''
     <h3 id="{sid}">{i} · {H(hp, ht)}</h3>
     {B(bp, bt)}''')
@@ -264,13 +229,30 @@ def page_body(p):
   <section id="results">
     <h2>Results</h2>
 {p['table']}
-    <div class="findings warning">
-      <strong>{H('Known limits', 'Threats to validity')}</strong>
-      {B(p['limits'][0], p['limits'][1])}
-    </div>
   </section>
+{closing(p)}
+    </article>
+  </div>
+  </main>
 ''')
     return ''.join(out)
+
+
+def build(p):
+    url = f"https://abhitay.me/{p['slug']}.html"
+    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": p['h1'], "description": p['desc'],
+                     "url": url, "image": f"https://abhitay.me/og/{p['slug']}.png", "inLanguage": "en",
+                     "author": {"@type": "Person", "name": "Abhitay Shinde", "url": "https://abhitay.me/"},
+                     "publisher": {"@type": "Person", "name": "Abhitay Shinde", "url": "https://abhitay.me/"},
+                     "mainEntityOfPage": {"@type": "WebPage", "@id": url}}, indent=2)
+    tags = '\n'.join(f'      <span class="tag">{t}</span>' for t in p['tags'])
+    html = HEAD.format(desc=p['desc'], title=p['title'], slug=p['slug'], ld=ld, crumb=p['crumb'], h1=p['h1'],
+                       subtitle=p['subtitle'], tags=tags, repo=p['repo'])
+    html += re.sub(r'\[\[(.+?)\]\]', r'<span class="only-tech">\1</span>', page_body(p), flags=re.S)
+    html += VIEW_UI.replace('{{VIEW_FIG}}', svg_of('view-choice'))
+    html += '\n  <footer>© 2026 Abhitay Shinde</footer>\n  <script src="scripts/view-toggle.js" defer></script>\n\n</body>\n</html>\n'
+    assert '—' not in html, p['slug']
+    open(os.path.join(DOCS, p['slug'] + '.html'), 'w').write(html)
 
 
 # =====================================================================
@@ -468,26 +450,6 @@ P1 = dict(slug='benefits-rag-copilot', repo='plan-benefits-copilot', title='Bene
     ('Cost per question||Estimated tokens and LLM calls per coverage question', 'n/a', '24',
      'About 2,200 tokens over 3 AI calls; time not measured||~2,155 in + 64 out tokens, 3 calls (chars/4); latency not measured (replayed)'),
   ]),
-  limits=('''<p>
-        The question set is small, so a difference of a few points between search methods can be chance; the ranges show
-        how much. The expected answers were written by one person from the source documents. Converting PDFs to text
-        scrambles benefit tables, which is exactly where the hard questions come from. Answers are graded by checking for
-        key facts, so a correct answer in different words can be marked wrong. These are public plan summaries, not anyone's
-        real coverage. Perfect scores on 20 to 37 questions are not perfect systems: the ranges say routing is likely right at
-        least 91% of the time, not always. The AI answers came from Claude running inside Claude Code rather than a paid API,
-        so response time was not measured, and Claude also helped draft the expected answers.
-      </p>''',
-'''<p>
-        <strong>Power:</strong> with 37 test questions, differences of a few points between retrieval modes are inside the
-        noise; read the paired CIs, not the point estimates. <strong>Annotation:</strong> gold answers were drafted by one
-        annotator with AI assistance from source text and are not double-annotated. <strong>Measurement:</strong> answer
-        accuracy is key-fact string matching, which misses correct paraphrases ("eighty-five dollars") and does not penalise
-        extra wrong content; groundedness covers part of that gap. <strong>Data:</strong> PDF text extraction flattens SBC
-        tables and drops the NYSHIP exclusions list from the text layer. <strong>External validity:</strong> SBCs are
-        summaries and the plan document controls; no real member data is used. <strong>Serving:</strong> completions
-        were answered by Claude Haiku (143) and Sonnet (74) via Claude Code agents and replayed from stored answers, so
-        latency is not reported and cost is a chars/4 estimate; same-family drafting of the gold set may flatter the judge.
-      </p>'''),
 )
 
 
@@ -660,24 +622,6 @@ P2 = dict(slug='gated-support-agent', repo='gated-support-agent', title='Gated S
     ('Cost per case||Agent tokens per task', 'average and heaviest 5%||Mean and p95', '123 runs',
      'About 4,600 tokens on average; time not measured||4,558 / 7,366 (chars/4); latency not measured (replayed)'),
   ], head=('What is measured||Metric', 'Compared against||Baseline', 'n', 'Result [95% range]||Result [95% CI, task-level bootstrap]')),
-  limits=('''<p>
-        The approval step moves judgement to a person; it doesn't remove it. A reviewer who approves everything turns every
-        pause into a mistake that goes through, which is why the reviewer comparison is part of the result. The bank,
-        customers and cases are made up and written by me, the simulated customer is also an AI, and timings leave out how
-        long a real person takes to decide. Masking works on patterns, so a card number written out in words would slip past.
-        The AI answers came from Claude inside Claude Code rather than a paid API, and it answered repeated runs the same way,
-        so this run can't show how much the agent varies from one try to the next.
-      </p>''',
-'''<p>
-        <strong>Reviewer as oracle:</strong> the headline config uses a reviewer that knows the expected outcome, so it is
-        an upper bound; the rubber-stamp and noisy configs bound the realistic range. <strong>Simulator variance:</strong>
-        the customer is an LLM, so some failures belong to the simulator; pass^k over repeats is reported to expose this.
-        <strong>Construct validity:</strong> 41 author-written scenarios over a 10-customer synthetic bank are directional,
-        not a benchmark. <strong>Latency</strong> excludes human decision time. <strong>Redaction</strong> is regex-based
-        and misses PII written in words. <strong>Serving:</strong> 625 completions (Sonnet 478, Haiku 147) answered by
-        Claude Code agents and replayed; repeats were answered near-identically, so pass^k = pass^1 here and does not
-        measure variance; the rubber-stamp and noisy reviewer variants were not run in this pass.
-      </p>'''),
 )
 
 
@@ -850,25 +794,6 @@ P3 = dict(slug='llm-insights-engine', repo='llm-insights-engine', title='LLM Ins
     ('AI usage per 0.01 of improvement||Est. tokens per +0.01 AUC', 'each AI step||Per LLM rung', '2,000 reviews', 'AI details: about 56,000 tokens per 0.01||LLM fields 56K; embeddings 22K; proposed 23K for no gain'),
     ('Topics flagged as growing||Emerging topics, z ≥ 2', 'before vs last 12 months||Two-proportion z-test', '12 topics', '2 of 12: yeast-infection treatment, stomach side effects||2/12: Monistat burning (z 2.87), GI side effects (z 2.70)'),
   ], head=('Step or check||Rung or check', 'Compared against||Baseline', 'n', 'Score [95% range]||Holdout ROC AUC [95% CI] and paired Δ')),
-  limits=('''<p>
-        With 400 test reviews, the score can move by a couple of hundredths by chance alone, so gains are judged by how often
-        they hold up across resamples, not by the single number. Reviews are split at random rather than by date, so the same
-        drug can appear in both training and testing. Testing twelve topics at once will occasionally flag one by chance. The
-        locked-down environment prevents accidents, not deliberate attacks. The 60 reference labels were written by a second
-        AI model (Claude Sonnet), not a person, so the agreement score compares two models. The AI answers came from Claude
-        inside Claude Code rather than a paid API, and the run used 2,000 of the 5,000 sampled reviews to keep that affordable.
-      </p>''',
-'''<p>
-        <strong>Leakage:</strong> sentiment is near the label by construction; the ladder answers the marginal question, and
-        the first-25-words framing reduces the ceiling. <strong>Split:</strong> random rather than temporal, so drug and
-        period effects can leak across the split. <strong>Selection:</strong> the proposed-feature rung's CV score is
-        optimistic; trust the holdout column. <strong>Multiplicity:</strong> 12 topic tests at z ≥ 2 produce false flags at
-        a known rate, and topic share is sensitive to k and to the post-2015 volume jump. <strong>Reliability:</strong>
-        κ rests on 60 labels from a Claude Sonnet reference annotator, so it is model-vs-model agreement, not accuracy
-        against people. <strong>Sandbox:</strong> AST filtering stops accidents, not an adversary. <strong>Serving:</strong>
-        completions were answered by Claude Haiku (140, extraction) and Sonnet (14) via Claude Code agents and replayed;
-        n = 2,000 of the 5,000-review sample; token costs are chars/4 estimates.
-      </p>'''),
 )
 
 

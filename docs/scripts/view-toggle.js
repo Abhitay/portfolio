@@ -5,7 +5,7 @@
   const KEY = 'caseView';
   const body = document.body;
   const dialog = document.getElementById('view-dialog');
-  const caseStudy = (document.querySelector('.hero h1') || {}).textContent || document.title;
+  const caseStudy = (document.querySelector('h1') || {}).textContent || document.title;
 
   const store = (v) => { try { sessionStorage.setItem(KEY, v); } catch (e) { /* private mode */ } };
   const read = () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } };

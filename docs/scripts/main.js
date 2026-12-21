@@ -1,131 +1,74 @@
 /* Shared behaviour for every page. Each block is guarded, so a page only runs
-   what its markup actually contains. Loaded with `defer`, so the DOM is ready. */
+   what its markup contains. Loaded with `defer`, so the DOM is ready. */
 
-/* ---------- Active nav link ---------- */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Scroll-linked chrome: nav hairline, active nav link, margin rails ----------
+   One listener, one frame: the hairline hides while the homepage hero fills the
+   screen, the nav marks the section being read, and each rail label inks in by
+   how far the bottom of the screen has travelled into its section. */
 (function () {
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('nav .right a[href^="#"]');
-  if (!sections.length || !navLinks.length) return;
+  const nav = document.querySelector('body > nav');
+  if (!nav) return;
+  const hero = document.querySelector('.hero-home');
+  const sections = document.querySelectorAll('body.home section[id]');
+  const links = nav.querySelectorAll('.right a[href^="#"]');
+  const rails = document.querySelectorAll('.rail');
+  if (!hero) nav.classList.add('scrolled');
 
-  const highlight = () => {
+  const update = () => {
+    const y = window.scrollY;
+    if (hero) nav.classList.toggle('scrolled', y > 12);
+
     let current = '';
-    sections.forEach(section => {
-      const top = section.offsetTop - 100;
-      if (window.scrollY >= top && window.scrollY < top + section.clientHeight) {
-        current = section.id;
-      }
+    sections.forEach((s) => {
+      const top = s.offsetTop - 100;
+      if (y >= top && y < top + s.clientHeight) current = s.id;
     });
-    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+    links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+
+    const h = window.innerHeight;
+    rails.forEach((rail) => {
+      const r = rail.getBoundingClientRect();
+      rail.style.setProperty('--fill', Math.min(1, Math.max(0, (h - r.top) / r.height)) * 100 + '%');
+    });
   };
 
-  window.addEventListener('scroll', highlight, { passive: true });
-  highlight();
+  let queued = false;
+  const onScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
 })();
 
 /* ---------- Mobile nav toggle ---------- */
 (function () {
-  const navRight = document.querySelector('nav .right');
-  const navToggle = document.querySelector('.nav-toggle');
-  const navLinksWrap = document.querySelector('.nav-links');
-  if (!navRight || !navToggle || !navLinksWrap) return;
+  const right = document.querySelector('nav .right');
+  const toggle = document.querySelector('.nav-toggle');
+  if (!right || !toggle) return;
 
-  navToggle.addEventListener('click', () => {
-    const isOpen = navRight.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  navLinksWrap.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      navRight.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-})();
-
-/* ---------- Nav hairline: hidden while the hero fills the viewport ----------
-   Pages without a full-height hero (the case studies) keep it on permanently. */
-(function () {
-  const nav = document.querySelector('nav');
-  if (!nav) return;
-
-  if (!document.querySelector('.hero-home')) {
-    nav.classList.add('scrolled');
-    return;
-  }
-
-  const setBorder = () => nav.classList.toggle('scrolled', window.scrollY > 12);
-  window.addEventListener('scroll', setBorder, { passive: true });
-  setBorder();
-})();
-
-/* ---------- "Best viewed on desktop" prompt before opening a dense case study ---------- */
-(function () {
-  const caseStudyLinks = document.querySelectorAll(
-    'a[href*="benefits-rag-copilot.html"], a[href*="gated-support-agent.html"], a[href*="llm-insights-engine.html"]'
-  );
-  if (!caseStudyLinks.length) return;
-
-  const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
-  let pendingHref = null;
-  let overlay = null;
-  let toast = null;
-
-  const closeToast = () => {
-    overlay?.classList.remove('show');
-    toast?.classList.remove('show');
-    pendingHref = null;
+  const set = (open) => {
+    right.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
   };
-
-  const ensureToast = () => {
-    if (overlay && toast) return;
-    overlay = document.createElement('div');
-    overlay.className = 'toast-overlay';
-    toast = document.createElement('div');
-    toast.className = 'toast-banner';
-    toast.innerHTML = `
-      <div class="toast-title">Best viewed on desktop</div>
-      <div class="toast-text">These case studies are easier to read on a larger screen. Continue on mobile?</div>
-      <div class="toast-buttons">
-        <button class="btn-secondary" type="button" data-toast-cancel>Cancel</button>
-        <button class="btn-primary" type="button" data-toast-continue>Continue</button>
-      </div>
-    `;
-    overlay.appendChild(toast);
-    document.body.appendChild(overlay);
-
-    overlay.addEventListener('click', e => { if (e.target === overlay) closeToast(); });
-    toast.querySelector('[data-toast-cancel]')?.addEventListener('click', closeToast);
-    toast.querySelector('[data-toast-continue]')?.addEventListener('click', () => {
-      if (pendingHref) window.location.href = pendingHref;
-      closeToast();
-    });
-  };
-
-  caseStudyLinks.forEach(link => {
-    link.addEventListener('click', e => {
-      if (!isMobile()) return;
-      e.preventDefault();
-      pendingHref = link.href;
-      ensureToast();
-      overlay.classList.add('show');
-      toast.classList.add('show');
-    });
-  });
+  toggle.addEventListener('click', () => set(!right.classList.contains('open')));
+  right.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => set(false)));
 })();
 
 /* ---------- Magnet scroll: the first downward scroll glides the whole hero out
    to the next section in one motion (and snaps back up near the top). ---------- */
 (function () {
-  const first = document.querySelector('.hero-home ~ section');
-  const navEl = document.querySelector('nav');
   const hero = document.querySelector('.hero-home');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!first || !navEl || !hero || reduceMotion) return;
+  const first = document.querySelector('.hero-home ~ section');
+  const nav = document.querySelector('nav');
+  if (!hero || !first || !nav || reduceMotion) return;
 
   let animating = false;
-  const targetTop = () =>
-    Math.max(0, first.getBoundingClientRect().top + window.scrollY - navEl.offsetHeight);
-
+  const targetTop = () => Math.max(0, first.getBoundingClientRect().top + window.scrollY - nav.offsetHeight);
   const glideTo = (y) => {
     animating = true;
     window.scrollTo({ top: y, behavior: 'smooth' });
@@ -146,94 +89,9 @@
   }, { passive: false });
 })();
 
-/* ---------- Margin rail: the section label inks in as you read past it ---------- */
-(function () {
-  const rails = document.querySelectorAll('.rail');
-  if (!rails.length) return;
-
-  const update = () => {
-    const h = window.innerHeight;
-
-    rails.forEach(rail => {
-      const r = rail.getBoundingClientRect();
-      /* How far the bottom edge of the screen has travelled into the section:
-         0 when it touches the section's top, 1 when it reaches its bottom. One
-         measure for every section, tall or short — the label fills as much as
-         the reader has scrolled past. */
-      const p = (h - r.top) / r.height;
-      rail.style.setProperty('--fill', Math.min(1, Math.max(0, p)) * 100 + '%');
-    });
-  };
-
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  update();
-})();
-
-/* ---------- Hero headline: the highlighted phrase cycles, typewriter-style ----------
-   Reuses the marker highlight + blinking caret. The width is pinned to the widest
-   phrase so the rest of the headline never reflows, and the initial HTML text is
-   left intact for screen readers and crawlers. ---------- */
-(function () {
-  const hl = document.querySelector('.hero-home h1 .hl');
-  if (!hl) return;
-
-  const phrases = [
-    'decisions people act on',
-    'pipelines teams rely on',
-    'signal worth trusting',
-    'answers you can ship',
-  ];
-
-  // inner marker hugs the text; caret rides inside it (white on black)
-  hl.textContent = '';
-  const mark = document.createElement('span');
-  mark.className = 'hl-mark';
-  const text = document.createElement('span');
-  text.textContent = phrases[0];
-  const caret = document.createElement('span');
-  caret.className = 'hl-caret';
-  caret.setAttribute('aria-hidden', 'true');
-  mark.append(text, caret);
-  hl.append(mark);
-
-  // pin the wrapper to the widest phrase (+ padding + caret) so nothing after it jumps
-  hl.style.display = 'inline-block';
-  const cs = getComputedStyle(mark);
-  const probe = document.createElement('span');
-  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:' + cs.font;
-  document.body.append(probe);
-  let max = 0;
-  phrases.forEach(p => { probe.textContent = p; max = Math.max(max, probe.getBoundingClientRect().width); });
-  probe.remove();
-  const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-  hl.style.minWidth = Math.ceil(max + pad) + 12 + 'px';
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  text.textContent = '';              // start empty so the first phrase types in on load
-  let i = 0;
-  (async function loop() {
-    await wait(450);                  // brief beat, then type the opening phrase in
-    const first = phrases[0];
-    for (let n = 1; n <= first.length; n++) { text.textContent = first.slice(0, n); await wait(46); }
-    await wait(1800);
-    while (true) {
-      const cur = phrases[i];
-      for (let n = cur.length; n >= 0; n--) { text.textContent = cur.slice(0, n); await wait(26); }
-      await wait(180);
-      i = (i + 1) % phrases.length;
-      const nxt = phrases[i];
-      for (let n = 1; n <= nxt.length; n++) { text.textContent = nxt.slice(0, n); await wait(46); }
-      await wait(1800);
-    }
-  })();
-})();
-
 /* ---------- Earlier experience: condensed rows that unfold ----------
    The toggle is built here rather than in the markup, so a visitor without
-   scripting is never left with a dead control — they just get the full list. */
+   scripting is never left with a dead control: they just get the full list. */
 (function () {
   const wrap = document.querySelector('#early-experience');
   const list = wrap?.querySelector('.early-list');
@@ -241,8 +99,6 @@
   if (!wrap || !list || !eyebrow) return;
 
   const count = list.querySelectorAll('.role-row').length;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'early-toggle';
@@ -253,15 +109,12 @@
     btn.textContent = condensed ? `Show ${count} earlier roles` : 'Hide earlier roles';
     btn.setAttribute('aria-expanded', String(!condensed));
   };
-
   wrap.classList.add('is-condensed');
   label(true);
 
   let animating = false;
-
   btn.addEventListener('click', () => {
     if (animating) return;
-
     const from = list.offsetHeight;
     const condensed = wrap.classList.toggle('is-condensed');
     label(condensed);
@@ -270,7 +123,6 @@
     const to = list.offsetHeight;
     animating = true;
     if (!condensed) wrap.classList.add('is-unfolding');
-
     list.style.overflow = 'hidden';
     list.style.height = from + 'px';
     void list.offsetHeight; /* flush, so the height below is a change to animate from */
@@ -280,10 +132,9 @@
     const settle = () => {
       if (!animating) return;
       animating = false;
-      ['height', 'overflow', 'transition'].forEach(p => list.style.removeProperty(p));
+      ['height', 'overflow', 'transition'].forEach((p) => list.style.removeProperty(p));
       wrap.classList.remove('is-unfolding');
     };
-
     list.addEventListener('transitionend', function onEnd(e) {
       if (e.target !== list || e.propertyName !== 'height') return;
       list.removeEventListener('transitionend', onEnd);
@@ -293,27 +144,40 @@
   });
 })();
 
-/* ---------- Soft reveal: a section's content fades + rises in as it enters view ----------
-   Section headers (.section-eyebrow) are deliberately excluded so they stay put. */
+/* ---------- Soft reveal: a section's rows fade and rise in as it enters view ----------
+   Section headers are left out so they stay put. */
 (function () {
-  const revealSelector =
-    '.sub-eyebrow, .work-item, .experience-card, .research-item, .media-feature, .edu-detail, #contact p, .contact-links';
-  const targets = document.querySelectorAll(revealSelector);
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rows = '.sub-eyebrow, .role-row, .work-item, .research-item, .media-feature, .cert-list, #contact p, .contact-links';
+  const targets = document.querySelectorAll('body.home ' + rows.split(', ').join(', body.home '));
   if (!targets.length || reduceMotion || !('IntersectionObserver' in window)) return;
 
-  targets.forEach(el => el.classList.add('reveal'));
-
+  targets.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.querySelectorAll(revealSelector).forEach((el, i) => {
+      entry.target.querySelectorAll('.reveal').forEach((el, i) => {
         el.style.transitionDelay = Math.min(i * 70, 350) + 'ms';
         el.classList.add('is-visible');
       });
       obs.unobserve(entry.target);
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+  document.querySelectorAll('body.home section[id]').forEach((sec) => io.observe(sec));
+})();
 
-  document.querySelectorAll('section[id]').forEach(sec => io.observe(sec));
+/* ---------- Case studies: the side index marks the section being read ---------- */
+(function () {
+  const links = document.querySelectorAll('.case-index a[href^="#"]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === '#' + entry.target.id));
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  links.forEach((a) => {
+    const section = document.querySelector(a.getAttribute('href'));
+    if (section) io.observe(section);
+  });
 })();

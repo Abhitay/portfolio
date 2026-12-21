@@ -1,0 +1,1 @@
+export default { multipass: true, floatPrecision: 2, plugins: [{ name: 'preset-default', params: { overrides: { cleanupIds: false, inlineStyles: false, minifyStyles: false, removeHiddenElems: false, mergePaths: false, collapseGroups: false, convertPathData: { floatPrecision: 2 } } } }] };

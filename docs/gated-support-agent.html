@@ -8,31 +8,32 @@
   <script src="scripts/ga.js"></script>
   <script src="scripts/main.js" defer></script>
   <title>Gated Support Agent | Case Study</title>
-  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
   <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
   <link rel="shortcut icon" href="favicon/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
 
   <link rel="canonical" href="https://abhitay.me/gated-support-agent.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Abhitay Shinde" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Abhitay Shinde" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://abhitay.me/gated-support-agent.html" />
   <meta property="og:title" content="Gated Support Agent | Case Study" />
   <meta property="og:description" content="Case study: an AI support agent for a test bank that handles disputes and fee refunds on its own, with policy limits written into code and a human approval step in front of every money movement, tested on 41 scripted customer cases." />
-  <meta property="og:image" content="https://abhitay.me/og-image.png" />
+  <meta property="og:image" content="https://abhitay.me/og/gated-support-agent.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Abhitay Shinde, Data Scientist" />
+  <meta property="og:image:alt" content="Gated Support Agent, a case study by Abhitay Shinde" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gated Support Agent | Case Study" />
   <meta name="twitter:description" content="Case study: an AI support agent for a test bank that handles disputes and fee refunds on its own, with policy limits written into code and a human approval step in front of every money movement, tested on 41 scripted customer cases." />
-  <meta name="twitter:image" content="https://abhitay.me/og-image.png" />
+  <meta name="twitter:image" content="https://abhitay.me/og/gated-support-agent.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,7 +41,7 @@
   "headline": "A Bank Support Agent That Cannot Move Money Alone",
   "description": "Case study: an AI support agent for a test bank that handles disputes and fee refunds on its own, with policy limits written into code and a human approval step in front of every money movement, tested on 41 scripted customer cases.",
   "url": "https://abhitay.me/gated-support-agent.html",
-  "image": "https://abhitay.me/og-image.png",
+  "image": "https://abhitay.me/og/gated-support-agent.png",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -66,8 +67,8 @@
     <div class="right">
       <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
       <div class="nav-links">
-        <a href="index.html#projects">Projects</a>
         <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
         <a href="index.html#publications">Publications</a>
         <a href="index.html#education">Education</a>
         <a href="index.html#contact">Contact</a>
@@ -75,7 +76,8 @@
     </div>
   </nav>
 
-  <section>
+  <main class="case">
+  <header class="case-head">
     <div class="breadcrumb">
       <a href="index.html">Home</a>
       <span class="crumb-sep">/</span>
@@ -83,12 +85,9 @@
       <span class="crumb-sep">/</span>
       <span>Gated Support Agent</span>
     </div>
-  </section>
-
-  <section class="hero">
     <h1>A Bank Support Agent That Cannot Move Money Alone</h1>
     <p class="subtitle"><span class="only-plain">An AI agent that handles card disputes and fee refunds from start to finish, but needs a person's approval before any money moves.</span><span class="only-tech">A tool-calling agent over MCP with server-side policy caps and a checkpointed human approval gate on every state-changing call, evaluated tau-bench style with ablations and realistic reviewer policies.</span></p>
-    <div class="tech-tags">
+    <div class="card-tags">
       <span class="tag">Agentic AI</span>
       <span class="tag">Tool Calling</span>
       <span class="tag">MCP</span>
@@ -97,8 +96,8 @@
       <span class="tag">Agent Evaluation</span>
       <span class="tag">Pydantic</span>
     </div>
-    <p class="research-meta case-repo"><a href="https://github.com/Abhitay/gated-support-agent" target="_blank">Code on GitHub</a></p>
-  </section>
+    <p class="case-repo"><a class="arrow-link" href="https://github.com/Abhitay/gated-support-agent" target="_blank" rel="noopener">Code on GitHub →</a></p>
+  </header>
 
   <section id="tldr" class="tldr">
     <h2>TL;DR</h2>
@@ -109,23 +108,18 @@
     <p><strong>Stack:</strong> Python, official MCP SDK, Pydantic-typed actions, SQLite. A plain tool-calling loop with no agent framework; one provider-agnostic <code>llm.py</code> (<code>complete</code>, <code>embed</code>).</p></div>
   </section>
 
-  <section id="contents" class="toc" aria-label="Contents">
-    <h2>Contents</h2>
-    <ol>
-      <li><a href="#idea"><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></a></li>
-      <li><a href="#how"><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></a>
-        <ul>
-          <li><a href="#step-agent"><span class="only-plain">One step at a time</span><span class="only-tech">A minimal, typed tool-calling loop</span></a></li>
-          <li><a href="#step-tools"><span class="only-plain">Looking is free, paying is not</span><span class="only-tech">Tools over MCP, caps enforced server-side</span></a></li>
-          <li><a href="#step-gate"><span class="only-plain">The pause and the decision</span><span class="only-tech">A checkpointed approval gate bound to exact arguments</span></a></li>
-          <li><a href="#step-guards"><span class="only-plain">What the AI is never trusted with</span><span class="only-tech">Trust boundaries, redaction and replay</span></a></li>
-        </ul>
-      </li>
-      <li><a href="#measured"><span class="only-plain">How It Is Measured</span><span class="only-tech">Evaluation Protocol</span></a></li>
-      <li><a href="#results"><span class="only-plain">Results</span><span class="only-tech">Results</span></a></li>
-    </ol>
-  </section>
+  <div class="case-cols">
+    <aside class="case-index" aria-label="Contents">
+      <p class="sub-eyebrow">Contents</p>
+      <ol>
+        <li><a href="#idea"><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></a></li>
+        <li><a href="#how"><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></a></li>
+        <li><a href="#measured"><span class="only-plain">How It Is Measured</span><span class="only-tech">Evaluation Protocol</span></a></li>
+        <li><a href="#results"><span class="only-plain">Results</span><span class="only-tech">Results</span></a></li>
+      </ol>
+    </aside>
 
+    <article class="case-body">
   <section id="idea">
     <h2><span class="only-plain">The Idea</span><span class="only-tech">Problem Framing</span></h2>
     <div class="only-plain"><p>
@@ -166,8 +160,8 @@
     <h2><span class="only-plain">How It Works</span><span class="only-tech">Architecture and Methods</span></h2>
     <div class="only-plain"><p>Picture the agent as a canal and follow the $35 fee down it. Looking things up happens in the open channel; anything that moves money goes through the lock. The numbers follow the sections below.</p></div>
     <div class="only-tech"><p>Each numbered component maps to one subsection below. Everything inside the lock is enforced by the MCP server, so any client calling a write tool receives a pending approval, never an execution.</p></div>
-    <div class="fig fig-3d">
-      <div class="fig-svg"><img src="figures/case-gated-agent.svg" width="960" height="540" loading="lazy" alt="Look-ups sail through the open channel on their own. Anything that moves money enters the lock and waits at the dark gate until a person at the keeper's house opens it, and the limits are marked on the lock wall where the AI cannot change them."></div>
+    <div class="fig">
+      <img src="figures/case-gated-agent.svg" width="960" height="540" loading="lazy" alt="Look-ups sail through the open channel on their own. Anything that moves money enters the lock and waits at the dark gate until a person at the keeper's house opens it, and the limits are marked on the lock wall where the AI cannot change them.">
       <ol class="fig-key">
         <li><a href="#step-agent"><span class="fig-key-n">1</span><span class="only-plain">The pilot boat: one step at a time</span><span class="only-tech">Typed tool-calling loop</span></a></li>
         <li><a href="#step-tools"><span class="fig-key-n">2</span><span class="only-plain">The open channel: looking is free</span><span class="only-tech">Read tools over MCP</span></a></li>
@@ -295,28 +289,23 @@
       </tbody>
     </table>
     </div>
-    <div class="findings warning">
-      <strong><span class="only-plain">Known limits</span><span class="only-tech">Threats to validity</span></strong>
-      <div class="only-plain"><p>
-        The approval step moves judgement to a person; it doesn't remove it. A reviewer who approves everything turns every
-        pause into a mistake that goes through, which is why the reviewer comparison is part of the result. The bank,
-        customers and cases are made up and written by me, the simulated customer is also an AI, and timings leave out how
-        long a real person takes to decide. Masking works on patterns, so a card number written out in words would slip past.
-        The AI answers came from Claude inside Claude Code rather than a paid API, and it answered repeated runs the same way,
-        so this run can't show how much the agent varies from one try to the next.
-      </p></div>
-    <div class="only-tech"><p>
-        <strong>Reviewer as oracle:</strong> the headline config uses a reviewer that knows the expected outcome, so it is
-        an upper bound; the rubber-stamp and noisy configs bound the realistic range. <strong>Simulator variance:</strong>
-        the customer is an LLM, so some failures belong to the simulator; pass^k over repeats is reported to expose this.
-        <strong>Construct validity:</strong> 41 author-written scenarios over a 10-customer synthetic bank are directional,
-        not a benchmark. <strong>Latency</strong> excludes human decision time. <strong>Redaction</strong> is regex-based
-        and misses PII written in words. <strong>Serving:</strong> 625 completions (Sonnet 478, Haiku 147) answered by
-        Claude Code agents and replayed; repeats were answered near-identically, so pass^k = pass^1 here and does not
-        measure variance; the rubber-stamp and noisy reviewer variants were not run in this pass.
-      </p></div>
-    </div>
   </section>
+
+    <aside class="case-end" aria-label="More projects and contact">
+      <p class="sub-eyebrow">More projects</p>
+      <a class="end-link" href="benefits-rag-copilot.html"><strong>Benefits RAG Copilot</strong><span>An AI assistant that answers health-plan questions from the official documents, and asks instead of guessing.</span></a>
+      <a class="end-link" href="llm-insights-engine.html"><strong>LLM Insights Engine</strong><span>Does an LLM reading patient reviews make a prediction model better, and what does each gain cost?</span></a>
+      <p class="sub-eyebrow">Get in touch</p>
+      <p class="contact-links">
+        <a href="mailto:abhitayshinde@gmail.com">abhitayshinde@gmail.com</a>
+        <a href="https://www.linkedin.com/in/abhitay" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Abhitay/gated-support-agent" target="_blank" rel="noopener">Code for this project</a>
+        <a href="index.html#projects">All projects</a>
+      </p>
+    </aside>
+    </article>
+  </div>
+  </main>
 
   <div class="view-toggle" role="group" aria-label="Reading mode">
     <span class="view-toggle-label">Reading</span>
@@ -355,7 +344,7 @@
       </button>
       <button type="button" class="view-choice" data-view-choice="tech">
         <strong>Technical view</strong>
-        <span>Rewritten for practitioners: failure modes, methods and parameters, the evaluation protocol and threats to validity.</span>
+        <span>Rewritten for practitioners: failure modes, methods and parameters, and the evaluation protocol.</span>
         <em>For data scientists and engineers</em>
       </button>
     </div>

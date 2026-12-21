@@ -2,10 +2,7 @@
    gtag.js tag, so the page_view is queued immediately instead of waiting for
    the deferred main.js. Click tracking is delegated on document, so it works
    before the DOM is parsed; section and read-progress tracking wait for it.
-
-   Custom parameters to register in GA4 (Admin > Custom definitions > Create
-   custom dimension, scope Event): method, location, section_name, case_study.
-   link_text, link_url and percent_scrolled reuse GA's built-in dimensions. */
+   Dashboard setup, events and the bots-vs-people reports are in ANALYTICS.md. */
 
 (function () {
 const GA_ID = 'G-6V9RNG3QS4';
@@ -13,27 +10,45 @@ const GA_ID = 'G-6V9RNG3QS4';
 /* Self-exclusion: open the site once with ?ga=off to stop this browser being
    counted (remembered in localStorage); ?ga=on undoes it. Must run before
    config, since gtag reads the disable flag when the page_view fires. */
-(function () {
-  try {
-    const flag = new URLSearchParams(location.search).get('ga');
-    if (flag === 'off') localStorage.setItem('ga-off', '1');
-    if (flag === 'on') localStorage.removeItem('ga-off');
-    if (localStorage.getItem('ga-off')) window['ga-disable-' + GA_ID] = true;
-  } catch (e) { /* storage blocked: count the visit */ }
-})();
+try {
+  const flag = new URLSearchParams(location.search).get('ga');
+  if (flag === 'off') localStorage.setItem('ga-off', '1');
+  if (flag === 'on') localStorage.removeItem('ga-off');
+  if (localStorage.getItem('ga-off')) window['ga-disable-' + GA_ID] = true;
+} catch (e) { /* storage blocked: count the visit */ }
+
+/* Bots that run JavaScript (headless browsers, link scanners, audit tools) are
+   labelled, not dropped: every event they send carries traffic_type "bot", and
+   a GA data filter on that value excludes or isolates them. GA4 already drops
+   the crawlers on the IAB list before this ever runs. */
+const looksAutomated =
+  navigator.webdriver === true ||
+  /(?:^|[^a-z])(?:bot|crawler|spider)(?:[^a-z]|$)|[a-z]bot\/|headless|lighthouse|pagespeed|gtmetrix|pingdom|phantomjs|puppeteer|playwright|selenium/i.test(navigator.userAgent) ||
+  !navigator.languages || navigator.languages.length === 0;
 
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 window.gtag = gtag;
 gtag('js', new Date());
-gtag('config', GA_ID);
+gtag('config', GA_ID, looksAutomated ? { traffic_type: 'bot' } : {});
+
+/* The positive signal: one human_signal event on the first real input. A
+   session that contains it had a person behind it. Scroll is left out because
+   scripts can trigger it; isTrusted rules out synthetic events. */
+const inputs = ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'];
+function onInput(e) {
+  if (!e.isTrusted) return;
+  inputs.forEach((type) => window.removeEventListener(type, onInput, true));
+  gtag('event', 'human_signal', { signal: e.type, ms_since_load: Math.round(performance.now()) });
+}
+inputs.forEach((type) => window.addEventListener(type, onInput, { capture: true, passive: true }));
 
 const isHome = () => document.body.classList.contains('home');
 const caseStudy = () => (isHome() ? undefined : document.querySelector('h1')?.textContent.trim());
 const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
 
 /* Where on the page a link sits, so the same channel can be compared across
-   placements (hero row vs closing contact band vs nav vs a case study). */
+   placements (hero plate vs closing contact band vs nav vs a case study). */
 function locationOf(a) {
   if (a.closest('nav')) return 'nav';
   if (a.closest('.hero-contact')) return 'hero';
@@ -42,8 +57,8 @@ function locationOf(a) {
   return isHome() ? 'body' : 'case_study';
 }
 
-/* Contact channel from the href. Scholar *profile* links count as contact;
-   individual paper links (view_citation) are caught earlier as paper_click. */
+/* Contact channel from the href. A link to one of the project repos counts as
+   GitHub; individual paper links are caught earlier as paper_click. */
 function contactMethod(href) {
   if (href.startsWith('mailto:')) return 'email';
   if (href.startsWith('tel:')) return 'phone';
@@ -67,12 +82,10 @@ document.addEventListener('click', (e) => {
   const href = a.getAttribute('href');
   const base = { link_text: text(a), link_url: a.href, location: locationOf(a) };
 
-  if (href.endsWith('.pdf')) {
-    gtag('event', 'resume_open', { location: base.location, case_study: caseStudy() });
-  } else if (a.classList.contains('work-item')) {
-    gtag('event', 'case_study_open', { case_study: text(a.querySelector('h3')) });
+  if (a.classList.contains('work-link')) {
+    gtag('event', 'case_study_open', { case_study: text(a) });
   } else if (a.closest('.research-item')) {
-    gtag('event', 'paper_click', { ...base, link_text: text(a.closest('.research-item').querySelector('.research-title')) });
+    gtag('event', 'paper_click', base);
   } else if (a.closest('.media-feature')) {
     gtag('event', 'press_click', base);
   } else if (a.closest('.cert-list')) {
@@ -91,31 +104,27 @@ document.addEventListener('DOMContentLoaded', () => {
      top passes the upper 60% of the screen. Tall sections never fit a ratio
      threshold, so this watches the top edge instead. */
   if (isHome()) {
-    const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const id = entry.target.id;
-        if (!entry.isIntersecting || seen.has(id)) return;
-        seen.add(id);
+        if (!entry.isIntersecting) return;
         io.unobserve(entry.target);
-        gtag('event', 'section_view', { section_name: id });
+        gtag('event', 'section_view', { section_name: entry.target.id });
       });
     }, { rootMargin: '0px 0px -40% 0px' });
     document.querySelectorAll('section[id]:not(#about)').forEach((s) => io.observe(s));
     return;
   }
 
-  /* Case studies: reading milestones at 25/50/75/100% of the article (nav to
-     last section), each sent once. GA4 already records engagement time per
-     page, so time-on-case-study needs no event of its own. */
+  /* Case studies: reading milestones at 25/50/75/100% of the article, each
+     sent once. GA4 already records engagement time per page, so time on a
+     case study needs no event of its own. */
   const title = caseStudy();
-  const sections = document.querySelectorAll('body > section');
-  if (!title || !sections.length) return;
-  const end = sections[sections.length - 1];
+  const article = document.querySelector('.case-body');
+  if (!title || !article) return;
   const marks = [25, 50, 75, 100];
   let next = 0;
   const check = () => {
-    const total = end.offsetTop + end.offsetHeight - window.innerHeight;
+    const total = article.offsetTop + article.offsetHeight - window.innerHeight;
     const pct = total <= 0 ? 100 : (window.scrollY / total) * 100;
     while (next < marks.length && pct >= marks[next] - 1) {
       gtag('event', 'read_progress', { case_study: title, percent_scrolled: marks[next] });
