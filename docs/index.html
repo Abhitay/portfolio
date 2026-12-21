@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Abhitay Shinde is a Data Scientist building production LLM agents, RAG systems, and machine learning models across insurance, banking, and wealth management." />
+  <meta name="description" content="Abhitay Shinde, data scientist at CVS Health in New York. LLM tools and machine learning models, mostly for insurance and banking." />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6V9RNG3QS4"></script>
-  <script src="scripts/ga.js"></script>
-  <script src="scripts/main.js" defer></script>
+  <script src="scripts/ga.js?v=333cd93a"></script>
+  <script src="scripts/main.js?v=8665370f" defer></script>
   <title>Abhitay Shinde | Data Scientist</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
   <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/main.css?v=8b0106e6">
 
   <link rel="canonical" href="https://abhitay.me/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -26,14 +26,14 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://abhitay.me/" />
   <meta property="og:title" content="Abhitay Shinde | Data Scientist" />
-  <meta property="og:description" content="Abhitay Shinde is a Data Scientist building production LLM agents, RAG systems, and machine learning models across insurance, banking, and wealth management." />
+  <meta property="og:description" content="Abhitay Shinde, data scientist at CVS Health in New York. LLM tools and machine learning models, mostly for insurance and banking." />
   <meta property="og:image" content="https://abhitay.me/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Abhitay Shinde, Data Scientist" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Abhitay Shinde | Data Scientist" />
-  <meta name="twitter:description" content="Abhitay Shinde is a Data Scientist building production LLM agents, RAG systems, and machine learning models across insurance, banking, and wealth management." />
+  <meta name="twitter:description" content="Abhitay Shinde, data scientist at CVS Health in New York. LLM tools and machine learning models, mostly for insurance and banking." />
   <meta name="twitter:image" content="https://abhitay.me/og-image.png" />
   <script type="application/ld+json">
 [
@@ -95,7 +95,8 @@
 <body class="home">
 
   <!-- NAVBAR -->
-  <nav>
+  <!-- name-in-hero hides the nav's copy of the name while the hero shows it; main.js lifts it on scroll -->
+  <nav class="name-in-hero">
     <div class="left"><a href="#about">Abhitay Shinde</a></div>
     <div class="right">
       <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
@@ -111,12 +112,10 @@
 
   <!-- HERO -->
   <section id="about" class="hero hero-home hero-nyc">
-    <div class="nyc-plate">
+    <div class="hero-head">
       <h1>Abhitay Shinde</h1>
-      <p class="nyc-lead">
-        A data scientist building production LLM agents, retrieval systems, and machine
-        learning models, and measuring whether they <span class="cap-em">actually work</span>
-      </p>
+      <p class="nyc-role">Data scientist at CVS Health in New York</p>
+      <p class="nyc-lead">I build LLM tools and machine learning models, mostly for insurance and banking.</p>
       <p class="hero-contact">
         <a href="mailto:abhitayshinde@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/abhitay" target="_blank" rel="noopener">LinkedIn</a>
@@ -165,13 +164,15 @@
               <h3 class="role">Data Scientist</h3>
               <p class="company">Ask2AI · New York, NY</p>
               <p class="role-dates">Feb 2026 – Aug 2026</p>
+              <p class="role-dates">Data Science Co-op, Jan 2025 – May 2025</p>
             </div>
           </div>
-          <p class="exp-summary">Used causal models to show which credit card approvals and which marketing channels actually pay off.</p>
+          <p class="exp-summary">Used causal models to show which credit card approvals and which marketing channels actually pay off. Started as a co-op, unifying 30M customers into one dataset and prototyping the first of those models.</p>
           <div class="impact-strip">
             <span class="impact-item">Double ML</span>
             <span class="impact-item">Uplift Modeling</span>
             <span class="impact-item">Difference-in-Differences</span>
+            <span class="impact-item">Polars</span>
           </div>
         </div>
       </article>
@@ -192,26 +193,6 @@
             <span class="impact-item">LangGraph Agents</span>
             <span class="impact-item">LLM-as-a-Judge</span>
             <span class="impact-item">Human-in-the-Loop</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="role-row">
-        <p class="role-stat"><strong>30M</strong><span>customers in one dataset, the base for the 2026 causal models</span></p>
-        <div class="role-text">
-          <div class="role-id">
-            <span class="company-logo"><img src="logos/ask2ai.jpeg" alt="Ask2AI logo"></span>
-            <div>
-              <h3 class="role">Data Science Co-op</h3>
-              <p class="company">Ask2AI · New York, NY</p>
-              <p class="role-dates">Jan 2025 – May 2025</p>
-            </div>
-          </div>
-          <p class="exp-summary">Unified the company's customer data and prototyped the first causal models the team later scaled.</p>
-          <div class="impact-strip">
-            <span class="impact-item">Feature Engineering</span>
-            <span class="impact-item">Polars</span>
-            <span class="impact-item">Uplift Modeling</span>
           </div>
         </div>
       </article>
@@ -340,8 +321,7 @@
             <span class="tag">Semantic Cache</span>
           </div>
           <h3><a class="work-link" href="benefits-rag-copilot.html">Benefits RAG Copilot over Health-Plan Documents</a></h3>
-          <p>An AI assistant that answers health-plan questions from the official documents, backs every sentence with its source, looks up billing codes exactly, and asks which plan you mean instead of guessing.</p>
-          <p class="work-stat"><strong>57% <span class="m-arrow">→</span> 100%</strong><span>of 37 test questions handled correctly, once the question is sorted before it is answered</span></p>
+          <p>An AI assistant that works out what kind of health-plan question it has been asked before answering. It looks up billing codes exactly, cites a source for every coverage answer, and asks which plan you mean when it can't tell.</p>
           <p class="work-links">
             <span class="arrow-link">Read the case study →</span>
             <a class="code-link" href="https://github.com/Abhitay/plan-benefits-copilot" target="_blank" rel="noopener">Code on GitHub</a>
@@ -361,8 +341,7 @@
             <span class="tag">SHAP</span>
           </div>
           <h3><a class="work-link" href="llm-insights-engine.html">LLM Insights Engine: Does the LLM Make the Model Better?</a></h3>
-          <p>An AI reads thousands of patient reviews and turns them into data and trends, then a step-by-step test shows which of that work actually improves a prediction model, and what each improvement costs.</p>
-          <p class="work-stat"><strong>0.90 <span class="m-arrow">→</span> 0.96</strong><span>AUC on a 400-review holdout, from the details the LLM pulled out of each review</span></p>
+          <p>An AI reads patient reviews, pulls out details and suggests new things to measure, then a step-by-step test shows which of that work improves a prediction model. The details it extracted helped; the features it invented did not.</p>
           <p class="work-links">
             <span class="arrow-link">Read the case study →</span>
             <a class="code-link" href="https://github.com/Abhitay/llm-insights-engine" target="_blank" rel="noopener">Code on GitHub</a>
@@ -382,8 +361,7 @@
             <span class="tag">Human-in-the-Loop</span>
           </div>
           <h3><a class="work-link" href="gated-support-agent.html">Gated Support Agent for Bank Disputes</a></h3>
-          <p>An AI agent that handles card disputes and fee refunds on its own, but needs a person's approval before any money moves, with the bank's limits built into the system rather than left to the AI.</p>
-          <p class="work-stat"><strong>40 of 41</strong><span>customer cases ended with the right records, and no wrong payment went out</span></p>
+          <p>An AI agent that prepares card disputes and fee refunds for a made-up bank, then waits for a person to approve before anything goes through. The bank's limits live in code, because telling an AI the rules doesn't mean it will check them.</p>
           <p class="work-links">
             <span class="arrow-link">Read the case study →</span>
             <a class="code-link" href="https://github.com/Abhitay/gated-support-agent" target="_blank" rel="noopener">Code on GitHub</a>

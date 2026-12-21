@@ -3,14 +3,16 @@
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Scroll-linked chrome: nav hairline, active nav link, margin rails ----------
+/* ---------- Scroll-linked chrome: nav hairline and name, active nav link, margin rails ----------
    One listener, one frame: the hairline hides while the homepage hero fills the
-   screen, the nav marks the section being read, and each rail label inks in by
-   how far the bottom of the screen has travelled into its section. */
+   screen, the nav's copy of the name hides while the hero's is on screen, the nav
+   marks the section being read, and each rail label inks in by how far the bottom
+   of the screen has travelled into its section. */
 (function () {
   const nav = document.querySelector('body > nav');
   if (!nav) return;
   const hero = document.querySelector('.hero-home');
+  const heroName = hero?.querySelector('h1');
   const sections = document.querySelectorAll('body.home section[id]');
   const links = nav.querySelectorAll('.right a[href^="#"]');
   const rails = document.querySelectorAll('.rail');
@@ -19,6 +21,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const update = () => {
     const y = window.scrollY;
     if (hero) nav.classList.toggle('scrolled', y > 12);
+    if (heroName) nav.classList.toggle('name-in-hero', heroName.getBoundingClientRect().bottom > nav.offsetHeight);
 
     let current = '';
     sections.forEach((s) => {

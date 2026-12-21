@@ -32,12 +32,12 @@ def stack(ox, oy, layers, eyebrow):
 
 def build():
     oy = H - 16 - 78  # bottom slab's front corner sits 16px above the frame
-    plain = stack(118, oy, [('Results', False), ('How it works', False), ('The idea', False)], 'PLAIN VIEW')
-    tech = stack(438, oy, [('Results, exact metrics', False), ('Evaluation protocol', True), ('Methods and parameters', True),
+    plain = stack(118, oy, [('What surprised me', False), ('How it works', False), ('Why I built it', False)], 'PLAIN VIEW')
+    tech = stack(438, oy, [('What surprised me', False), ('Trade-offs', True), ('Methods and files', True),
                            ('Architecture', False), ('Problem framing', False)], 'TECHNICAL VIEW')
     svg = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="{SLUG}-title {SLUG}-desc">
   <title id="{SLUG}-title">Plain view and technical view</title>
-  <desc id="{SLUG}-desc">Two stacks of page layers: the plain view has the idea, how it works and the results; the technical view rewrites them as problem framing, architecture and results with exact metrics, and adds methods and parameters and the evaluation protocol, shown in black.</desc>
+  <desc id="{SLUG}-desc">Two stacks of page layers: both tell why I built it, how it works and what surprised me; the technical view adds methods, files and trade-offs, shown in black.</desc>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g data-exploded data-origin="118 {oy}" data-gap="{STEP}">
 {plain}

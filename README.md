@@ -27,7 +27,7 @@ Then open http://localhost:4599. Add `?ga=off` once so your own visits are not c
 
 ## Regenerating
 
-Case-study pages, after editing the copy in `diagrams/pages.py`:
+Case-study pages, after editing the copy in `diagrams/pages.py`. Also run it after **any** CSS or JS edit: it stamps the file links so browsers load the new version.
 
 ```bash
 python3 diagrams/pages.py

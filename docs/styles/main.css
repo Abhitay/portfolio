@@ -25,7 +25,7 @@
   --fs-title: clamp(30px, 4.4vw, 44px);       /* case-study title */
   --fs-stat: clamp(40px, 4.2vw, 52px);        /* headline numbers */
   --fs-caption: clamp(26px, 4.2vw, 52px);     /* section captions; same size as the numbers on a laptop */
-  --fs-index: clamp(40px, 5vw, 66px);         /* section numerals */
+  --fs-index: clamp(40px, 5vw, 66px);         /* section numerals and the name in the hero */
 
   --page: min(82.4%, 1180px);                 /* the content column */
   --measure: 72ch;                            /* longest comfortable line of text */
@@ -118,17 +118,17 @@ section > *:last-child { margin-bottom: 0; }
 }
 
 /* A text link with a hairline under it: the site's one link style outside running text. */
-.arrow-link, .media-links a, .contact-links a, .code-link, .early-toggle, .more summary {
+.arrow-link, .media-links a, .contact-links a, .hero-contact a, .code-link, .early-toggle, .more summary {
   border-bottom: 1px solid var(--border-strong);
   padding-bottom: 1px;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 .arrow-link, .media-links a { display: inline-block; font-weight: 500; }
-.media-links a:hover, .contact-links a:hover, .code-link:hover, .early-toggle:hover, .more summary:hover {
+.media-links a:hover, .contact-links a:hover, .hero-contact a:hover, .code-link:hover, .early-toggle:hover, .more summary:hover {
   color: var(--text);
   border-color: var(--text);
 }
-.contact-links a:active, nav .right a:active { opacity: 0.55; }
+.contact-links a:active, .hero-contact a:active, nav .right a:active { opacity: 0.55; }
 
 /* Rows fade and rise in as their section enters view (main.js adds the classes). */
 .reveal {
@@ -163,6 +163,9 @@ nav .left {
   letter-spacing: -0.01em;
 }
 nav .left a:hover { opacity: 0.6; }
+/* On the homepage the hero already shows the name, so the nav's copy waits until that has scrolled away (main.js). */
+nav .left { transition: opacity 0.25s ease, visibility 0.25s; }
+nav.name-in-hero .left { opacity: 0; visibility: hidden; }
 
 .nav-links { display: flex; align-items: center; }
 nav .right a {
@@ -313,12 +316,13 @@ a.rail:hover::before { color: var(--text); animation: none; }
   50% { color: var(--text); }
 }
 
-/* ---------- HERO: an illustrated Manhattan with a label plate in the corner ---------- */
+/* ---------- HERO: one introduction, set in the sky of an illustrated Manhattan ----------
+   Name, sentence and links read as a single block on the content column's left
+   edge, so the hero lines up with every section below it. The drawing fades out
+   toward that corner and keeps its full height on the right, where the towers are. */
 .hero-nyc {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - 74px);
+  min-height: max(calc(100vh - 74px), 560px);
   padding: 0;
 }
 .nyc-figure {
@@ -327,59 +331,51 @@ a.rail:hover::before { color: var(--text); animation: none; }
   width: 100vw;
   margin: 0;
   transform: translateX(-50%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 86%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 86%, transparent 100%);
+  --fade-corner: radial-gradient(ellipse 62% 74% at 14% 0%, transparent 0, transparent 38%, #000 100%);
+  --fade-ends: linear-gradient(to bottom, transparent 0, #000 9%, #000 86%, transparent 100%);
+  -webkit-mask-image: var(--fade-corner), var(--fade-ends);
+          mask-image: var(--fade-corner), var(--fade-ends);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
 }
 .nyc-figure img { display: block; width: 100%; height: 100%; }
 
-/* The plate: hairline border, an engraved inner rule, a screw in each corner. */
-.nyc-plate {
+.hero-head {
   position: relative;
   z-index: 1;
-  max-width: 23em;
-  margin: clamp(28px, 6vh, 64px) 0 0;
-  padding: 16px 20px 13px;
-  border: 1px solid #b2b2b6;
-  border-radius: 3px;
-  background:
-    radial-gradient(circle at 7px 7px, #77777c 1.3px, transparent 1.9px),
-    radial-gradient(circle at calc(100% - 7px) 7px, #77777c 1.3px, transparent 1.9px),
-    radial-gradient(circle at 7px calc(100% - 7px), #77777c 1.3px, transparent 1.9px),
-    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #77777c 1.3px, transparent 1.9px),
-    #ffffff;
-  box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 5px #e4e3df;
+  max-width: 34em;
+  padding-top: clamp(28px, 6vh, 60px);
 }
-.nyc-plate h1 {
-  margin: 0 0 6px;
-  font-size: var(--fs-lg);
-  line-height: 1.2;
-}
-.nyc-lead {
+.hero-head h1 {
   margin: 0;
+  font-size: var(--fs-index);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.nyc-role {
+  margin: 14px 0 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: var(--fs-base);
-  line-height: 1.4;
-  letter-spacing: -0.005em;
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.nyc-lead {
+  max-width: 24em;
+  margin: 8px 0 0;
+  line-height: 1.55;
   color: var(--muted);
-  text-wrap: pretty;
 }
 .hero-contact {
   display: flex;
-  gap: 18px;
-  margin: 12px 0 0;
-  padding-top: 9px;
-  border-top: 1px solid #e4e3df;
+  gap: 20px;
+  margin: 20px 0 0;
 }
 .hero-contact a {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: var(--fs-sm);
+  font-weight: 500;
   color: var(--muted);
-  transition: color 0.18s ease;
 }
-.hero-contact a:hover { color: var(--text); }
 
 /* ---------- ROLE ROWS (experience and education): the number first, then the role ---------- */
 .role-row {
@@ -480,8 +476,7 @@ a.rail:hover::before { color: var(--text); animation: none; }
   color: var(--muted);
   cursor: pointer;
 }
-#early-experience.is-condensed .role-row { padding: 13px 0; }
-#early-experience.is-condensed .role-text { grid-column: 2; }
+#early-experience.is-condensed .role-row { display: block; padding: 13px 0; }
 #early-experience.is-condensed .role-id { gap: 14px; }
 #early-experience.is-condensed .role-id > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
 #early-experience.is-condensed .company-logo { width: 26px; height: 26px; border-radius: 7px; }
@@ -531,25 +526,7 @@ a.rail:hover::before { color: var(--text); animation: none; }
   text-underline-offset: 3px;
 }
 .work-main > p { max-width: var(--measure); }
-.work-stat {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 12px;
-  margin: 14px 0;
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-  color: var(--muted);
-}
-.work-stat strong {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--fs-lg);
-  letter-spacing: -0.02em;
-  color: var(--text);
-  white-space: nowrap;
-}
-.work-stat .m-arrow { font-size: 0.7em; vertical-align: 0.08em; }
+.work-main > p:not(.work-links) { margin-bottom: 16px; }
 .work-links {
   display: flex;
   flex-wrap: wrap;
@@ -580,7 +557,10 @@ a.rail:hover::before { color: var(--text); animation: none; }
   height: auto;
   border: 1px solid var(--border);
   border-radius: 12px;
+  filter: grayscale(1);      /* colour on hover, like the logos */
+  transition: filter 0.25s ease;
 }
+.media-feature:hover .media-figure img, .media-feature:focus-within .media-figure img { filter: none; }
 .award-rank {
   display: flex;
   align-items: baseline;
@@ -705,16 +685,18 @@ footer {
 .footer-band footer a:hover { color: #fff; }
 .footer-sep { margin: 0 6px; color: rgba(255, 255, 255, 0.3); }
 
-/* ---------- CASE STUDIES: title and TL;DR, then a sticky index beside the article ---------- */
+/* ---------- CASE STUDIES: one centred reading column ----------
+   Title, text, diagrams and closing links all share the same two edges.
+   The section index sits outside the column, in the left margin, when there is room. */
 .case {
-  width: var(--page);
+  width: min(100% - 80px, 700px);
   margin: 0 auto;
-  padding: 20px 0 72px;
+  padding: 36px 0 72px;
 }
 .case section { width: auto; padding: 0; }
 
 .breadcrumb {
-  margin-bottom: 14px;
+  margin-bottom: 20px;
   font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -725,35 +707,27 @@ footer {
 .crumb-sep { margin: 0 6px; }
 
 .case-head h1 {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   font-size: var(--fs-title);
   line-height: 1.12;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-.subtitle { max-width: var(--measure); margin: 0 0 16px; color: var(--muted); }
-.case-repo { margin: 14px 0 0; font-size: var(--fs-sm); }
+.subtitle { text-wrap: pretty; margin: 0 0 18px; font-size: var(--fs-md); line-height: 1.55; color: var(--muted); }
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 26px;
+  font-size: var(--fs-sm);
+}
 .arrow-link:hover { border-color: var(--text); }
 
-.tldr { margin-top: 34px; }
-.tldr h2 { margin-bottom: 10px; }
-.tldr p { max-width: var(--measure); margin: 0; font-weight: 500; }
-.tldr p + p { margin-top: 10px; }
-
-.case-cols {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  column-gap: 56px;
-  margin-top: 40px;
-  border-top: 1px solid var(--border);
-}
-.case-index {
-  position: sticky;
-  top: 74px;
-  align-self: start;
-  padding-top: 40px;
-}
-.case-index .sub-eyebrow { margin: 0 0 12px; }
-.case-index ol { list-style: none; margin: 0; padding: 0; }
+.case-cols { position: relative; }
+.case-index { display: none; }
+.case-index ol { position: sticky; top: 110px; list-style: none; margin: 0; padding: 0; }
 .case-index li { margin: 0; }
 .case-index a {
   display: block;
@@ -766,100 +740,132 @@ footer {
 }
 .case-index a:hover { color: var(--text); }
 .case-index a.is-current { border-left-color: var(--text); color: var(--text); font-weight: 500; }
-
-/* Each section opens with a large faint numeral beside its heading. */
-.case-body { counter-reset: chapter; min-width: 0; }
-.case-body > section {
-  counter-increment: chapter;
-  padding-top: 40px;
+@media (min-width: 1200px) {
+  .case-index { display: block; position: absolute; top: 58px; bottom: 0; left: -236px; width: 180px; }
 }
-.case-body > section + section { margin-top: 40px; border-top: 1px solid var(--border); }
+
+.case-body { counter-reset: chapter; }
+.case-body > section { counter-increment: chapter; margin-top: 56px; }
 .case-body h2 {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
   align-items: baseline;
-  column-gap: 20px;
+  gap: 14px;
+  margin: 0 0 16px;
 }
 .case-body h2::before {
   content: counter(chapter, decimal-leading-zero);
-  font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--fs-caption);
-  line-height: 0.9;
-  color: var(--border-strong);
+  color: var(--faint);
 }
-/* Running text keeps to the measure; figures and tables take the full column. */
-.case-body p, .case-body ul, .case-body h3 { max-width: var(--measure); }
-.case-body h3 { margin-top: 28px; }
+.case-body p { margin: 0 0 16px; }
+.case-body ul { margin: 0 0 18px; padding-left: 20px; line-height: 1.7; }
+.case-body li { margin-bottom: 12px; }
+.case code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+.case-body li::marker { color: var(--faint); }
 
-.fig { margin: 24px 0; }
-.fig img { display: block; width: 100%; height: auto; }
-.fig-key {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 8px 24px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-sm);
+/* Steps carry the same numbered marker as the drawing, so the two read as one. */
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 36px 0 10px;
+  line-height: 1.3;
 }
-.fig-key li { margin: 0; }
-.fig-key a { display: flex; align-items: baseline; gap: 10px; }
-.fig-key a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.fig-key-n {
+.step-n {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
   border: 1px solid var(--text);
   border-radius: 50%;
+  font-family: var(--font-sans);
   font-size: var(--fs-xs);
   font-weight: 600;
-  transform: translateY(4px);
-}
-.case-body .caption {
-  max-width: none;
-  margin: 12px 0 0;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-  text-align: center;
+  letter-spacing: 0;
 }
 
-.findings {
-  max-width: var(--measure);
-  margin: 26px 0;
-  padding: 22px 26px;
-  border-radius: 8px;
-  background: var(--surface);
+/* Small flow diagrams: hairline boxes joined by arrows, one black box for the point of the picture. Stacks on phones. */
+.sketch { margin: 24px 0 36px; }
+.flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.findings > strong {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--fs-md);
+.case-body .flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 14px 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  line-height: 1.4;
 }
-.findings p { margin: 0; }
+.flow li:not(:last-child)::before {      /* the line */
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 5px);
+  width: 20px;
+  height: 1px;
+  background: var(--muted);
+}
+.flow li:not(:last-child)::after {       /* the arrowhead */
+  content: '';
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(100% + 18px);
+  width: 6px;
+  height: 6px;
+  border: solid var(--muted);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+.flow-who { font-size: var(--fs-xs); font-weight: 500; color: var(--muted); }
+.flow strong { margin: 2px 0 6px; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-base); line-height: 1.3; }
+.flow-note { font-size: var(--fs-sm); color: var(--muted); }
+.case-body .flow .focal { background: var(--text); border-color: var(--text); color: #fff; }
+.flow .focal .flow-who, .flow .focal .flow-note { color: rgba(255, 255, 255, 0.72); }
+.case-body .flow .miss { border-style: dashed; }
+.flow .miss strong { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.case-body .versus-label { margin: 0 0 8px; font-size: var(--fs-sm); font-weight: 600; }
+.versus .flow + .versus-label { margin-top: 22px; }
+.case-body .versus-gap { margin: 0; height: 22px; }
 
-.table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table { width: 100%; margin: 20px 0; border-collapse: collapse; }
-th, td {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-  font-size: var(--fs-sm);
-  text-align: left;
+/* The stack: a name and the reason it was chosen. */
+.stack-list { margin: 0; }
+.stack-list > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
 }
-th { background: var(--surface); font-weight: 600; }
-tr:last-child td { border-bottom: none; }
+.stack-list > div:first-child { border-top: none; padding-top: 0; }
+.stack-list dt { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-md); line-height: 1.4; }
+.stack-list dd { margin: 0; line-height: 1.6; }
+.lesson { margin: 32px 0 8px; line-height: 1.3; }
+.case-body h2 + .lesson { margin-top: 0; }
 
 /* The page closes with the other two projects and a way to get in touch. */
 .case-end { margin-top: 56px; border-top: 1px solid var(--border); }
 .case-end .sub-eyebrow { margin-top: 32px; }
 .end-link {
   display: block;
-  max-width: var(--measure);
   padding: 14px 0;
   border-top: 1px solid var(--border);
 }
@@ -881,27 +887,14 @@ body.view-plain .only-tech,
 body.view-tech .only-plain { display: none !important; }
 
 .view-toggle {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 50;
   display: flex;
-  align-items: center;
   gap: 2px;
-  padding: 4px;
+  padding: 3px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: var(--bg);
-  font-size: var(--fs-sm);
-}
-.view-toggle-label {
-  padding: 0 8px 0 10px;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.04em;
-  color: var(--muted);
 }
 .view-toggle button {
-  padding: 6px 12px;
+  padding: 5px 14px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -963,28 +956,22 @@ body.view-tech .only-plain { display: none !important; }
 .view-choice:hover { background: var(--surface); }
 
 /* ---------- 404 ---------- */
-.notfound { padding-top: 12vh; }
+.notfound { width: var(--page); padding-top: 12vh; }
 .notfound h1 { margin: 16px 0 10px; font-size: var(--fs-title); line-height: 1.12; }
 
 /* ---------- SMALLER SCREENS ---------- */
-@media (max-width: 1100px) {
-  /* The index stops being a sticky column and becomes one row of links above the article. */
-  .case-cols { display: block; }
-  .case-index { position: static; padding: 24px 0 20px; border-bottom: 1px solid var(--border); }
-  .case-index ol { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-  .case-index a { padding-left: 0; border-left: none; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
-}
-
 @media (max-width: 900px) {
-  /* The hero stacks: plate, then the drawing. */
-  .hero-nyc { display: block; min-height: 0; padding-bottom: 8px; }
-  .nyc-plate { max-width: none; margin: 32px 0 20px; }
+  /* The hero stacks: name, sentence and links, then the drawing. */
+  .hero-nyc { min-height: 0; padding-bottom: 8px; }
+  .hero-head { max-width: none; padding: 28px 0 22px; }
   .nyc-figure {
     position: relative;
     inset: auto;
     left: 50%;
     height: 72vh;
     max-height: 560px;
+    -webkit-mask-composite: source-over;
+            mask-composite: add;
     -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
             mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
   }
@@ -994,7 +981,6 @@ body.view-tech .only-plain { display: none !important; }
   .role-row, .cert-list > div { grid-template-columns: minmax(0, 1fr); }
   .role-row { padding: 24px 0; }
   .role-stat strong { margin-bottom: 4px; }
-  #early-experience.is-condensed .role-text { grid-column: 1; }
   .cert-list > div { gap: 3px; }
 }
 
@@ -1022,7 +1008,7 @@ body.view-tech .only-plain { display: none !important; }
   section, .case, .footer-band footer { width: auto; }
   section { padding: 32px 16px; }
   .hero-nyc { padding: 0 16px 8px; }
-  .case { padding: 12px 16px 56px; }
+  .case { padding: 20px 16px 56px; }
   #contact { padding: 56px 16px 48px; }
   .footer-band footer { margin: auto 16px 0; }
 
@@ -1038,14 +1024,14 @@ body.view-tech .only-plain { display: none !important; }
   .work-main { grid-column: 1; grid-row: auto; }
   .media-feature { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 
-  .case-body h2 { display: block; }
-  .case-body h2::before { display: block; margin-bottom: 6px; }
-  .hero-contact a, .contact-links a, .case-index a, .code-link { padding-top: 6px; padding-bottom: 6px; }
+  .flow { grid-auto-flow: row; }
+  .flow li:not(:last-child)::before { top: calc(100% + 4px); left: 50%; width: 1px; height: 20px; }
+  .flow li:not(:last-child)::after { top: calc(100% + 17px); left: calc(50% - 3px); transform: rotate(135deg); }
+  .stack-list > div { grid-template-columns: minmax(0, 1fr); }
+  .hero-contact a, .contact-links a, .code-link { padding-top: 6px; padding-bottom: 6px; }
 
   .view-dialog { padding: 24px 20px 20px; }
   .view-dialog-choices { grid-template-columns: 1fr; }
-  .view-toggle { right: 12px; bottom: 12px; }
-  .view-toggle-label { display: none; }
 }
 
 /* ---------- VIEWER PREFERENCES ---------- */
@@ -1053,7 +1039,7 @@ body.view-tech .only-plain { display: none !important; }
   html { scroll-behavior: auto; }
   .type-caret, a.rail::before, #early-experience.is-unfolding .role-row > * { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .work-thumb img, .view-choice, .company-logo { transition: none; }
+  .work-thumb img, .view-choice, .company-logo, .media-figure img, nav .left { transition: none; }
   .work-item:hover .work-thumb img { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {

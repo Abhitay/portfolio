@@ -70,7 +70,7 @@ The third row is the honest limit. For resume links, compare `Humans` sessions a
 | `press_click` | ThePrint or YouTube link clicked in Awards | `link_text`, `link_url` |
 | `certification_click` | Certificate verify link clicked | `link_text` (issuer: cert), `link_url` |
 | `early_experience_toggle` | "Show earlier roles" toggled | `expanded` |
-| `view_mode` | Reading mode chosen on a case study (popup choice, popup dismissed, or the corner toggle). Fired by `docs/scripts/view-toggle.js` | `mode` (plain / tech), `source` (popup / popup_dismissed / toggle), `case_study` |
+| `view_mode` | Reading mode chosen on a case study (popup choice, popup dismissed, or the toggle at the top of the page). Fired by `docs/scripts/view-toggle.js` | `mode` (plain / tech), `source` (popup / popup_dismissed / toggle), `case_study` |
 
 The resume PDF and its `resume_open` event were removed from the site in December 2026. Time spent on each case study needs no custom event. In GA, see Reports > Engagement > Pages and screens > Average engagement time.
 
